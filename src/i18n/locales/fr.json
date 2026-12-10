@@ -14,13 +14,10 @@
     "cv": "Curriculum",
     "cvSelected": "curriculum"
   },
-  "body": {
-    "projects": "projets"
-  },
   "misc": {
     "projectType": {
       "workProject": "Projet d'entreprise",
-      "schoolProject": "Project scolaire",
+      "schoolProject": "Projet scolaire",
       "sideProject": "Projet personnel"
     }
   },
@@ -73,28 +70,24 @@
       "mobileTitle": "remerciements",
       "description": [
         "<p>Je tiens à exprimer ma gratitude envers toutes les personnes qui ont apporté du soutien, de la bienveillance ou une influence positive dans mon parcours, que ce soit dans mon projet de vie, mon apprentissage ou au travers de collaborations enrichissantes :</p>",
-        "<ul><li><span>-></span> Idris C.</li><li><span>-></span> Nirund P.</li><li><span>-></span> David R.</li><li><span>-></span> Abder. Z.</li></li><span>-></span> Yann C.-T.</li><li><span>-></span> Rémi R.</li><li><span>-></span> David P.</li><li><span>-></span> Hiren P.</li></ul>"
+        "<ul><li><span>-></span> Idris C.</li><li><span>-></span> Nirund P.</li><li><span>-></span> David R.</li><li><span>-></span> Abder. Z.</li><li><span>-></span> Yann C.-T.</li><li><span>-></span> Rémi R.</li><li><span>-></span> David P.</li><li><span>-></span> Hiren P.</li></ul>"
       ]
     }
   },
   "projects": {
     "title": "projets",
-    "loading": "Récupération de la liste des projets...",
     "empty": "Il semblerait que la traduction ne soit pas encore prête... Passez sur une autre langue ou revenez plus tard.",
     "error": "Impossible de récupérer les données pour le moment. Réessayez plus tard."
   },
   "projectDetails": {
-    "loading": "Récupération des données du projet...",
     "empty": "Il semblerait que la traduction ne soit pas encore prête... Passez sur une autre langue ou revenez plus tard.",
     "error": "Impossible de récupérer les données pour le moment. Réessayez plus tard."
   },
   "resume": {
     "title": "curriculumVitae",
     "mobileTitle": "cv",
-    "loading": "Récupération des données du Curriculum...",
     "empty": "Il semblerait que la traduction ne soit pas encore prête... Passez sur une autre langue ou revenez plus tard.",
     "hasVisa": "Visa hors EU requis",
-    "pdfPreparation": "Préparation du PDF...",
     "contract": {
       "type": [
         "CDI"

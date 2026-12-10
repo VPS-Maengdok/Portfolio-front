@@ -2,8 +2,8 @@
   "header": {
     "pronounciation": "baldoki",
     "title": [
-      "Développeur Full Stack",
-      "Développeur Back End"
+      "Full Stack Developer",
+      "Back End Developer"
     ]
   },
   "menu": {
@@ -13,9 +13,6 @@
     "projectsSelected": "projects",
     "cv": "Resume",
     "cvSelected": "resume"
-  },
-  "body": {
-    "projects": "projects"
   },
   "misc": {
     "projectType": {
@@ -79,22 +76,18 @@
   },
   "projects": {
     "title": "projects",
-    "loading": "Fetching project list data...",
     "empty": "Looks like the translation is not ready yet... Please, change the language or come back later.",
     "error": "Unable to fetch the data right now. Please try again later."
   },
   "projectDetails": {
-    "loading": "Fetching project's data...",
     "empty": "Looks like the translation is not ready yet... Please, change the language or come back later.",
     "error": "Unable to fetch the data right now. Please try again later."
   },
   "resume": {
     "title": "resume",
     "mobileTitle": "resume",
-    "loading": "Fetching resume's data...",
     "empty": "Looks like the translation is not ready yet... Please, change the language or come back later.",
     "hasVisa": "Non-EU visa required",
-    "pdfPreparation": "Preparing the PDF...",
     "contract": {
       "type": [
         "Long term"
@@ -131,10 +124,10 @@
       "description": "Visa available for:"
     },
     "language": {
-      "description": "Languagues:"
+      "description": "Languages:"
     },
     "workType": {
-      "description": "work Type:"
+      "description": "Work type:"
     },
     "error": "Unable to fetch the data right now. Please try again later."
   },
