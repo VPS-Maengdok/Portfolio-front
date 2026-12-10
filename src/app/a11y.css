@@ -1,6 +1,3 @@
-/* Structural / accessibility rules only: semantic elements (a, button, nav)
-   replacing divs must keep the exact look the divs had. */
-
 .skip-link {
   position: absolute;
   left: 0;

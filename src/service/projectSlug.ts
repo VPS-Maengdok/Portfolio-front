@@ -5,7 +5,6 @@ import { getProjects } from './api/project.api';
 const i18nOf = (project: Project): ProjectI18n[] =>
   Array.isArray(project.i18n) ? project.i18n : [project.i18n];
 
-/** Slug used in URLs; falls back to the numeric id when the API has none. */
 export function slugOf(project: Project): string {
   return i18nOf(project).find((i18n) => i18n?.slug)?.slug ?? String(project.id);
 }
@@ -19,11 +18,6 @@ export type ResolvedProject =
   | { status: 'not-found' }
   | { status: 'error' };
 
-/**
- * Finds a project from the URL slug. Slugs are localized, so a slug from
- * another locale (after a language switch) is mapped to the current locale's
- * canonical slug through the project id.
- */
 export async function resolveProject(
   slug: string,
   locale: string,

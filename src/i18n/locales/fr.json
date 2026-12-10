@@ -146,5 +146,20 @@
     "back": "Retour à la liste des projets",
     "downloadCv": "Télécharger le CV (PDF)",
     "languages": "Langues"
+  },
+  "meta": {
+    "title": "Axel Baldocchi — Développeur full stack (Symfony, NestJS, React) · Paris",
+    "description": "Axel Baldocchi, développeur full stack à Paris (Symfony, NestJS, React, TypeScript), disponible en CDI ou en freelance.",
+    "projects": "Projets",
+    "cv": "CV",
+    "jobTitle": "Développeur full stack"
+  },
+  "languages": {
+    "fr": "Français",
+    "en": "Anglais",
+    "ko": "Coréen"
+  },
+  "common": {
+    "skills": "Compétences"
   }
 }

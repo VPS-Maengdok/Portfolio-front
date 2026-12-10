@@ -1,8 +1,3 @@
-/**
- * Back-end URL used by Server Components (never sent to the browser).
- * BACKEND_INTERNAL_URL is preferred (private Docker network); the public
- * NEXT_PUBLIC_BACK_END_URL is the fallback.
- */
 export function getBackendUrl(): string {
   const raw =
     process.env.BACKEND_INTERNAL_URL || process.env.NEXT_PUBLIC_BACK_END_URL;

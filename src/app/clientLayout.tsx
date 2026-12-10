@@ -7,7 +7,6 @@ import { useIsMobileScreen } from './hooks/useIsMobileScreen';
 
 type MenuControlContextType = (value: boolean) => void;
 const MenuControlContext = createContext<MenuControlContextType>(() => {
-  // noop placeholder so hook consumers never throw
 });
 
 const MenuVisibilityContext = createContext<boolean>(false);
@@ -26,7 +25,6 @@ type ClientLayoutProps = {
 };
 
 export default function ClientLayout({ children, links }: ClientLayoutProps) {
-  // Only the mobile drawer is local UI state: the current page comes from the URL.
   const [openMenu, setOpenMenu] = useState<boolean>(false);
   const isMobileScreen = useIsMobileScreen();
 

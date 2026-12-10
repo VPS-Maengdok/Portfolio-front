@@ -4,54 +4,57 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
+import { openGraphLocale, SITE_URL } from '@/lib/seo';
 import { searchLink } from '@/service/api/link.api';
 import ClientLayout from '../clientLayout';
 import '../a11y.css';
 import '../globals.css';
 
-// Data comes from the back-end on each request (its responses are cached by
-// the Next.js data cache): a back-end outage at build time must not freeze
-// an error page into the output.
 export const dynamic = 'force-dynamic';
 
-const SITE_URL = 'https://maengdok.fr';
-const TITLE =
-  'Axel Baldocchi — Développeur full stack (Symfony, NestJS, React) · Paris';
-const DESCRIPTION =
-  'Axel Baldocchi, développeur full stack à Paris (Symfony, NestJS, React, TypeScript), disponible en CDI ou en freelance.';
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'meta' });
+  const title = t('title');
+  const description = t('description');
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: '/' },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    type: 'profile',
-    url: '/',
-  },
-  twitter: {
-    card: 'summary',
-    title: TITLE,
-    description: DESCRIPTION,
-  },
-  icons: {
-    icon: [
-      { url: '/favicon.ico' },
-      { url: '/favicon.svg', type: 'image/svg+xml' },
-    ],
-    apple: '/apple-touch-icon.png',
-  },
-  manifest: '/site.webmanifest',
-};
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: title, template: '%s | Axel Baldocchi' },
+    description,
+    openGraph: {
+      title,
+      description,
+      type: 'profile',
+      siteName: 'Axel Baldocchi',
+      locale: openGraphLocale(locale),
+    },
+    twitter: {
+      card: 'summary',
+      title,
+      description,
+    },
+    icons: {
+      icon: [
+        { url: '/favicon.ico' },
+        { url: '/favicon.svg', type: 'image/svg+xml' },
+      ],
+      apple: '/apple-touch-icon.png',
+    },
+    manifest: '/site.webmanifest',
+  };
+}
 
-const personJsonLd = {
+const buildPersonJsonLd = (jobTitle: string) => ({
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Axel Baldocchi',
   alternateName: 'Maengdok',
-  jobTitle: 'Développeur full stack',
+  jobTitle,
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Paris',
@@ -73,7 +76,7 @@ const personJsonLd = {
     'PostgreSQL',
   ],
   knowsLanguage: ['fr', 'en', 'ko'],
-};
+});
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -92,11 +95,13 @@ export default async function LocaleLayout({
   }
   setRequestLocale(locale);
 
-  const [github, linkedin, a11y] = await Promise.all([
+  const [github, linkedin, a11y, meta] = await Promise.all([
     searchLink('Github', locale),
     searchLink('Linkedin', locale),
     getTranslations({ locale, namespace: 'a11y' }),
+    getTranslations({ locale, namespace: 'meta' }),
   ]);
+  const personJsonLd = buildPersonJsonLd(meta('jobTitle'));
 
   return (
     <html lang={locale}>

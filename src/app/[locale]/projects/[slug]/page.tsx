@@ -3,8 +3,34 @@ import { redirect } from '@/i18n/navigation';
 import { LocaleType } from '@/types/i18n/locale.type';
 import { getProject } from '@/service/api/project.api';
 import { resolveProject } from '@/service/projectSlug';
+import { pathFor } from '@/lib/seo';
+import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug: rawSlug } = await params;
+  const resolved = await resolveProject(decodeURIComponent(rawSlug), locale);
+  if (resolved.status !== 'ok') return {};
+
+  const i18n = Array.isArray(resolved.project.i18n)
+    ? resolved.project.i18n[0]
+    : resolved.project.i18n;
+
+  return {
+    title: i18n?.label,
+    alternates: {
+      canonical: pathFor(
+        locale,
+        `/projects/${encodeURIComponent(resolved.canonicalSlug)}`,
+      ),
+    },
+  };
+}
 
 export default async function ProjectPage({
   params,
@@ -27,7 +53,7 @@ export default async function ProjectPage({
 
   if (resolved.canonicalSlug !== slug) {
     redirect({
-      href: `/projets/${encodeURIComponent(resolved.canonicalSlug)}`,
+      href: `/projects/${encodeURIComponent(resolved.canonicalSlug)}`,
       locale: locale as LocaleType,
     });
   }

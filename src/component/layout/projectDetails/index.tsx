@@ -59,7 +59,7 @@ export default function ProjectDetails({
     return (
       <div className="project-details-container">
         <LocaleLink
-          href="/projets"
+          href="/projects"
           className="return"
           aria-label={t('a11y.back')}
         >
@@ -121,7 +121,7 @@ export default function ProjectDetails({
 
   return (
     <div className="project-details-container">
-      <LocaleLink href="/projets" className="return" aria-label={t('a11y.back')}>
+      <LocaleLink href="/projects" className="return" aria-label={t('a11y.back')}>
         <Icon
           name="ArrowLeftIcon"
           className="icon arrow-return"
@@ -209,7 +209,7 @@ export default function ProjectDetails({
             />
           </div>
           <div className="project-skills-container">
-            <h4>Skills</h4>
+            <h4>{t('common.skills')}</h4>
             <div className="project-skills">
               {flatSkill.map(
                 (skillI18n: SkillI18n & { skillId: number }, index: number) => (

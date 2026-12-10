@@ -50,7 +50,7 @@ export const normalizeProject = (
             <h5>
               {isLinkable ? (
                 <Link
-                  href={`/projets/${encodeURIComponent(i18n.slug || String(project.id))}`}
+                  href={`/projects/${encodeURIComponent(i18n.slug || String(project.id))}`}
                   className="card-stretched-link"
                 >
                   {i18n.label}
@@ -81,7 +81,7 @@ export const normalizeProject = (
 
           {project?.skill && project.skill.length > 0 && (
             <div className={`${className}-skill-block`}>
-              <h6>Skills</h6>
+              <h6>{t('common.skills')}</h6>
               {normalizeSkills(project.skill, `${className}-skill`)}
             </div>
           )}

@@ -7,14 +7,9 @@ export type ApiResult<T> =
 type ServerGetOptions = {
   query?: Record<string, string | number | boolean | undefined>;
   tags?: string[];
-  /** Seconds the response stays in the Next.js data cache. */
   revalidate?: number;
 };
 
-/**
- * GET on the back-end from a Server Component. Never throws: the caller
- * renders an error state when `error` is set.
- */
 export async function serverGet<T>(
   path: string,
   { query, tags, revalidate = 300 }: ServerGetOptions = {},

@@ -11,11 +11,6 @@ type I18nContextValue = {
   tList: (key: string) => string[];
 };
 
-/**
- * Thin adapter over next-intl so existing components keep `t('a.b')` and
- * `tList('a.b')`. Messages are read raw (no ICU parsing): they contain HTML
- * and literal braces/apostrophes.
- */
 export function useI18n(): I18nContextValue {
   const locale = useLocale() as LocaleType;
   const messages = useTranslations();

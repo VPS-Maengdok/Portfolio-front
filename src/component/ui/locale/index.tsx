@@ -8,18 +8,11 @@ import { LocaleType } from '@/types/i18n/locale.type';
 import { useState } from 'react';
 import './style.css';
 
-const labels: Record<LocaleType, string> = {
-  fr: 'Français',
-  en: 'English',
-  ko: '한국어',
-};
-
 export default function Locale() {
   const { locale, t } = useI18n();
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
-  // The selected language comes first, the others follow.
   const ordered: LocaleType[] = [
     locale,
     ...routing.locales.filter((l) => l !== locale),
@@ -47,7 +40,7 @@ export default function Locale() {
             locale={l}
             lang={l}
             hrefLang={l}
-            aria-label={labels[l]}
+            aria-label={t(`languages.${l}`)}
             aria-current={l === locale ? 'true' : undefined}
             className="locale-link"
           >

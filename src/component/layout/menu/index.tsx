@@ -14,7 +14,7 @@ const items: { key: MenuItems; href: string; label: string; selected: string }[]
     { key: 'me', href: '/', label: 'menu.whoAmI', selected: 'menu.whoAmISelected' },
     {
       key: 'projects',
-      href: '/projets',
+      href: '/projects',
       label: 'menu.projects',
       selected: 'menu.projectsSelected',
     },
@@ -22,7 +22,7 @@ const items: { key: MenuItems; href: string; label: string; selected: string }[]
   ];
 
 const currentItem = (pathname: string): MenuItems => {
-  if (pathname.startsWith('/projets')) return 'projects';
+  if (pathname.startsWith('/projects')) return 'projects';
   if (pathname.startsWith('/cv')) return 'cv';
   return 'me';
 };
