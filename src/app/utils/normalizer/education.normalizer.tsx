@@ -1,3 +1,4 @@
+import { LocaleType } from '@/types/i18n/locale.type';
 import { Education, EducationI18n } from '@/types/api/education.type';
 import { normalizeCountry } from './country.normalizer';
 import { normalizeDate } from './date.normalizer';
@@ -9,6 +10,7 @@ export const normalizeEducation = (
   education: Education,
   className: string,
   isMobileScreen: boolean = false,
+  locale: LocaleType = 'fr',
 ) => {
   return (
     <div className={`${className}-container`}>
@@ -52,11 +54,11 @@ export const normalizeEducation = (
                 <span>{'|'}</span>
 
                 <div className={`${className}-school-dates`}>
-                  <p>{normalizeDate(education.startingDate)}</p>
+                  <p>{normalizeDate(education.startingDate, locale)}</p>
                   <span>{'->'}</span>
                   <p>
                     {education.endingDate
-                      ? normalizeDate(education.endingDate)
+                      ? normalizeDate(education.endingDate, locale)
                       : undefined}
                   </p>
                 </div>

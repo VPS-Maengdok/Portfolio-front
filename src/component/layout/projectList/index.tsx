@@ -9,7 +9,7 @@ import { useI18n } from '@/i18n/i18nContext';
 import { getProjects } from '@/service/api/project.api';
 import { Project } from '@/types/api/project.type';
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import './style.css';
 
 type ProjectListProps = {
@@ -17,30 +17,15 @@ type ProjectListProps = {
 };
 
 export default function ProjectList(props: ProjectListProps) {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const isMobileScreen = useIsMobileScreen();
-  const [locale, setLocale] = useState<string | null>(() =>
-    typeof window !== 'undefined' ? localStorage.getItem('locale') : null,
-  );
   const [visibleProjectIds, setVisibleProjectIds] = useState<number[]>([]);
   const projectContainerRef = useRef<HTMLDivElement>(null);
   const className = 'project-list';
 
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-
-    const handleStorage = () => setLocale(localStorage.getItem('locale'));
-    window.addEventListener('storage', handleStorage);
-    window.addEventListener('locale-change', handleStorage);
-    return () => {
-      window.removeEventListener('storage', handleStorage);
-      window.removeEventListener('locale-change', handleStorage);
-    };
-  }, []);
-
   const { data, isLoading } = useQuery<Project[]>({
     queryKey: ['projects', locale],
-    queryFn: () => getProjects(locale || undefined),
+    queryFn: () => getProjects(locale),
     enabled: true,
   });
 

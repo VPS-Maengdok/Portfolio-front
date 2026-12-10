@@ -21,7 +21,7 @@ import { Education } from '@/types/api/education.type';
 import { Experience } from '@/types/api/experience.type';
 import { Project } from '@/types/api/project.type';
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import './style.css';
 
 type ResumeProps = {
@@ -29,7 +29,7 @@ type ResumeProps = {
 };
 
 export default function Resume(props: ResumeProps) {
-  const { t, tList } = useI18n();
+  const { locale, t, tList } = useI18n();
   const [visibleHeaderIds, setVisibleHeaderIds] = useState<number[]>([]);
   const [visibleExperienceIds, setVisibleExperienceIds] = useState<number[]>(
     [],
@@ -46,27 +46,12 @@ export default function Resume(props: ResumeProps) {
   const projectContainerRef = useRef<HTMLDivElement>(null);
   const technologyContainerRef = useRef<HTMLDivElement>(null);
   const skillContainerRef = useRef<HTMLDivElement>(null);
-  const [locale, setLocale] = useState<string | null>(() =>
-    typeof window !== 'undefined' ? localStorage.getItem('locale') : null,
-  );
   const className = 'resume';
   const isMobileScreen = useIsMobileScreen();
 
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-
-    const handleStorage = () => setLocale(localStorage.getItem('locale'));
-    window.addEventListener('storage', handleStorage);
-    window.addEventListener('locale-change', handleStorage);
-    return () => {
-      window.removeEventListener('storage', handleStorage);
-      window.removeEventListener('locale-change', handleStorage);
-    };
-  }, []);
-
   const { data, isLoading } = useQuery<Curriculum>({
     queryKey: [`curriculum`, locale],
-    queryFn: () => getFirstCurriculum(locale || undefined),
+    queryFn: () => getFirstCurriculum(locale),
     enabled: true,
   });
 
@@ -164,7 +149,7 @@ export default function Resume(props: ResumeProps) {
     }
 
     try {
-      const blob = await getPDFBlob(data.id, locale ?? 'fr', 'inline');
+      const blob = await getPDFBlob(data.id, locale, 'inline');
       const url = URL.createObjectURL(blob);
       newTab.location.href = url;
       setTimeout(() => URL.revokeObjectURL(url), 60_000);
@@ -231,6 +216,7 @@ export default function Resume(props: ResumeProps) {
                     t,
                     `${className}-experience`,
                     isMobileScreen,
+                    locale,
                   )}
                   visible={visibleExperienceIds}
                   visibleId={experience.id}
@@ -255,6 +241,7 @@ export default function Resume(props: ResumeProps) {
                     education,
                     `${className}-education`,
                     isMobileScreen,
+                    locale,
                   )}
                   visible={visibleEducationIds}
                   visibleId={education.id}

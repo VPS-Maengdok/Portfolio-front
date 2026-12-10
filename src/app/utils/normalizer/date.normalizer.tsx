@@ -1,4 +1,4 @@
-import { computeClientLocale } from '@/i18n/i18nContext';
+import { LocaleType } from '@/types/i18n/locale.type';
 
 const localeFormat = {
   fr: 'fr-FR',
@@ -6,9 +6,11 @@ const localeFormat = {
   ko: 'ko-KR',
 };
 
-export const normalizeDate = (date: string): string => {
+export const normalizeDate = (
+  date: string,
+  locale: LocaleType = 'fr',
+): string => {
   const d = new Date(date);
-  const locale = computeClientLocale();
 
   return new Intl.DateTimeFormat(localeFormat[locale], {
     month: 'short',

@@ -1,7 +1,11 @@
+import { routing } from '@/i18n/routing';
 import type { Metadata } from 'next';
-import ClientLayout from './clientLayout';
-import './globals.css';
-import { Providers } from './providers';
+import { hasLocale, NextIntlClientProvider } from 'next-intl';
+import { setRequestLocale } from 'next-intl/server';
+import { notFound } from 'next/navigation';
+import ClientLayout from '../clientLayout';
+import '../globals.css';
+import QueryClientProviderWrapper from '../utils/wrapper/queryClient.wrapper';
 
 const SITE_URL = 'https://maengdok.fr';
 const TITLE =
@@ -64,13 +68,25 @@ const personJsonLd = {
   knowsLanguage: ['fr', 'en', 'ko'],
 };
 
-export default function RootLayout({
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export default async function LocaleLayout({
   children,
+  params,
 }: Readonly<{
   children: React.ReactNode;
+  params: Promise<{ locale: string }>;
 }>) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
+  setRequestLocale(locale);
+
   return (
-    <html lang="fr">
+    <html lang={locale}>
       <body>
         <script
           type="application/ld+json"
@@ -78,9 +94,11 @@ export default function RootLayout({
             __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c'),
           }}
         />
-        <Providers>
-          <ClientLayout>{children}</ClientLayout>
-        </Providers>
+        <NextIntlClientProvider>
+          <QueryClientProviderWrapper>
+            <ClientLayout>{children}</ClientLayout>
+          </QueryClientProviderWrapper>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

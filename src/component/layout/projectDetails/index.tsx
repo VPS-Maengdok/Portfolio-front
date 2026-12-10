@@ -30,29 +30,14 @@ const getCountryLabel = (country: Country): string =>
   country.i18n[0]?.label ?? '';
 
 export default function ProjectDetails(props: ProjectDetailsProps) {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const cardRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
-  const [locale, setLocale] = useState<string | null>(() =>
-    typeof window !== 'undefined' ? localStorage.getItem('locale') : null,
-  );
   const isMobileScreen = useIsMobileScreen();
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-
-    const handleStorage = () => setLocale(localStorage.getItem('locale'));
-    window.addEventListener('storage', handleStorage);
-    window.addEventListener('locale-change', handleStorage);
-    return () => {
-      window.removeEventListener('storage', handleStorage);
-      window.removeEventListener('locale-change', handleStorage);
-    };
-  }, []);
 
   const { data, isLoading } = useQuery<Project>({
     queryKey: [`project_${props.project}`, locale],
-    queryFn: () => getProject(props.project, locale || undefined),
+    queryFn: () => getProject(props.project, locale),
     enabled: true,
   });
 
