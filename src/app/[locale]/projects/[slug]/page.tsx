@@ -2,7 +2,7 @@ import ProjectDetails from '@/component/layout/projectDetails';
 import { redirect } from '@/i18n/navigation';
 import { LocaleType } from '@/types/i18n/locale.type';
 import { getProject } from '@/service/api/project.api';
-import { resolveProject } from '@/service/projectSlug';
+import { decodeSlug, resolveProject } from '@/service/projectSlug';
 import { pathFor } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
@@ -14,7 +14,10 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug: rawSlug } = await params;
-  const resolved = await resolveProject(decodeURIComponent(rawSlug), locale);
+  const slug = decodeSlug(rawSlug);
+  if (slug === null) return {};
+
+  const resolved = await resolveProject(slug, locale);
   if (resolved.status !== 'ok') return {};
 
   const i18n = Array.isArray(resolved.project.i18n)
@@ -39,7 +42,11 @@ export default async function ProjectPage({
 }) {
   const { locale, slug: rawSlug } = await params;
   setRequestLocale(locale);
-  const slug = decodeURIComponent(rawSlug);
+  const slug = decodeSlug(rawSlug);
+
+  if (slug === null) {
+    notFound();
+  }
 
   const resolved = await resolveProject(slug, locale);
 
