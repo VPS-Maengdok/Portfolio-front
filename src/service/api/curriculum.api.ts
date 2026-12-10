@@ -5,6 +5,7 @@ export function getFirstCurriculum(
   locale: string,
 ): Promise<ApiResult<Curriculum>> {
   return serverGet<Curriculum>('/curriculum/first', {
+    expect: 'object',
     query: { locale },
     tags: ['curriculum'],
   });

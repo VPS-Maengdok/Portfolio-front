@@ -6,6 +6,7 @@ export function searchLink(
   locale: string,
 ): Promise<ApiResult<Link>> {
   return serverGet<Link>('/link/search', {
+    expect: 'object',
     query: { label, locale },
     tags: ['links'],
   });
