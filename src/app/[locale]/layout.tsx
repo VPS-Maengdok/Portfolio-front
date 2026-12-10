@@ -1,7 +1,6 @@
 import { routing } from '@/i18n/routing';
 import type { Metadata } from 'next';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
-import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { openGraphLocale, SITE_URL } from '@/lib/seo';
@@ -78,10 +77,6 @@ const buildPersonJsonLd = (jobTitle: string) => ({
   knowsLanguage: ['fr', 'en', 'ko'],
 });
 
-export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
-}
-
 export default async function LocaleLayout({
   children,
   params,
@@ -93,7 +88,6 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
-  setRequestLocale(locale);
 
   const [github, linkedin, a11y, meta] = await Promise.all([
     searchLink('Github', locale),

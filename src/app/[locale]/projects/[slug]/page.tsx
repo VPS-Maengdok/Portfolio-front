@@ -5,7 +5,6 @@ import { getProject } from '@/service/api/project.api';
 import { decodeSlug, resolveProject } from '@/service/projectSlug';
 import { pathFor } from '@/lib/seo';
 import type { Metadata } from 'next';
-import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 
 export async function generateMetadata({
@@ -41,7 +40,6 @@ export default async function ProjectPage({
   params: Promise<{ locale: string; slug: string }>;
 }) {
   const { locale, slug: rawSlug } = await params;
-  setRequestLocale(locale);
   const slug = decodeSlug(rawSlug);
 
   if (slug === null) {

@@ -2,7 +2,7 @@ import ProjectList from '@/component/layout/projectList';
 import { getProjects } from '@/service/api/project.api';
 import { localizedAlternates } from '@/lib/seo';
 import type { Metadata } from 'next';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 
 export async function generateMetadata({
   params,
@@ -23,7 +23,6 @@ export default async function ProjectsPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  setRequestLocale(locale);
 
   const result = await getProjects(locale);
 

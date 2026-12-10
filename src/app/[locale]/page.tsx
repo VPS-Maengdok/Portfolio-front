@@ -1,7 +1,6 @@
 import Introduction from '@/component/layout/introduction';
 import { localizedAlternates } from '@/lib/seo';
 import type { Metadata } from 'next';
-import { setRequestLocale } from 'next-intl/server';
 
 export async function generateMetadata({
   params,
@@ -12,12 +11,6 @@ export async function generateMetadata({
   return { alternates: localizedAlternates(locale, '/') };
 }
 
-export default async function Home({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await params;
-  setRequestLocale(locale);
+export default function Home() {
   return <Introduction />;
 }

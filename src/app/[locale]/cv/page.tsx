@@ -2,7 +2,7 @@ import Resume from '@/component/layout/resume';
 import { getFirstCurriculum } from '@/service/api/curriculum.api';
 import { localizedAlternates } from '@/lib/seo';
 import type { Metadata } from 'next';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 
 export async function generateMetadata({
   params,
@@ -23,7 +23,6 @@ export default async function ResumePage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  setRequestLocale(locale);
 
   const result = await getFirstCurriculum(locale);
 
