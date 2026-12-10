@@ -82,7 +82,7 @@ export const normalizeExperience = (
 
           {experience?.skill && experience.skill.length > 0 && (
             <div>
-              <h6>Skills</h6>
+              <h6>{t('common.skills')}</h6>
               {normalizeSkills(experience.skill, `${className}-skill`)}
             </div>
           )}

@@ -202,6 +202,7 @@ export default function Resume({ curriculum: data, hasError }: ResumeProps) {
                   className={`${className}-education`}
                   normalizer={normalizeEducation(
                     education,
+                    t,
                     `${className}-education`,
                     isMobileScreen,
                     locale,

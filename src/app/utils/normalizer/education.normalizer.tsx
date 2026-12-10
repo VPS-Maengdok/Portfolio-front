@@ -1,3 +1,4 @@
+import { TranslateFn } from '@/types/i18n/translate.type';
 import { LocaleType } from '@/types/i18n/locale.type';
 import { Education, EducationI18n } from '@/types/api/education.type';
 import { normalizeCountry } from './country.normalizer';
@@ -8,6 +9,7 @@ import { normalizeTranslations } from './translation.normalizer';
 
 export const normalizeEducation = (
   education: Education,
+  t: TranslateFn,
   className: string,
   isMobileScreen: boolean = false,
   locale: LocaleType = 'fr',
@@ -79,7 +81,7 @@ export const normalizeEducation = (
 
           {education?.skill && education.skill.length > 0 && (
             <div>
-              <h6>Skills</h6>
+              <h6>{t('common.skills')}</h6>
               {normalizeSkills(education.skill, `${className}-skill`)}
             </div>
           )}
