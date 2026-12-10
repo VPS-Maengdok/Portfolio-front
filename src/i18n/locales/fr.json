@@ -90,12 +90,12 @@
     "hasVisa": "Visa hors EU requis",
     "contract": {
       "type": [
-        "CDI"
+        "CDI en télétravail"
       ],
-      "description": "Type de contrat :"
+      "description": "Recherche :"
     },
     "freelance": {
-      "true": "Freelance"
+      "true": "ouvert au freelance"
     },
     "experience": {
       "title": "experiencesProfessionnelles",
@@ -127,7 +127,7 @@
       "description": "Langues :"
     },
     "workType": {
-      "description": "Télétravail :"
+      "description": "Mode de travail :"
     },
     "error": "Impossible de récupérer les données pour le moment. Réessayez plus tard."
   },

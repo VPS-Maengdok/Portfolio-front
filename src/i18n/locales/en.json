@@ -90,12 +90,12 @@
     "hasVisa": "Non-EU visa required",
     "contract": {
       "type": [
-        "Long term"
+        "Permanent remote role"
       ],
-      "description": "Contract type:"
+      "description": "Looking for:"
     },
     "freelance": {
-      "true": "Freelance"
+      "true": "open to freelance"
     },
     "experience": {
       "title": "workExperiences",
@@ -127,7 +127,7 @@
       "description": "Languages:"
     },
     "workType": {
-      "description": "Work type:"
+      "description": "Work mode:"
     },
     "error": "Unable to fetch the data right now. Please try again later."
   },
