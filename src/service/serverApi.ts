@@ -1,4 +1,5 @@
 import { getBackendUrl } from '@/lib/env';
+import { unstable_cache } from 'next/cache';
 
 export type ApiResult<T> =
   | { data: T; error: null }
@@ -24,6 +25,39 @@ const matchesShape = (value: unknown, expect: ExpectedShape): boolean =>
     ? Array.isArray(value)
     : typeof value === 'object' && value !== null && !Array.isArray(value);
 
+async function fetchEnvelopeData(
+  href: string,
+  expect: ExpectedShape,
+  timeoutMs: number,
+): Promise<unknown> {
+  const response = await fetch(href, {
+    headers: { Accept: 'application/json' },
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+
+  if (!response.ok) {
+    const failure = (await response.json().catch(() => null)) as ApiEnvelope | null;
+    const detail = failure?.request?.msg;
+    throw new Error(
+      detail ? `HTTP ${response.status}: ${detail}` : `HTTP ${response.status}`,
+    );
+  }
+
+  const envelope = (await response.json()) as ApiEnvelope;
+  const code = envelope.request?.code;
+
+  if (typeof code !== 'number' || code < 200 || code >= 300) {
+    const message = envelope.request?.msg ?? 'unknown error';
+    throw new Error(`API ${code ?? 'unknown'}: ${message}`);
+  }
+
+  if (!matchesShape(envelope.data, expect)) {
+    throw new Error(`Unexpected data shape (expected ${expect})`);
+  }
+
+  return envelope.data;
+}
+
 export async function serverGet<T>(
   path: string,
   {
@@ -42,38 +76,14 @@ export async function serverGet<T>(
       }
     });
 
-    const response = await fetch(url, {
-      headers: { Accept: 'application/json' },
-      signal: AbortSignal.timeout(timeoutMs),
-      next: { revalidate, tags },
+    const href = url.toString();
+    const cachedFetch = unstable_cache(fetchEnvelopeData, ['server-get', href], {
+      revalidate,
+      tags,
     });
 
-    if (!response.ok) {
-      const failure = (await response.json().catch(() => null)) as
-        | ApiEnvelope
-        | null;
-      const detail = failure?.request?.msg;
-      return {
-        data: null,
-        error: detail
-          ? `HTTP ${response.status}: ${detail}`
-          : `HTTP ${response.status}`,
-      };
-    }
-
-    const envelope = (await response.json()) as ApiEnvelope;
-    const code = envelope.request?.code;
-
-    if (typeof code !== 'number' || code < 200 || code >= 300) {
-      const message = envelope.request?.msg ?? 'unknown error';
-      return { data: null, error: `API ${code ?? 'unknown'}: ${message}` };
-    }
-
-    if (!matchesShape(envelope.data, expect)) {
-      return { data: null, error: `Unexpected data shape (expected ${expect})` };
-    }
-
-    return { data: envelope.data as T, error: null };
+    const data = (await cachedFetch(href, expect, timeoutMs)) as T;
+    return { data, error: null };
   } catch (error) {
     return {
       data: null,
