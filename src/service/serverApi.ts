@@ -7,6 +7,8 @@ export type ApiResult<T> =
 
 type ExpectedShape = 'array' | 'object';
 
+type FailureKind = 'http' | 'envelope' | 'shape' | 'timeout' | 'network';
+
 type ServerGetOptions = {
   expect: ExpectedShape;
   query?: Record<string, string | number | boolean | undefined>;
@@ -16,8 +18,24 @@ type ServerGetOptions = {
 };
 
 type ApiEnvelope = {
-  request?: { result?: string; code?: number; msg?: string };
+  request?: { result?: string; code?: number; msg?: string; key?: string };
   data?: unknown;
+};
+
+class ApiFailure extends Error {
+  constructor(
+    readonly kind: FailureKind,
+    message: string,
+    readonly status?: number,
+    readonly key?: string,
+  ) {
+    super(message);
+  }
+}
+
+const keyOf = (envelope: ApiEnvelope | null): string | undefined => {
+  const key = envelope?.request?.key;
+  return typeof key === 'string' ? key : undefined;
 };
 
 const matchesShape = (value: unknown, expect: ExpectedShape): boolean =>
@@ -37,9 +55,11 @@ async function fetchEnvelopeData(
 
   if (!response.ok) {
     const failure = (await response.json().catch(() => null)) as ApiEnvelope | null;
-    const detail = failure?.request?.msg;
-    throw new Error(
-      detail ? `HTTP ${response.status}: ${detail}` : `HTTP ${response.status}`,
+    throw new ApiFailure(
+      'http',
+      `HTTP ${response.status}`,
+      response.status,
+      keyOf(failure),
     );
   }
 
@@ -47,16 +67,44 @@ async function fetchEnvelopeData(
   const code = envelope.request?.code;
 
   if (typeof code !== 'number' || code < 200 || code >= 300) {
-    const message = envelope.request?.msg ?? 'unknown error';
-    throw new Error(`API ${code ?? 'unknown'}: ${message}`);
+    throw new ApiFailure(
+      'envelope',
+      `API ${code ?? 'unknown'}`,
+      response.status,
+      keyOf(envelope),
+    );
   }
 
   if (!matchesShape(envelope.data, expect)) {
-    throw new Error(`Unexpected data shape (expected ${expect})`);
+    throw new ApiFailure(
+      'shape',
+      `Unexpected data shape (expected ${expect})`,
+      response.status,
+    );
   }
 
   return envelope.data;
 }
+
+const classify = (error: unknown): ApiFailure => {
+  if (error instanceof ApiFailure) return error;
+  if (error instanceof Error && error.name === 'TimeoutError') {
+    return new ApiFailure('timeout', 'Request timed out');
+  }
+  return new ApiFailure('network', 'Network error');
+};
+
+const logFailure = (failure: ApiFailure, path: string, locale?: string) => {
+  console.error(
+    JSON.stringify({
+      kind: failure.kind,
+      path,
+      locale,
+      status: failure.status,
+      key: failure.key,
+    }),
+  );
+};
 
 export async function serverGet<T>(
   path: string,
@@ -68,6 +116,9 @@ export async function serverGet<T>(
     timeoutMs = 8000,
   }: ServerGetOptions,
 ): Promise<ApiResult<T>> {
+  const locale =
+    typeof query?.locale === 'string' ? query.locale : undefined;
+
   try {
     const url = new URL(path, getBackendUrl());
     Object.entries(query ?? {}).forEach(([key, value]) => {
@@ -85,9 +136,8 @@ export async function serverGet<T>(
     const data = (await cachedFetch(href, expect, timeoutMs)) as T;
     return { data, error: null };
   } catch (error) {
-    return {
-      data: null,
-      error: error instanceof Error ? error.message : 'Unknown error',
-    };
+    const failure = classify(error);
+    logFailure(failure, path, locale);
+    return { data: null, error: failure.message };
   }
 }
