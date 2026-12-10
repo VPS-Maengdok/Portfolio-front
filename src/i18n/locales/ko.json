@@ -93,48 +93,48 @@
     "mobileTitle": "이력서",
     "loading": "Fetching resume's data...",
     "empty": "현재 진행 중인 작업이며 번역이 곧 이루어질 예정입니다",
-    "hasVisa": "Non-EU visa required",
+    "hasVisa": "EU 외 지역 비자 필요",
     "pdfPreparation": "Preparing the PDF...",
     "contract": {
       "type": [
-        "Long term"
+        "장기 계약"
       ],
-      "description": "Contract type:"
+      "description": "계약 형태:"
     },
     "freelance": {
-      "true": "Freelance"
+      "true": "프리랜서"
     },
     "experience": {
-      "title": "workExperiences",
-      "actualWork": "Actual work",
+      "title": "경력사항",
+      "actualWork": "현재 근무 중",
       "mobileTitle": "경력"
     },
     "education": {
-      "title": "education"
+      "title": "학력"
     },
     "project": {
-      "title": "projects"
+      "title": "프로젝트"
     },
     "technology": {
-      "title": "technologies"
+      "title": "기술"
     },
     "skill": {
-      "title": "skills"
+      "title": "역량"
     },
     "link": {
-      "title": "links"
+      "title": "링크"
     },
     "expectedCountry": {
-      "description": "Willing to work from:"
+      "description": "근무 희망 지역:"
     },
     "visaAvailableFor": {
-      "description": "Visa available for:"
+      "description": "비자 발급 가능 국가:"
     },
     "language": {
-      "description": "Languagues:"
+      "description": "언어:"
     },
     "workType": {
-      "description": "work Type:"
+      "description": "근무 형태:"
     },
     "error": "지금은 데이터를 가져올 수 없습니다. 나중에 다시 시도해 주세요."
   },
