@@ -1,7 +1,10 @@
 {
   "header": {
     "pronounciation": "baldoki",
-    "title": ["Développeur Full Stack", "Développeur Back End"]
+    "title": [
+      "Développeur Full Stack",
+      "Développeur Back End"
+    ]
   },
   "menu": {
     "whoAmI": "Who Am I?",
@@ -91,7 +94,9 @@
     "hasVisa": "Non-EU visa required",
     "pdfPreparation": "Preparing the PDF...",
     "contract": {
-      "type": ["Long term"],
+      "type": [
+        "Long term"
+      ],
       "description": "Contract type:"
     },
     "freelance": {
@@ -99,7 +104,8 @@
     },
     "experience": {
       "title": "workExperiences",
-      "actualWork": "Actual work"
+      "actualWork": "Actual work",
+      "mobileTitle": "workExp"
     },
     "education": {
       "title": "education"
