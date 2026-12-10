@@ -61,15 +61,15 @@
       "description": [
         "<p>I have several passions: <strong>video games</strong>, <strong>Asia</strong> with its languages, history, and cultures, <strong>software development</strong>, and <strong>animals</strong>.</p>",
         "<p>In the world of video games, I have a particular affinity for <strong>MMORPGs</strong>. I enjoy the sense of continuous progression they offer, whether it involves optimizing rotations as a <span>DPS</span> or <span>healer</span>, or improving gear to remain competitive. Starting a new MMORPG is, for me, the ideal opportunity to discover a universe alongside other players, while working on the most suitable <span>build</span> for my playstyle to stay near the top of the <span>DPS meter</span>. I also appreciate the strategic depth of <strong>dungeons</strong>, <strong>raids</strong>, and <strong>world bosses</strong>, which require both learning and strong coordination.</p>",
-        "<p>My passion for Asia dates back to childhood. I was fascinated by <strong>calligraphy</strong>, <strong>mythology</strong>, and the distinctive aesthetics of these cultures. Over time, this curiosity deepened and led me to pursue a <strong>Bachelor’s degree in Korean</strong>, during which I studied not only the language, but also the <span>history</span>, <span>culture</span>, <span>anthropology</span>, and <span>politics</span> of Korea. My travels are primarily focused on Asia, and I intend to continue exploring this region as long as my desire to learn remains unfulfilled—even if it means returning to the same country multiple times.</p>",
-        "<p>Finally, my sensitivity toward <span>animals</span> has been with me since childhood. I once aspired to become a zoologist, but an internship with a veterinarian <span>—</span> during which I observed a surgical procedure <span>—</span> led me to reconsider that path. I nevertheless maintain a deep respect for professions related to animal care. These are essential roles that require particular attention to these majestic beings, whom it is <span>important to protect and care for</span>.</p>"
+        "<p>My passion for Asia dates back to childhood. I was fascinated by <strong>calligraphy</strong>, <strong>mythology</strong>, and the distinctive aesthetics of these cultures. Over time, this curiosity deepened and led me to pursue a <strong>Bachelor’s degree in Korean</strong>, during which I studied not only the language, but also the <span>history</span>, <span>culture</span>, <span>anthropology</span>, and <span>politics</span> of Korea. My travels are primarily focused on Asia, and I intend to continue exploring this region as long as my desire to learn remains unfulfilled, even if it means returning to the same country multiple times.</p>",
+        "<p>Finally, my sensitivity toward <span>animals</span> has been with me since childhood. I once aspired to become a zoologist, but an internship with a veterinarian, during which I observed a surgical procedure, led me to reconsider that path. I nevertheless maintain a deep respect for professions related to animal care. These are essential roles that require particular attention to these majestic beings, whom it is <span>important to protect and care for</span>.</p>"
       ]
     },
     "mentions": {
       "title": "specialThanks",
       "mobileTitle": "honour",
       "description": [
-        "<p>I would like to express my sincere gratitude to everyone who has provided support, kindness, or positive influence throughout my journey—whether in my life project, my learning process, or through meaningful collaborations:</p>",
+        "<p>I would like to express my sincere gratitude to everyone who has provided support, kindness, or positive influence throughout my journey, whether in my life project, my learning process, or through meaningful collaborations:</p>",
         "<ul><li><span>-></span> Idris C.</li><li><span>-></span> Nirund P.</li><li><span>-></span> David R.</li><li><span>-></span> Abder Z.</li><li><span>-></span> Yann C.-T.</li><li><span>-></span> Rémi R.</li><li><span>-></span> David P.</li><li><span>-></span> Hiren P.</li></ul>"
       ]
     }
@@ -141,7 +141,7 @@
     "languages": "Languages"
   },
   "meta": {
-    "title": "Axel Baldocchi — Full stack developer (Symfony, NestJS, React) · Paris",
+    "title": "Axel Baldocchi | Full stack developer (Symfony, NestJS, React) · Paris",
     "description": "Axel Baldocchi, full stack developer in Paris (Symfony, NestJS, React, TypeScript), available for permanent or freelance work.",
     "projects": "Projects",
     "cv": "Resume",
