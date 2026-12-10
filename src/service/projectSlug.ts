@@ -1,4 +1,5 @@
 import { routing } from '@/i18n/routing';
+import { hasLocale } from 'next-intl';
 import { Project, ProjectI18n } from '@/types/api/project.type';
 import { getProjects } from './api/project.api';
 
@@ -30,6 +31,10 @@ export async function resolveProject(
   slug: string,
   locale: string,
 ): Promise<ResolvedProject> {
+  if (!hasLocale(routing.locales, locale)) {
+    return { status: 'not-found' };
+  }
+
   const results = await Promise.all(
     routing.locales.map(async (candidate) => ({
       locale: candidate,

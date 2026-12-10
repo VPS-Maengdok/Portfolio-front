@@ -1,5 +1,7 @@
 import ProjectDetails from '@/component/layout/projectDetails';
 import { redirect } from '@/i18n/navigation';
+import { routing } from '@/i18n/routing';
+import { hasLocale } from 'next-intl';
 import { LocaleType } from '@/types/i18n/locale.type';
 import { getProject } from '@/service/api/project.api';
 import { decodeSlug, resolveProject } from '@/service/projectSlug';
@@ -13,6 +15,8 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug: rawSlug } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+
   const slug = decodeSlug(rawSlug);
   if (slug === null) return {};
 
@@ -40,6 +44,11 @@ export default async function ProjectPage({
   params: Promise<{ locale: string; slug: string }>;
 }) {
   const { locale, slug: rawSlug } = await params;
+
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
+
   const slug = decodeSlug(rawSlug);
 
   if (slug === null) {
