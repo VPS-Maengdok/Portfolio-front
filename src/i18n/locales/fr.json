@@ -1,7 +1,10 @@
 {
   "header": {
     "pronounciation": "baldoki",
-    "title": ["Développeur Full Stack", "Développeur Back End"]
+    "title": [
+      "Développeur Full Stack",
+      "Développeur Back End"
+    ]
   },
   "menu": {
     "whoAmI": "Qui suis-je ?",
@@ -77,11 +80,13 @@
   "projects": {
     "title": "projets",
     "loading": "Récupération de la liste des projets...",
-    "empty": "Il semblerait que la traduction ne soit pas encore prête... Passez sur une autre langue ou revenez plus tard."
+    "empty": "Il semblerait que la traduction ne soit pas encore prête... Passez sur une autre langue ou revenez plus tard.",
+    "error": "Impossible de récupérer les données pour le moment. Réessayez plus tard."
   },
   "projectDetails": {
     "loading": "Récupération des données du projet...",
-    "empty": "Il semblerait que la traduction ne soit pas encore prête... Passez sur une autre langue ou revenez plus tard."
+    "empty": "Il semblerait que la traduction ne soit pas encore prête... Passez sur une autre langue ou revenez plus tard.",
+    "error": "Impossible de récupérer les données pour le moment. Réessayez plus tard."
   },
   "resume": {
     "title": "curriculumVitae",
@@ -91,7 +96,9 @@
     "hasVisa": "Visa hors EU requis",
     "pdfPreparation": "Préparation du PDF...",
     "contract": {
-      "type": ["CDI"],
+      "type": [
+        "CDI"
+      ],
       "description": "Type de contrat :"
     },
     "freelance": {
@@ -128,6 +135,16 @@
     },
     "workType": {
       "description": "Télétravail :"
-    }
+    },
+    "error": "Impossible de récupérer les données pour le moment. Réessayez plus tard."
+  },
+  "a11y": {
+    "skipToContent": "Aller au contenu",
+    "mainMenu": "Menu principal",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "back": "Retour à la liste des projets",
+    "downloadCv": "Télécharger le CV (PDF)",
+    "languages": "Langues"
   }
 }

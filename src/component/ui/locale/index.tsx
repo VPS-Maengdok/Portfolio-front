@@ -1,86 +1,64 @@
+'use client';
+
 import Icon, { IconName } from '@/component/ui/icon';
 import { useI18n } from '@/i18n/i18nContext';
-import { getLocales } from '@/service/api/locale.api';
-import { Locale as L } from '@/types/api/locale.type';
+import { Link, usePathname } from '@/i18n/navigation';
+import { routing } from '@/i18n/routing';
 import { LocaleType } from '@/types/i18n/locale.type';
-import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import './style.css';
 
+const labels: Record<LocaleType, string> = {
+  fr: 'Français',
+  en: 'English',
+  ko: '한국어',
+};
+
 export default function Locale() {
-  const { locale, setLocale } = useI18n();
-  const [openLanguageDisplay, setOpenLanguageDisplay] =
-    useState<boolean>(false);
+  const { locale, t } = useI18n();
+  const pathname = usePathname();
+  const [isOpen, setIsOpen] = useState<boolean>(false);
 
-  const { data, isLoading } = useQuery<L[]>({
-    queryKey: ['locales'],
-    queryFn: () => getLocales(),
-    enabled: true,
-  });
-
-  const locales = data ?? [];
-
-  const selectedLocale =
-    locales.find((l: { shortened: string | null }) => l.shortened === locale) ??
-    locales[0];
-
-  const orderedLocales = selectedLocale
-    ? [
-        selectedLocale,
-        ...locales.filter(
-          (l: { shortened: string }) =>
-            l.shortened !== selectedLocale.shortened,
-        ),
-      ]
-    : locales;
-
-  const handleLanguageDisplay = (isHovered: boolean) => {
-    setOpenLanguageDisplay(isHovered);
-  };
-
-  const handleLanguage = (choice: LocaleType) => {
-    setLocale(choice);
-  };
+  // The selected language comes first, the others follow.
+  const ordered: LocaleType[] = [
+    locale,
+    ...routing.locales.filter((l) => l !== locale),
+  ];
+  const visible = isOpen ? ordered : [locale];
 
   return (
-    <div
-      className={`locale-icons ${openLanguageDisplay ? 'opened' : 'closed'}`}
-      onMouseEnter={() => handleLanguageDisplay(true)}
-      onMouseLeave={() => handleLanguageDisplay(false)}
+    <nav
+      className={`locale-icons ${isOpen ? 'opened' : 'closed'}`}
+      aria-label={t('a11y.languages')}
+      onMouseEnter={() => setIsOpen(true)}
+      onMouseLeave={() => setIsOpen(false)}
+      onFocus={() => setIsOpen(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setIsOpen(false);
+        }
+      }}
     >
-      {!isLoading && selectedLocale && (
-        <>
-          {!openLanguageDisplay && (
-            <div className="locale-list">
-              <Icon
-                key={selectedLocale.id}
-                className="locale-icon selected"
-                name={`${selectedLocale.shortened}Icon` as IconName}
-                size={30}
-                onClick={() =>
-                  handleLanguage(selectedLocale.shortened as LocaleType)
-                }
-              />
-            </div>
-          )}
-
-          {openLanguageDisplay && (
-            <div className="locale-list">
-              {orderedLocales.map((l: L) => (
-                <Icon
-                  key={l.id}
-                  className={`locale-icon ${
-                    locale === l.shortened ? 'selected' : ''
-                  }`}
-                  name={`${l.shortened}Icon` as IconName}
-                  size={30}
-                  onClick={() => handleLanguage(l.shortened as LocaleType)}
-                />
-              ))}
-            </div>
-          )}
-        </>
-      )}
-    </div>
+      <div className="locale-list">
+        {visible.map((l) => (
+          <Link
+            key={l}
+            href={pathname}
+            locale={l}
+            lang={l}
+            hrefLang={l}
+            aria-label={labels[l]}
+            aria-current={l === locale ? 'true' : undefined}
+            className="locale-link"
+          >
+            <Icon
+              className={`locale-icon ${l === locale ? 'selected' : ''}`}
+              name={`${l}Icon` as IconName}
+              size={30}
+            />
+          </Link>
+        ))}
+      </div>
+    </nav>
   );
 }

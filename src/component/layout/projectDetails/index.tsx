@@ -1,10 +1,9 @@
 'use client';
 
-import { useIsMobileScreen } from '@/app/hooks/useIsMobileScreen';
 import { normalizeTranslations } from '@/app/utils/normalizer/translation.normalizer';
 import Icon, { IconName } from '@/component/ui/icon';
 import { useI18n } from '@/i18n/i18nContext';
-import { getProject } from '@/service/api/project.api';
+import { Link as LocaleLink } from '@/i18n/navigation';
 import { Country } from '@/types/api/country.type';
 import { Link, LinkI18n } from '@/types/api/link.type';
 import { Project, ProjectI18n } from '@/types/api/project.type';
@@ -12,13 +11,12 @@ import { Skill, SkillI18n } from '@/types/api/skill.type';
 import { StatusI18n } from '@/types/api/status.type';
 import { Tag, TagI18n } from '@/types/api/tag.type';
 import { Technology } from '@/types/api/technology.type';
-import { useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import './style.css';
 
 type ProjectDetailsProps = {
-  project: number;
-  onSelectedProjectChange: (id: null) => void;
+  project: Project | null;
+  hasError?: boolean;
 };
 
 type UrlHolder = {
@@ -29,21 +27,13 @@ type UrlHolder = {
 const getCountryLabel = (country: Country): string =>
   country.i18n[0]?.label ?? '';
 
-export default function ProjectDetails(props: ProjectDetailsProps) {
-  const { locale, t } = useI18n();
+export default function ProjectDetails({
+  project: data,
+  hasError,
+}: ProjectDetailsProps) {
+  const { t } = useI18n();
   const cardRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
-  const isMobileScreen = useIsMobileScreen();
-
-  const { data, isLoading } = useQuery<Project>({
-    queryKey: [`project_${props.project}`, locale],
-    queryFn: () => getProject(props.project, locale),
-    enabled: true,
-  });
-
-  const handleOnClickReturn = () => {
-    props.onSelectedProjectChange(null);
-  };
 
   useEffect(() => {
     const node = cardRef.current;
@@ -65,37 +55,25 @@ export default function ProjectDetails(props: ProjectDetailsProps) {
     return () => observer.disconnect();
   }, [data]);
 
-  if (isLoading) {
+  if (hasError || !data) {
     return (
       <div className="project-details-container">
-        <div className="return" onClick={() => handleOnClickReturn()}>
-          <Icon
-            name="ArrowLeftIcon"
-            className={`icon arrow-return`}
-            size={24}
-            fill="#e1ca99"
-          />
-        </div>
-        <div className="project-details is-loading">
-          <p>{t('projectDetails.loading')}</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!data) {
-    return (
-      <div className="project-details-container">
-        <div className="return" onClick={() => handleOnClickReturn()}>
+        <LocaleLink
+          href="/projets"
+          className="return"
+          aria-label={t('a11y.back')}
+        >
           <Icon
             name="ArrowLeftIcon"
             className="icon arrow-return"
             size={24}
             fill="#e1ca99"
           />
-        </div>
+        </LocaleLink>
         <div className="project-details is-loading">
-          <p>{t('projectDetails.empty')}</p>
+          <p role={hasError ? 'alert' : undefined}>
+            {t(hasError ? 'projectDetails.error' : 'projectDetails.empty')}
+          </p>
         </div>
       </div>
     );
@@ -143,14 +121,14 @@ export default function ProjectDetails(props: ProjectDetailsProps) {
 
   return (
     <div className="project-details-container">
-      <div className="return" onClick={() => handleOnClickReturn()}>
+      <LocaleLink href="/projets" className="return" aria-label={t('a11y.back')}>
         <Icon
           name="ArrowLeftIcon"
           className="icon arrow-return"
           size={24}
           fill="#e1ca99"
         />
-      </div>
+      </LocaleLink>
       <div className="project-details">
         <div
           ref={cardRef}
@@ -205,7 +183,7 @@ export default function ProjectDetails(props: ProjectDetailsProps) {
                 {data.company && (
                   <p>
                     <span>@</span>
-                    <a href={getLinkHref(data.company)} target="_blank">
+                    <a href={getLinkHref(data.company)} target="_blank" rel="noopener noreferrer">
                       {data.company.label}
                     </a>
                     <span> | </span>
@@ -256,7 +234,7 @@ export default function ProjectDetails(props: ProjectDetailsProps) {
                   key={`${link.id}-${linkI18n.locale.id}`}
                   className="project-link"
                   href={getLinkHref(link)}
-                  target="_blank"
+                  target="_blank" rel="noopener noreferrer"
                 >
                   <Icon
                     name={link.icon as IconName}

@@ -15,20 +15,20 @@ import { useVisibilityObservers } from '@/app/utils/observer/visibility.observer
 import Card from '@/component/ui/card';
 import Icon, { IconName } from '@/component/ui/icon';
 import { useI18n } from '@/i18n/i18nContext';
-import { getFirstCurriculum, getPDFBlob } from '@/service/api/curriculum.api';
+import { getPdfUrl } from '@/service/api/curriculum.api';
 import { Curriculum } from '@/types/api/curriculum.type';
 import { Education } from '@/types/api/education.type';
 import { Experience } from '@/types/api/experience.type';
 import { Project } from '@/types/api/project.type';
-import { useQuery } from '@tanstack/react-query';
 import { useMemo, useRef, useState } from 'react';
 import './style.css';
 
 type ResumeProps = {
-  onSelectedProjectChange: (id: number | null) => void;
+  curriculum: Curriculum | null;
+  hasError?: boolean;
 };
 
-export default function Resume(props: ResumeProps) {
+export default function Resume({ curriculum: data, hasError }: ResumeProps) {
   const { locale, t, tList } = useI18n();
   const [visibleHeaderIds, setVisibleHeaderIds] = useState<number[]>([]);
   const [visibleExperienceIds, setVisibleExperienceIds] = useState<number[]>(
@@ -48,12 +48,6 @@ export default function Resume(props: ResumeProps) {
   const skillContainerRef = useRef<HTMLDivElement>(null);
   const className = 'resume';
   const isMobileScreen = useIsMobileScreen();
-
-  const { data, isLoading } = useQuery<Curriculum>({
-    queryKey: [`curriculum`, locale],
-    queryFn: () => getFirstCurriculum(locale),
-    enabled: true,
-  });
 
   const visibilityConfigs = useMemo(() => {
     if (!data) {
@@ -108,56 +102,18 @@ export default function Resume(props: ResumeProps) {
 
   useVisibilityObservers(visibilityConfigs);
 
-  if (isLoading) {
+  if (hasError || !data) {
     return (
       <div className={`${className}`}>
         <h2>{normalizeTitle(t, 'resume.title')}</h2>
         <div className={`${className}-container is-loading`}>
-          <p>{t('resume.loading')}</p>
+          <p role={hasError ? 'alert' : undefined}>
+            {t(hasError ? 'resume.error' : 'resume.empty')}
+          </p>
         </div>
       </div>
     );
   }
-
-  if (!data) {
-    return (
-      <div className={`${className}`}>
-        <h2>{normalizeTitle(t, 'resume.title')}</h2>
-        <div className={`${className}-container is-loading`}>
-          <p>{t('resume.empty')}</p>
-        </div>
-      </div>
-    );
-  }
-
-  const handleSelectedProject = (id: number) => {
-    props.onSelectedProjectChange(id);
-  };
-
-  const handlePDF = async () => {
-    if (!data) {
-      return;
-    }
-
-    const newTab = window.open('', '_blank');
-    if (!newTab) {
-      return;
-    }
-
-    if (newTab.document.body) {
-      newTab.document.body.textContent = `${t('resume.pdfPreparation')}`;
-    }
-
-    try {
-      const blob = await getPDFBlob(data.id, locale, 'inline');
-      const url = URL.createObjectURL(blob);
-      newTab.location.href = url;
-      setTimeout(() => URL.revokeObjectURL(url), 60_000);
-    } catch (error) {
-      console.error(error);
-      newTab.close();
-    }
-  };
 
   return (
     <div className={`${className}`}>
@@ -168,13 +124,20 @@ export default function Resume(props: ResumeProps) {
             isMobileScreen ? 'resume.mobileTitle' : 'resume.title',
           )}
         </h2>
-        <Icon
-          name={`DownloadIcon` as IconName}
-          className={`icon ${className}-download`}
-          fill="#e1ca99"
-          size={30}
-          onClick={() => handlePDF()}
-        />
+        <a
+          className={`${className}-download-link`}
+          href={getPdfUrl(data.id, locale)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t('a11y.downloadCv')}
+        >
+          <Icon
+            name={`DownloadIcon` as IconName}
+            className={`icon ${className}-download`}
+            fill="#e1ca99"
+            size={30}
+          />
+        </a>
       </div>
 
       <div className={`${className}-container`}>
@@ -266,7 +229,7 @@ export default function Resume(props: ResumeProps) {
                     project,
                     t,
                     `${className}-project`,
-                    (id: number) => handleSelectedProject(id),
+                    true,
                     isMobileScreen,
                   )}
                   visible={visibleProjectIds}

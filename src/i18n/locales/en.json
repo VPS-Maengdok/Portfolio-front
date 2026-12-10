@@ -80,11 +80,13 @@
   "projects": {
     "title": "projects",
     "loading": "Fetching project list data...",
-    "empty": "Looks like the translation is not ready yet... Please, change the language or come back later."
+    "empty": "Looks like the translation is not ready yet... Please, change the language or come back later.",
+    "error": "Unable to fetch the data right now. Please try again later."
   },
   "projectDetails": {
     "loading": "Fetching project's data...",
-    "empty": "Looks like the translation is not ready yet... Please, change the language or come back later."
+    "empty": "Looks like the translation is not ready yet... Please, change the language or come back later.",
+    "error": "Unable to fetch the data right now. Please try again later."
   },
   "resume": {
     "title": "resume",
@@ -133,6 +135,16 @@
     },
     "workType": {
       "description": "work Type:"
-    }
+    },
+    "error": "Unable to fetch the data right now. Please try again later."
+  },
+  "a11y": {
+    "skipToContent": "Skip to content",
+    "mainMenu": "Main menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "back": "Back to the project list",
+    "downloadCv": "Download the resume (PDF)",
+    "languages": "Languages"
   }
 }

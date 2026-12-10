@@ -3,9 +3,16 @@ import type { Metadata } from 'next';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import { getTranslations } from 'next-intl/server';
+import { searchLink } from '@/service/api/link.api';
 import ClientLayout from '../clientLayout';
+import '../a11y.css';
 import '../globals.css';
-import QueryClientProviderWrapper from '../utils/wrapper/queryClient.wrapper';
+
+// Data comes from the back-end on each request (its responses are cached by
+// the Next.js data cache): a back-end outage at build time must not freeze
+// an error page into the output.
+export const dynamic = 'force-dynamic';
 
 const SITE_URL = 'https://maengdok.fr';
 const TITLE =
@@ -85,6 +92,12 @@ export default async function LocaleLayout({
   }
   setRequestLocale(locale);
 
+  const [github, linkedin, a11y] = await Promise.all([
+    searchLink('Github', locale),
+    searchLink('Linkedin', locale),
+    getTranslations({ locale, namespace: 'a11y' }),
+  ]);
+
   return (
     <html lang={locale}>
       <body>
@@ -94,10 +107,13 @@ export default async function LocaleLayout({
             __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c'),
           }}
         />
+        <a className="skip-link" href="#main">
+          {a11y('skipToContent')}
+        </a>
         <NextIntlClientProvider>
-          <QueryClientProviderWrapper>
-            <ClientLayout>{children}</ClientLayout>
-          </QueryClientProviderWrapper>
+          <ClientLayout links={{ github: github.data, linkedin: linkedin.data }}>
+            {children}
+          </ClientLayout>
         </NextIntlClientProvider>
       </body>
     </html>

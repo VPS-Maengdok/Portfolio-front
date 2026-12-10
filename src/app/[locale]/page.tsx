@@ -1,4 +1,4 @@
-import Body from '@/component/layout/body';
+import Introduction from '@/component/layout/introduction';
 import { setRequestLocale } from 'next-intl/server';
 
 export default async function Home({
@@ -8,5 +8,5 @@ export default async function Home({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <Body />;
+  return <Introduction />;
 }
