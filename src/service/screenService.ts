@@ -28,7 +28,6 @@ class ScreenService {
       this.listeners.forEach((cb) => cb(this.isMobile));
     };
 
-    // Safari compatibility
     if (typeof mql.addEventListener === 'function') {
       mql.addEventListener('change', handler);
     } else {

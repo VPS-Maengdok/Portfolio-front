@@ -127,8 +127,8 @@
 .card .resume-project-description {
   min-height: min-content;
   overflow: none;
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
   text-align: justify;
   margin: 20px 0px;
   align-content: center;
@@ -139,8 +139,8 @@
 .card .project-list-project-description {
   flex: 1;
   overflow: auto;
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
   text-align: justify;
   width: 80%;
   margin: 20px 0;

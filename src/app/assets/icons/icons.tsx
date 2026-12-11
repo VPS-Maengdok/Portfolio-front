@@ -23,7 +23,6 @@ import SymfonyIcon from './technology/symfony.icon';
 import TypescriptIcon from './technology/typescript.icon';
 
 export const icons = {
-  /** TECHNOLOGIES */
   PhpIcon,
   PythonIcon,
   SymfonyIcon,
@@ -36,7 +35,6 @@ export const icons = {
   MysqlIcon,
   ReactnativeIcon: ReactIcon,
 
-  /** MISC */
   GithubIcon,
   GitlabIcon,
   ArrowLeftIcon,
@@ -45,7 +43,6 @@ export const icons = {
   DownloadIcon,
   MenuIcon,
 
-  /** FLAGS */
   frIcon: FrIcon,
   enIcon: EnIcon,
   koIcon: KoIcon,
