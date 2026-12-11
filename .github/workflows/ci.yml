@@ -1,7 +1,5 @@
 name: ci
 
-# Runs on every pull request and on pushes to the long-lived branches.
-# Nothing here is pushed or deployed: see release.yml and deploy.yml.
 on:
   pull_request:
   push:
@@ -16,9 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Placeholder when the repository variable is not available (pull requests from forks)
   NEXT_PUBLIC_BACK_END_URL: ${{ vars.NEXT_PUBLIC_BACK_END_URL || 'https://api.example.com' }}
-  # gitleaks CLI image (the gitleaks GitHub Action needs a paid licence for organisations)
   GITLEAKS_IMAGE: zricethezav/gitleaks:v8.28.0@sha256:cdbb7c955abce02001a9f6c9f602fb195b7fadc1e812065883f695d1eeaba854
 
 jobs:
@@ -62,8 +58,6 @@ jobs:
         with:
           node-version: '24'
 
-      # Reads package-lock.json only. Fails on a high or critical advisory in a
-      # production dependency; lower severities are reported, not blocking.
       - name: npm audit
         run: npm audit --omit=dev --audit-level=high
 
@@ -103,7 +97,6 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      # Scans only the commits brought by the pull request or the push.
       - name: gitleaks
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -117,7 +110,6 @@ jobs:
           elif [ -n "$PUSH_BEFORE" ] && git cat-file -e "$PUSH_BEFORE^{commit}" 2>/dev/null; then
             range="$PUSH_BEFORE..$PUSH_AFTER"
           else
-            # New branch (before = 0000...): scan its whole history
             range="$PUSH_AFTER"
           fi
           echo "Scanning $range"
@@ -136,7 +128,6 @@ jobs:
         with:
           persist-credentials: false
 
-      # Offline tests of the version selection (fixtures, nothing is deleted).
       - name: Test ghcr-cleanup.sh
         run: ./.github/scripts/ghcr-cleanup.test.sh
 
@@ -151,16 +142,13 @@ jobs:
         with:
           persist-credentials: false
 
-      # Docker compose v2 and jq are installed on ubuntu runners.
       - name: Test check-published-ports.sh
         run: ./.github/scripts/check-published-ports.test.sh
 
-      # The same script must also run with bash 3.2 (macOS): docker is stubbed there.
       - name: Test check-published-ports.sh with bash 3.2
         run: >-
           docker run --rm -v "$PWD:/w:ro" -w /w bash:3.2
           sh -c 'apk add -q jq >/dev/null && bash .github/scripts/check-published-ports.bash32.test.sh'
 
-      # Only Traefik may publish 80/443; any other published port must be on loopback.
       - name: Check docker-compose.prod.yaml
         run: ./.github/scripts/check-published-ports.sh
