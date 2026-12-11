@@ -1,0 +1,62 @@
+.skip-link {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  padding: 8px 16px;
+  background: #060606;
+  color: #e1ca99;
+  transform: translateY(-120%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #e1ca99;
+  outline-offset: 2px;
+}
+
+.menu > h2 a {
+  color: inherit;
+  text-decoration: none;
+  display: block;
+}
+
+.card-stretched-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-stretched-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.return {
+  display: block;
+  width: fit-content;
+}
+
+.hamburger-button,
+.locale-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  display: block;
+  cursor: pointer;
+}
+
+.body-overlay {
+  border: 0;
+  padding: 0;
+  cursor: default;
+}
+
+.resume .resume-download-link {
+  align-self: center;
+  display: flex;
+}

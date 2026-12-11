@@ -1,49 +1,38 @@
-'use client';
-
 import Icon from '@/component/ui/icon';
 import Locale from '@/component/ui/locale';
-import { searchLink } from '@/service/api/link.api';
-import { Link } from '@/types/api/link.type';
-import { useQuery } from '@tanstack/react-query';
+import { normalizeTranslations } from '@/app/utils/normalizer/translation.normalizer';
+import { Link, LinkI18n } from '@/types/api/link.type';
+import type { SocialLinks } from '../sidePanel';
 import './style.css';
 
-export default function Footer() {
-  const { data: linkedinData, isLoading: linkedinIsLoading } = useQuery<Link>({
-    queryKey: ['linkedin-link'],
-    queryFn: () => searchLink('Linkedin'),
-    enabled: true,
-  });
-  const { data: githubData, isLoading: githubIsLoading } = useQuery<Link>({
-    queryKey: ['github-link'],
-    queryFn: () => searchLink('Github'),
-    enabled: true,
-  });
+function SocialLink({ link, name }: { link: Link | null; name: string }) {
+  if (!link) return null;
+
+  const label =
+    normalizeTranslations<LinkI18n>(link.i18n)[0]?.label ?? name;
 
   return (
-    <div className="footer">
+    <a
+      href={link.url ?? undefined}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+    >
+      <Icon className={`footer-${name}-icon`} name={link.icon} size={30} />
+    </a>
+  );
+}
+
+export default function Footer({ links }: { links: SocialLinks }) {
+  return (
+    <footer className="footer">
       <div className="footer-github-icon-container">
-        {!githubIsLoading && githubData && (
-          <a href={githubData.url ?? undefined} target="_blank">
-            <Icon
-              className="footer-github-icon"
-              name={githubData.icon}
-              size={30}
-            />
-          </a>
-        )}
+        <SocialLink link={links.github} name="github" />
       </div>
       <div className="footer-linkedin-icon-container">
-        {!linkedinIsLoading && linkedinData && (
-          <a href={linkedinData.url ?? undefined} target="_blank">
-            <Icon
-              className="footer-linkedin-icon"
-              name={linkedinData.icon}
-              size={30}
-            />
-          </a>
-        )}
+        <SocialLink link={links.linkedin} name="linkedin" />
       </div>
       <Locale />
-    </div>
+    </footer>
   );
 }

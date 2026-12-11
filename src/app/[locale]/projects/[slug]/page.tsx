@@ -1,0 +1,78 @@
+import ProjectDetails from '@/component/layout/projectDetails';
+import { redirect } from '@/i18n/navigation';
+import { routing } from '@/i18n/routing';
+import { hasLocale } from 'next-intl';
+import { LocaleType } from '@/types/i18n/locale.type';
+import { getProject } from '@/service/api/project.api';
+import { decodeSlug, resolveProject } from '@/service/projectSlug';
+import { pathFor } from '@/lib/seo';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug: rawSlug } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+
+  const slug = decodeSlug(rawSlug);
+  if (slug === null) return {};
+
+  const resolved = await resolveProject(slug, locale);
+  if (resolved.status !== 'ok') return {};
+
+  const i18n = Array.isArray(resolved.project.i18n)
+    ? resolved.project.i18n[0]
+    : resolved.project.i18n;
+
+  return {
+    title: i18n?.label,
+    alternates: {
+      canonical: pathFor(
+        locale,
+        `/projects/${encodeURIComponent(resolved.canonicalSlug)}`,
+      ),
+    },
+  };
+}
+
+export default async function ProjectPage({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}) {
+  const { locale, slug: rawSlug } = await params;
+
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
+
+  const slug = decodeSlug(rawSlug);
+
+  if (slug === null) {
+    notFound();
+  }
+
+  const resolved = await resolveProject(slug, locale);
+
+  if (resolved.status === 'not-found') {
+    notFound();
+  }
+
+  if (resolved.status === 'error') {
+    return <ProjectDetails project={null} hasError />;
+  }
+
+  if (resolved.canonicalSlug !== slug) {
+    redirect({
+      href: `/projects/${encodeURIComponent(resolved.canonicalSlug)}`,
+      locale: locale as LocaleType,
+    });
+  }
+
+  const detail = await getProject(resolved.project.id, locale);
+
+  return <ProjectDetails project={detail.data} hasError={detail.error !== null} />;
+}

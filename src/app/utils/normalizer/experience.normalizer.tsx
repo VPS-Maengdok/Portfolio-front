@@ -1,3 +1,4 @@
+import { LocaleType } from '@/types/i18n/locale.type';
 import { Experience, ExperienceI18n } from '@/types/api/experience.type';
 import { TranslateFn } from '@/types/i18n/translate.type';
 import { normalizeCountry } from './country.normalizer';
@@ -11,6 +12,7 @@ export const normalizeExperience = (
   t: TranslateFn,
   className: string,
   isMobileScreen: boolean = false,
+  locale: LocaleType = 'fr',
 ) => {
   return (
     <div className={`${className}-container`}>
@@ -51,14 +53,14 @@ export const normalizeExperience = (
                 <span>{'|'}</span>
 
                 <div className={`${className}-company-dates`}>
-                  <p>{normalizeDate(experience.startingDate)}</p>
+                  <p>{normalizeDate(experience.startingDate, locale)}</p>
                   <span> {'->'} </span>
                   {experience.isCurrentWork ? (
                     <p>{t('resume.experience.actualWork')}</p>
                   ) : (
                     <p>
                       {experience.endingDate
-                        ? normalizeDate(experience.endingDate)
+                        ? normalizeDate(experience.endingDate, locale)
                         : undefined}
                     </p>
                   )}
@@ -80,7 +82,7 @@ export const normalizeExperience = (
 
           {experience?.skill && experience.skill.length > 0 && (
             <div>
-              <h6>Skills</h6>
+              <h6>{t('common.skills')}</h6>
               {normalizeSkills(experience.skill, `${className}-skill`)}
             </div>
           )}

@@ -1,3 +1,4 @@
+import { Link } from '@/i18n/navigation';
 import { Project, ProjectI18n } from '@/types/api/project.type';
 import { TranslateFn } from '@/types/i18n/translate.type';
 import { normalizeSkills } from './skill.normalizer';
@@ -8,7 +9,7 @@ export const normalizeProject = (
   project: Project,
   t: TranslateFn,
   className: string,
-  onClick?: (id: number) => void,
+  isLinkable = false,
   isMobileScreen = false,
 ) => {
   const getProjectType = (project: Project) => {
@@ -26,7 +27,7 @@ export const normalizeProject = (
           key={`${className}-${project.id}-${i18n.locale.id}`}
           className={`${className}-content`}
           data-project-id={project.id}
-          onClick={onClick ? () => onClick(project.id) : undefined}
+          style={isLinkable ? { position: 'relative' } : undefined}
         >
           <div className={`${className}-header`}>
             <div className={`${className}-technology-container`}>
@@ -46,7 +47,18 @@ export const normalizeProject = (
                 )}
               </p>
             </div>
-            <h5>{i18n.label}</h5>
+            <h5>
+              {isLinkable ? (
+                <Link
+                  href={`/projects/${encodeURIComponent(i18n.slug || String(project.id))}`}
+                  className="card-stretched-link"
+                >
+                  {i18n.label}
+                </Link>
+              ) : (
+                i18n.label
+              )}
+            </h5>
           </div>
 
           {i18n?.shortDescription && (
@@ -69,7 +81,7 @@ export const normalizeProject = (
 
           {project?.skill && project.skill.length > 0 && (
             <div className={`${className}-skill-block`}>
-              <h6>Skills</h6>
+              <h6>{t('common.skills')}</h6>
               {normalizeSkills(project.skill, `${className}-skill`)}
             </div>
           )}

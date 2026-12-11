@@ -1,7 +1,10 @@
 {
   "header": {
     "pronounciation": "baldoki",
-    "title": ["Développeur Full Stack", "Développeur Back End"]
+    "title": [
+      "Développeur Full Stack",
+      "Développeur Back End"
+    ]
   },
   "menu": {
     "whoAmI": "Qui suis-je ?",
@@ -11,13 +14,10 @@
     "cv": "Curriculum",
     "cvSelected": "curriculum"
   },
-  "body": {
-    "projects": "projets"
-  },
   "misc": {
     "projectType": {
       "workProject": "Projet d'entreprise",
-      "schoolProject": "Project scolaire",
+      "schoolProject": "Projet scolaire",
       "sideProject": "Projet personnel"
     }
   },
@@ -62,7 +62,7 @@
         "<p>J’ai plusieurs passions : les <strong>jeux vidéo</strong>, l’<strong>Asie</strong> avec ses langues, son histoire et ses cultures, le <strong>développement</strong> ainsi que les <strong>animaux</strong>.</p>",
         "<p>Dans l’univers du jeu vidéo, j’ai un attrait particulier pour les <strong>MMORPG</strong>. J’apprécie la progression continue qu’ils offrent, qu’il s’agisse d’optimiser ses cycles en tant que <span>DPS</span> ou <span>soigneur</span>, ou d’améliorer son équipement pour rester compétitif. Commencer un nouveau MMORPG est pour moi l’occasion idéale de découvrir un univers en même temps que les autres joueurs, tout en travaillant sur le <span>build</span> le plus adapté à mon style de jeu afin de rester dans le haut du <span>DPS meter</span>. J’apprécie également la dimension stratégique des <strong>donjons</strong>, <strong>raids</strong> et <strong>world boss</strong>, qui demandent un véritable apprentissage et une excellente coordination.</p>",
         "<p>Ma passion pour l’Asie remonte à l’enfance. J’étais fasciné par la <strong>calligraphie</strong>, par la <strong>mythologie</strong> et par l’esthétique propre à ces cultures. Avec le temps, cette curiosité s’est renforcée, au point de me mener vers une <strong>licence de coréen</strong>, au cours de laquelle j’ai étudié non seulement la langue, mais aussi l’<span>histoire</span>, la <span>culture</span>, l’<span>anthropologie</span> et la <span>politique</span> de la Corée. Mes voyages sont principalement orientés vers l’Asie, et je continuerai à explorer cette région tant que je n’aurai pas assouvi ma soif d’apprentissage, quitte à retourner plusieurs fois dans un même pays.</p>",
-        "<p>Enfin, ma sensibilité pour les <span>animaux</span> m’accompagne depuis l’enfance. Je souhaitais devenir zoologiste, mais un stage chez un vétérinaire <span>—</span> durant lequel j’ai assisté à une opération <span>—</span> m’a fait reconsidérer cette voie. Je garde néanmoins un profond respect pour les métiers en lien avec les animaux. Ce sont des professions essentielles, qui demandent une attention particulière à ces êtres majestueux qu’il est <span>important de protéger et d’aimer</span>.</p>"
+        "<p>Enfin, ma sensibilité pour les <span>animaux</span> m’accompagne depuis l’enfance. Je souhaitais devenir zoologiste, mais un stage chez un vétérinaire, durant lequel j’ai assisté à une opération, m’a fait reconsidérer cette voie. Je garde néanmoins un profond respect pour les métiers en lien avec les animaux. Ce sont des professions essentielles, qui demandent une attention particulière à ces êtres majestueux qu’il est <span>important de protéger et d’aimer</span>.</p>"
       ]
     },
     "mentions": {
@@ -70,32 +70,32 @@
       "mobileTitle": "remerciements",
       "description": [
         "<p>Je tiens à exprimer ma gratitude envers toutes les personnes qui ont apporté du soutien, de la bienveillance ou une influence positive dans mon parcours, que ce soit dans mon projet de vie, mon apprentissage ou au travers de collaborations enrichissantes :</p>",
-        "<ul><li><span>-></span> Idris C.</li><li><span>-></span> Nirund P.</li><li><span>-></span> David R.</li><li><span>-></span> Abder. Z.</li></li><span>-></span> Yann C.-T.</li><li><span>-></span> Rémi R.</li><li><span>-></span> David P.</li><li><span>-></span> Hiren P.</li></ul>"
+        "<ul><li><span>-></span> Idris C.</li><li><span>-></span> Nirund P.</li><li><span>-></span> David R.</li><li><span>-></span> Abder Z.</li><li><span>-></span> Yann C.-T.</li><li><span>-></span> Rémi R.</li><li><span>-></span> David P.</li><li><span>-></span> Hiren P.</li></ul>"
       ]
     }
   },
   "projects": {
     "title": "projets",
-    "loading": "Récupération de la liste des projets...",
-    "empty": "Il semblerait que la traduction ne soit pas encore prête... Passez sur une autre langue ou revenez plus tard."
+    "empty": "Il semblerait que la traduction ne soit pas encore prête... Passez sur une autre langue ou revenez plus tard.",
+    "error": "Impossible de récupérer les données pour le moment. Réessayez plus tard."
   },
   "projectDetails": {
-    "loading": "Récupération des données du projet...",
-    "empty": "Il semblerait que la traduction ne soit pas encore prête... Passez sur une autre langue ou revenez plus tard."
+    "empty": "Il semblerait que la traduction ne soit pas encore prête... Passez sur une autre langue ou revenez plus tard.",
+    "error": "Impossible de récupérer les données pour le moment. Réessayez plus tard."
   },
   "resume": {
     "title": "curriculumVitae",
     "mobileTitle": "cv",
-    "loading": "Récupération des données du Curriculum...",
     "empty": "Il semblerait que la traduction ne soit pas encore prête... Passez sur une autre langue ou revenez plus tard.",
     "hasVisa": "Visa hors EU requis",
-    "pdfPreparation": "Préparation du PDF...",
     "contract": {
-      "type": ["CDI"],
-      "description": "Type de contrat :"
+      "type": [
+        "CDI en télétravail"
+      ],
+      "description": "Recherche :"
     },
     "freelance": {
-      "true": "Freelance"
+      "true": "ouvert au freelance"
     },
     "experience": {
       "title": "experiencesProfessionnelles",
@@ -127,7 +127,32 @@
       "description": "Langues :"
     },
     "workType": {
-      "description": "Télétravail :"
-    }
+      "description": "Mode de travail :"
+    },
+    "error": "Impossible de récupérer les données pour le moment. Réessayez plus tard."
+  },
+  "a11y": {
+    "skipToContent": "Aller au contenu",
+    "mainMenu": "Menu principal",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "back": "Retour à la liste des projets",
+    "downloadCv": "Télécharger le CV (PDF)",
+    "languages": "Langues"
+  },
+  "meta": {
+    "title": "Axel Baldocchi | Développeur full stack (Symfony, NestJS, React) · Paris",
+    "description": "Axel Baldocchi, développeur full stack à Paris (Symfony, NestJS, React, TypeScript), disponible en CDI en télétravail ou en freelance.",
+    "projects": "Projets",
+    "cv": "CV",
+    "jobTitle": "Développeur full stack"
+  },
+  "languages": {
+    "fr": "Français",
+    "en": "Anglais",
+    "ko": "Coréen"
+  },
+  "common": {
+    "skills": "Compétences"
   }
 }

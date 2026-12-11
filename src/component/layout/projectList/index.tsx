@@ -6,79 +6,42 @@ import { normalizeTitle } from '@/app/utils/normalizer/title.normalizer';
 import { useVisibilityObserver } from '@/app/utils/observer/visibility.observer';
 import Card from '@/component/ui/card';
 import { useI18n } from '@/i18n/i18nContext';
-import { getProjects } from '@/service/api/project.api';
 import { Project } from '@/types/api/project.type';
-import { useQuery } from '@tanstack/react-query';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import './style.css';
 
 type ProjectListProps = {
-  onSelectedProjectChange: (id: number | null) => void;
+  projects: Project[] | null;
+  hasError?: boolean;
 };
 
-export default function ProjectList(props: ProjectListProps) {
+export default function ProjectList({ projects, hasError }: ProjectListProps) {
   const { t } = useI18n();
   const isMobileScreen = useIsMobileScreen();
-  const [locale, setLocale] = useState<string | null>(() =>
-    typeof window !== 'undefined' ? localStorage.getItem('locale') : null,
-  );
   const [visibleProjectIds, setVisibleProjectIds] = useState<number[]>([]);
   const projectContainerRef = useRef<HTMLDivElement>(null);
   const className = 'project-list';
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-
-    const handleStorage = () => setLocale(localStorage.getItem('locale'));
-    window.addEventListener('storage', handleStorage);
-    window.addEventListener('locale-change', handleStorage);
-    return () => {
-      window.removeEventListener('storage', handleStorage);
-      window.removeEventListener('locale-change', handleStorage);
-    };
-  }, []);
-
-  const { data, isLoading } = useQuery<Project[]>({
-    queryKey: ['projects', locale],
-    queryFn: () => getProjects(locale || undefined),
-    enabled: true,
-  });
 
   useVisibilityObserver({
     containerRef: projectContainerRef,
     itemSelector: `.${className}-project-content`,
     datasetKey: 'projectId',
     setVisibleIds: setVisibleProjectIds,
-    dependencies: [data],
+    dependencies: [projects],
   });
 
-  const handleSelectedProject = (id: number) => {
-    props.onSelectedProjectChange(id);
-  };
-
-  if (isLoading) {
+  if (hasError || !projects || projects.length === 0) {
     return (
       <div className={`${className}`}>
         <h2>{normalizeTitle(t, 'projects.title')}</h2>
         <div className={`${className}-container is-loading`}>
-          <p>{t('projects.loading')}</p>
+          <p role={hasError ? 'alert' : undefined}>
+            {t(hasError ? 'projects.error' : 'projects.empty')}
+          </p>
         </div>
       </div>
     );
   }
-
-  if (!isLoading && !data) {
-    return (
-      <div className={`${className}`}>
-        <h2>{normalizeTitle(t, 'projects.title')}</h2>
-        <div className={`${className}-container is-loading`}>
-          <p>{t('projects.empty')}</p>
-        </div>
-      </div>
-    );
-  }
-
-  const projects = data ?? [];
 
   return (
     <div className={`${className}`}>
@@ -92,7 +55,7 @@ export default function ProjectList(props: ProjectListProps) {
               project,
               t,
               `${className}-project`,
-              (id: number) => handleSelectedProject(id),
+              true,
               isMobileScreen,
             )}
             visible={visibleProjectIds}

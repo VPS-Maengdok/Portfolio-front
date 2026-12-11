@@ -1,3 +1,5 @@
+import { TranslateFn } from '@/types/i18n/translate.type';
+import { LocaleType } from '@/types/i18n/locale.type';
 import { Education, EducationI18n } from '@/types/api/education.type';
 import { normalizeCountry } from './country.normalizer';
 import { normalizeDate } from './date.normalizer';
@@ -7,8 +9,10 @@ import { normalizeTranslations } from './translation.normalizer';
 
 export const normalizeEducation = (
   education: Education,
+  t: TranslateFn,
   className: string,
   isMobileScreen: boolean = false,
+  locale: LocaleType = 'fr',
 ) => {
   return (
     <div className={`${className}-container`}>
@@ -52,11 +56,11 @@ export const normalizeEducation = (
                 <span>{'|'}</span>
 
                 <div className={`${className}-school-dates`}>
-                  <p>{normalizeDate(education.startingDate)}</p>
+                  <p>{normalizeDate(education.startingDate, locale)}</p>
                   <span>{'->'}</span>
                   <p>
                     {education.endingDate
-                      ? normalizeDate(education.endingDate)
+                      ? normalizeDate(education.endingDate, locale)
                       : undefined}
                   </p>
                 </div>
@@ -77,7 +81,7 @@ export const normalizeEducation = (
 
           {education?.skill && education.skill.length > 0 && (
             <div>
-              <h6>Skills</h6>
+              <h6>{t('common.skills')}</h6>
               {normalizeSkills(education.skill, `${className}-skill`)}
             </div>
           )}

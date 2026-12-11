@@ -13,7 +13,7 @@ export const normalizeLinks = (links: Link[], className: string) => {
         <div key={`${className}-${link.id}`} className={`${className}-content`}>
           <a
             href={link?.url ?? link?.repositoryUrl ?? undefined}
-            target="_blank"
+            target="_blank" rel="noopener noreferrer"
           >
             <Icon
               name={link.icon as IconName}

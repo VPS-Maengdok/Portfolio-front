@@ -1,14 +1,30 @@
 'use client';
 
+import { useMenuControl } from '@/app/clientLayout';
 import { useI18n } from '@/i18n/i18nContext';
+import { Link, usePathname } from '@/i18n/navigation';
 import { TranslateFn } from '@/types/i18n/translate.type';
-import { MenuItems } from '@/types/layout/menu.type';
 import { JSX } from 'react';
 import './style.css';
 
-type MenuProps = {
-  selected: MenuItems;
-  onSelect: (key: MenuItems) => void;
+type MenuItems = 'me' | 'projects' | 'cv';
+
+const items: { key: MenuItems; href: string; label: string; selected: string }[] =
+  [
+    { key: 'me', href: '/', label: 'menu.whoAmI', selected: 'menu.whoAmISelected' },
+    {
+      key: 'projects',
+      href: '/projects',
+      label: 'menu.projects',
+      selected: 'menu.projectsSelected',
+    },
+    { key: 'cv', href: '/cv', label: 'menu.cv', selected: 'menu.cvSelected' },
+  ];
+
+const currentItem = (pathname: string): MenuItems => {
+  if (pathname.startsWith('/projects')) return 'projects';
+  if (pathname.startsWith('/cv')) return 'cv';
+  return 'me';
 };
 
 const formatTitle = (
@@ -36,47 +52,33 @@ const formatTitle = (
   );
 };
 
-export default function Menu(props: MenuProps) {
+export default function Menu() {
   const { t } = useI18n();
+  const pathname = usePathname();
+  const setOpenMenu = useMenuControl();
+  const selected = currentItem(pathname);
 
   return (
-    <div className="menu">
-      <h2
-        className={props.selected === 'me' ? 'selected' : ''}
-        onClick={() => {
-          props.onSelect('me');
-        }}
-      >
-        {props.selected === 'me' ? (
-          <>{formatTitle(t, 'menu.whoAmISelected', 0, true)}</>
-        ) : (
-          <>{formatTitle(t, 'menu.whoAmI', 0)}</>
-        )}
-      </h2>
-      <h2
-        className={props.selected === 'projects' ? 'selected' : ''}
-        onClick={() => {
-          props.onSelect('projects');
-        }}
-      >
-        {props.selected === 'projects' ? (
-          <>{formatTitle(t, 'menu.projectsSelected', 1, true)}</>
-        ) : (
-          <>{formatTitle(t, 'menu.projects', 1)}</>
-        )}
-      </h2>
-      <h2
-        className={props.selected === 'cv' ? 'selected' : ''}
-        onClick={() => {
-          props.onSelect('cv');
-        }}
-      >
-        {props.selected === 'cv' ? (
-          <>{formatTitle(t, 'menu.cvSelected', 2, true)}</>
-        ) : (
-          <>{formatTitle(t, 'menu.cv', 2)}</>
-        )}
-      </h2>
-    </div>
+    <nav className="menu" aria-label={t('a11y.mainMenu')}>
+      {items.map((item, index) => {
+        const isSelected = selected === item.key;
+        return (
+          <h2 key={item.key} className={isSelected ? 'selected' : ''}>
+            <Link
+              href={item.href}
+              aria-current={isSelected ? 'page' : undefined}
+              onClick={() => setOpenMenu(false)}
+            >
+              {formatTitle(
+                t,
+                isSelected ? item.selected : item.label,
+                index,
+                isSelected,
+              )}
+            </Link>
+          </h2>
+        );
+      })}
+    </nav>
   );
 }
