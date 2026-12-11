@@ -1,6 +1,6 @@
 {
   "header": {
-    "pronounciation": "악셀 발도키",
+    "pronunciation": "악셀 발도키",
     "title": [
       "백엔드 개발자",
       "풀스택 개발자"
@@ -11,8 +11,8 @@
     "whoAmISelected": "whoAmI",
     "projects": "프로젝트",
     "projectsSelected": "projects",
-    "cv": "이력서",
-    "cvSelected": "resume"
+    "resume": "이력서",
+    "resumeSelected": "resume"
   },
   "misc": {
     "projectType": {
@@ -137,14 +137,14 @@
     "openMenu": "메뉴 열기",
     "closeMenu": "메뉴 닫기",
     "back": "프로젝트 목록으로 돌아가기",
-    "downloadCv": "이력서 다운로드 (PDF)",
+    "downloadResume": "이력서 다운로드 (PDF)",
     "languages": "언어"
   },
   "meta": {
     "title": "Axel Baldocchi | 풀스택 개발자 (Symfony, NestJS, React) · 파리",
     "description": "파리의 풀스택 개발자 Axel Baldocchi (Symfony, NestJS, React, TypeScript). 재택 정규직을 찾고 있으며 프리랜서도 가능합니다.",
     "projects": "프로젝트",
-    "cv": "이력서",
+    "resume": "이력서",
     "jobTitle": "풀스택 개발자"
   },
   "languages": {

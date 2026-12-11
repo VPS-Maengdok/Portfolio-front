@@ -12,8 +12,8 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'meta' });
   return {
-    title: t('cv'),
-    alternates: localizedAlternates(locale, '/cv'),
+    title: t('resume'),
+    alternates: localizedAlternates(locale, '/resume'),
   };
 }
 

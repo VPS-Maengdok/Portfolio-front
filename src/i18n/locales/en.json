@@ -1,6 +1,6 @@
 {
   "header": {
-    "pronounciation": "baldoki",
+    "pronunciation": "baldoki",
     "title": [
       "Full Stack Developer",
       "Back End Developer"
@@ -11,8 +11,8 @@
     "whoAmISelected": "whoAmI",
     "projects": "Projects",
     "projectsSelected": "projects",
-    "cv": "Resume",
-    "cvSelected": "resume"
+    "resume": "Resume",
+    "resumeSelected": "resume"
   },
   "misc": {
     "projectType": {
@@ -137,14 +137,14 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "back": "Back to the project list",
-    "downloadCv": "Download the resume (PDF)",
+    "downloadResume": "Download the resume (PDF)",
     "languages": "Languages"
   },
   "meta": {
     "title": "Axel Baldocchi | Full stack developer (Symfony, NestJS, React) · Paris",
     "description": "Axel Baldocchi, full stack developer in Paris (Symfony, NestJS, React, TypeScript). Looking for a permanent remote role, open to freelance work.",
     "projects": "Projects",
-    "cv": "Resume",
+    "resume": "Resume",
     "jobTitle": "Full stack developer"
   },
   "languages": {

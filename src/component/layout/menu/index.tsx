@@ -7,7 +7,7 @@ import { TranslateFn } from '@/types/i18n/translate.type';
 import { JSX } from 'react';
 import './style.css';
 
-type MenuItems = 'me' | 'projects' | 'cv';
+type MenuItems = 'me' | 'projects' | 'resume';
 
 const items: { key: MenuItems; href: string; label: string; selected: string }[] =
   [
@@ -18,12 +18,17 @@ const items: { key: MenuItems; href: string; label: string; selected: string }[]
       label: 'menu.projects',
       selected: 'menu.projectsSelected',
     },
-    { key: 'cv', href: '/cv', label: 'menu.cv', selected: 'menu.cvSelected' },
+    {
+      key: 'resume',
+      href: '/resume',
+      label: 'menu.resume',
+      selected: 'menu.resumeSelected',
+    },
   ];
 
 const currentItem = (pathname: string): MenuItems => {
   if (pathname.startsWith('/projects')) return 'projects';
-  if (pathname.startsWith('/cv')) return 'cv';
+  if (pathname.startsWith('/resume')) return 'resume';
   return 'me';
 };
 

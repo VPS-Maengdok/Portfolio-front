@@ -27,7 +27,7 @@ export default function SidePanel(props: SidePanelProps) {
           Axel Baldocchi{' '}
           <sup className="pronunciation">
             <span>/[</span>
-            {t('header.pronounciation')}
+            {t('header.pronunciation')}
             <span>]/</span>
           </sup>
         </h2>
