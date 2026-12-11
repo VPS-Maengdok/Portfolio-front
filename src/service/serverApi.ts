@@ -7,7 +7,13 @@ export type ApiResult<T> =
 
 type ExpectedShape = 'array' | 'object';
 
-type FailureKind = 'http' | 'envelope' | 'shape' | 'timeout' | 'network';
+type FailureKind =
+  | 'http'
+  | 'envelope'
+  | 'shape'
+  | 'parse'
+  | 'timeout'
+  | 'network';
 
 type ServerGetOptions = {
   expect: ExpectedShape;
@@ -22,14 +28,32 @@ type ApiEnvelope = {
   data?: unknown;
 };
 
+type FailureDetails = {
+  status?: number;
+  key?: string;
+  code?: string;
+  contentType?: string;
+};
+
+const SYSTEM_CODE_PATTERN = /^[A-Z0-9_]{3,40}$/;
+const MIME_TYPE_PATTERN = /^[a-z0-9][a-z0-9.+-]{0,63}\/[a-z0-9][a-z0-9.+-]{0,63}$/;
+
 class ApiFailure extends Error {
+  readonly status?: number;
+  readonly key?: string;
+  readonly code?: string;
+  readonly contentType?: string;
+
   constructor(
     readonly kind: FailureKind,
     message: string,
-    readonly status?: number,
-    readonly key?: string,
+    details: FailureDetails = {},
   ) {
     super(message);
+    this.status = details.status;
+    this.key = details.key;
+    this.code = details.code;
+    this.contentType = details.contentType;
   }
 }
 
@@ -38,48 +62,87 @@ const keyOf = (envelope: ApiEnvelope | null): string | undefined => {
   return typeof key === 'string' ? key : undefined;
 };
 
+const isTimeout = (error: unknown): boolean =>
+  error instanceof Error && error.name === 'TimeoutError';
+
+const systemCodeOf = (error: unknown): string | undefined => {
+  const source = error as { cause?: { code?: unknown }; code?: unknown } | null;
+  const candidate = source?.cause?.code ?? source?.code;
+  return typeof candidate === 'string' && SYSTEM_CODE_PATTERN.test(candidate)
+    ? candidate
+    : undefined;
+};
+
+const contentTypeOf = (response: Response): string | undefined => {
+  const mime = response.headers.get('content-type')?.split(';')[0]?.trim().toLowerCase();
+  return mime && MIME_TYPE_PATTERN.test(mime) ? mime : undefined;
+};
+
 const matchesShape = (value: unknown, expect: ExpectedShape): boolean =>
   expect === 'array'
     ? Array.isArray(value)
     : typeof value === 'object' && value !== null && !Array.isArray(value);
+
+async function readEnvelope(response: Response): Promise<ApiEnvelope> {
+  try {
+    return (await response.json()) as ApiEnvelope;
+  } catch (error) {
+    if (isTimeout(error)) {
+      throw new ApiFailure('timeout', 'Request timed out', {
+        status: response.status,
+      });
+    }
+    throw new ApiFailure('parse', 'Response is not valid JSON', {
+      status: response.status,
+      contentType: contentTypeOf(response),
+    });
+  }
+}
 
 async function fetchEnvelopeData(
   href: string,
   expect: ExpectedShape,
   timeoutMs: number,
 ): Promise<unknown> {
-  const response = await fetch(href, {
-    headers: { Accept: 'application/json' },
-    signal: AbortSignal.timeout(timeoutMs),
-  });
+  let response: Response;
 
-  if (!response.ok) {
-    const failure = (await response.json().catch(() => null)) as ApiEnvelope | null;
-    throw new ApiFailure(
-      'http',
-      `HTTP ${response.status}`,
-      response.status,
-      keyOf(failure),
-    );
+  try {
+    response = await fetch(href, {
+      headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+  } catch (error) {
+    if (isTimeout(error)) {
+      throw new ApiFailure('timeout', 'Request timed out');
+    }
+    throw new ApiFailure('network', 'Network error', {
+      code: systemCodeOf(error),
+    });
   }
 
-  const envelope = (await response.json()) as ApiEnvelope;
+  if (!response.ok) {
+    const failure = await readEnvelope(response).catch(() => null);
+    throw new ApiFailure('http', `HTTP ${response.status}`, {
+      status: response.status,
+      key: keyOf(failure),
+    });
+  }
+
+  const envelope = await readEnvelope(response);
   const code = envelope.request?.code;
 
   if (typeof code !== 'number' || code < 200 || code >= 300) {
-    throw new ApiFailure(
-      'envelope',
-      `API ${code ?? 'unknown'}`,
-      response.status,
-      keyOf(envelope),
-    );
+    throw new ApiFailure('envelope', `API ${code ?? 'unknown'}`, {
+      status: response.status,
+      key: keyOf(envelope),
+    });
   }
 
   if (!matchesShape(envelope.data, expect)) {
     throw new ApiFailure(
       'shape',
       `Unexpected data shape (expected ${expect})`,
-      response.status,
+      { status: response.status },
     );
   }
 
@@ -88,10 +151,10 @@ async function fetchEnvelopeData(
 
 const classify = (error: unknown): ApiFailure => {
   if (error instanceof ApiFailure) return error;
-  if (error instanceof Error && error.name === 'TimeoutError') {
-    return new ApiFailure('timeout', 'Request timed out');
-  }
-  return new ApiFailure('network', 'Network error');
+  if (isTimeout(error)) return new ApiFailure('timeout', 'Request timed out');
+  return new ApiFailure('network', 'Network error', {
+    code: systemCodeOf(error),
+  });
 };
 
 const logFailure = (failure: ApiFailure, path: string, locale?: string) => {
@@ -102,6 +165,8 @@ const logFailure = (failure: ApiFailure, path: string, locale?: string) => {
       locale,
       status: failure.status,
       key: failure.key,
+      code: failure.code,
+      contentType: failure.contentType,
     }),
   );
 };
