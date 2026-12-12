@@ -1,4 +1,4 @@
-FROM node:25.2.1
+FROM node:26.15.0
 
 WORKDIR /app
 
