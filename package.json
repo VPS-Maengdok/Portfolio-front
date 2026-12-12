@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:i18n": "node scripts/check-i18n-parity.mjs",
+    "check:conventions": "node scripts/check-conventions.mjs",
+    "check": "npm run lint && npm run check:i18n && npm run check:conventions"
   },
   "dependencies": {
     "@tanstack/react-form": "^1.26.0",
@@ -16,6 +19,8 @@
     "react-dom": "19.3.0"
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
