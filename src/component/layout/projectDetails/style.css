@@ -145,13 +145,13 @@
   height: auto;
   max-height: inherit;
   overflow-y: auto;
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
   margin-top: 20px;
 }
 
 .project-description-container::-webkit-scrollbar {
-  display: none; /* pour Chrome/Safari */
+  display: none;
 }
 
 .project-description {

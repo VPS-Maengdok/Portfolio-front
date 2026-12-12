@@ -1,7 +1,7 @@
 'use client';
 
 import { useIsMobileScreen } from '@/app/hooks/useIsMobileScreen';
-import { normalizeHeader } from '@/app/utils/normalizer/cvHeader.normalizer';
+import { normalizeHeader } from '@/app/utils/normalizer/resumeHeader.normalizer';
 import { normalizeEducation } from '@/app/utils/normalizer/education.normalizer';
 import { normalizeExperience } from '@/app/utils/normalizer/experience.normalizer';
 import { normalizeProject } from '@/app/utils/normalizer/project.normalizer';
@@ -129,7 +129,7 @@ export default function Resume({ curriculum: data, hasError }: ResumeProps) {
           href={getPdfUrl(data.id, locale)}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={t('a11y.downloadCv')}
+          aria-label={t('a11y.downloadResume')}
         >
           <Icon
             name={`DownloadIcon` as IconName}
