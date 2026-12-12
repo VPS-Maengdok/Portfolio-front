@@ -95,6 +95,7 @@ Direction A, "editorial and restrained", is the retained direction. The design s
 - Typeface: Pretendard, self-hosted, latin and Korean subsets.
 - Colours, spacing and type come from semantic tokens in the Tailwind v4 `@theme` block.
 - No decorative gradient.
+- Every screen is designed mobile-first as well (390 px wide).
 - Subjects the site presents: Asia, Asian mythology, video games, code and tabletop role-playing, plus a freelance section with a quote configurator.
 
 ## Other conventions
