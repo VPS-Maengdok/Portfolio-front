@@ -6,8 +6,7 @@ const files = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' })
   .split('\0')
   .filter((file) => file && fs.existsSync(file));
 
-const EM_DASH = String.fromCharCode(0x2014);
-const EN_DASH = String.fromCharCode(0x2013);
+const EM_DASH = '\u2014';
 const DASH_EXCLUDED = new Set(['package-lock.json']);
 const BINARY = /\.(png|jpe?g|gif|webp|ico|svg|woff2?|ttf|otf|pdf|zip)$/i;
 
@@ -36,8 +35,8 @@ for (const file of files) {
 
   lines.forEach((text, index) => {
     const line = index + 1;
-    if (!DASH_EXCLUDED.has(file) && (text.includes(EM_DASH) || text.includes(EN_DASH))) {
-      report(file, line, 'em dash or en dash is not allowed');
+    if (!DASH_EXCLUDED.has(file) && text.includes(EM_DASH)) {
+      report(file, line, 'em dash is not allowed');
     }
 
     if (isCss(file) && text.includes('/*')) {
@@ -67,4 +66,4 @@ if (errors.length > 0) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
-console.log('conventions: no forbidden comment or dash found');
+console.log('conventions: no forbidden comment or em dash found');

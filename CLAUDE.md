@@ -34,7 +34,7 @@ npm ci                      # install; use npm ci --include=dev when NODE_ENV=pr
 npm run dev                 # dev server on :3000
 npm run lint                # ESLint, including the comment and hard-coded text rules
 npm run check:i18n          # fr, en and ko must have identical key sets
-npm run check:conventions   # comments in CSS, shell, YAML, Docker and env files; em dash and en dash everywhere
+npm run check:conventions   # comments in CSS, shell, YAML, Docker and env files; em dash everywhere
 npm run check               # lint, then check:i18n, then check:conventions
 npm run build               # production build, must pass before any pull request
 docker compose up -d        # dev in Docker, exposed on ${PORT:-3998}; needs the external `portfolio` network
@@ -78,7 +78,7 @@ These rules are permanent and enforced by CI where noted.
 2. **Everything in code is in English**: identifiers, file names, routes, branch names, commit messages, technical keys. Pattern and token names are functional, never transliterated Korean terms.
 3. **Displayed text goes through next-intl.** Every key exists in `fr`, `en` and `ko` in the same commit (`npm run check:i18n`). No hard-coded text in components (ESLint, see below). Never romanise Korean.
 4. **API errors**: the back-end returns real HTTP statuses and an error code (`request.key`). The front translates the code and never displays the API `msg`.
-5. **No em dash and no en dash** in any text or code (`npm run check:conventions`).
+5. **No em dash** in any text or code (`npm run check:conventions`). The en dash is allowed, for example in year ranges.
 6. **One branch and one pull request per batch of work.** Back-end pull request first, then front-end. Conventional Commits in English, one commit per step.
 
 ### Hard-coded text rule: exact scope

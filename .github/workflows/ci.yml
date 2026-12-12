@@ -43,7 +43,7 @@ jobs:
       - name: i18n key parity
         run: npm run check:i18n
 
-      - name: Comments and dashes
+      - name: Comments and em dashes
         run: npm run check:conventions
 
       - name: Build
