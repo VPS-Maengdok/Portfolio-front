@@ -12,7 +12,7 @@ const parse = (re) => {
   const match = css.match(re);
   if (!match) throw new Error(`token block not found: ${re}`);
   return Object.fromEntries(
-    [...match[1].matchAll(/--([a-z-]+):\s*(#[0-9a-fA-F]{6})\s*;/g)].map((m) => [m[1], m[2].toLowerCase()]),
+    [...match[1].matchAll(/--([a-z0-9-]+):\s*(#[0-9a-fA-F]{6})\s*;/g)].map((m) => [m[1], m[2].toLowerCase()]),
   );
 };
 
@@ -51,6 +51,8 @@ const pairs = [
   ['illustration-accent', 'canvas', 3],
 ];
 
+const required = [...new Set(pairs.flatMap(([fg, bg]) => [fg, bg]))];
+
 const themes = { dark: parse(blocks.dark), light: parse(blocks.light) };
 const system = parse(blocks.system);
 const errors = [];
@@ -60,6 +62,10 @@ if (JSON.stringify(system) !== JSON.stringify(themes.light)) {
 }
 
 for (const [name, tokens] of Object.entries(themes)) {
+  for (const token of required) {
+    if (!tokens[token]) errors.push(`${name}: token --${token} not found`);
+  }
+  if (errors.length) continue;
   for (const [fg, bg, min] of pairs) {
     const value = ratio(tokens[fg], tokens[bg]);
     const status = value >= min ? 'ok  ' : 'FAIL';
