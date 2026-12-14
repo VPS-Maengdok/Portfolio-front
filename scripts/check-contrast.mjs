@@ -49,6 +49,13 @@ const pairs = [
   ['border-strong', 'surface', 3],
   ['illustration-ink', 'canvas', 3],
   ['illustration-accent', 'canvas', 3],
+  ['illustration-ink', 'surface', 3],
+  ['illustration-accent', 'surface', 3],
+  ['accent', 'surface-raised', 4.5],
+  ['support', 'surface-raised', 4.5],
+  ['highlight', 'surface-raised', 4.5],
+  ['focus', 'surface-raised', 3],
+  ['border-strong', 'surface-raised', 3],
 ];
 
 const required = [...new Set(pairs.flatMap(([fg, bg]) => [fg, bg]))];
@@ -62,10 +69,9 @@ if (JSON.stringify(system) !== JSON.stringify(themes.light)) {
 }
 
 for (const [name, tokens] of Object.entries(themes)) {
-  for (const token of required) {
-    if (!tokens[token]) errors.push(`${name}: token --${token} not found`);
-  }
-  if (errors.length) continue;
+  const missing = required.filter((token) => !tokens[token]);
+  for (const token of missing) errors.push(`${name}: token --${token} not found`);
+  if (missing.length) continue;
   for (const [fg, bg, min] of pairs) {
     const value = ratio(tokens[fg], tokens[bg]);
     const status = value >= min ? 'ok  ' : 'FAIL';
