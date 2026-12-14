@@ -93,7 +93,7 @@ Direction A, "editorial and restrained", is the retained direction. Design syste
 - Dark theme is dominant. Dark and light themes are switched with a `data-theme` attribute.
 - Accents: vermilion (cinnabar), celadon and gold.
 - Korean creatures are SVG illustrations that can be replaced later. Hangul appears as a faint watermark.
-- Typeface: Pretendard, self-hosted, latin and Korean subsets.
+- Typefaces, self-hosted: Pretendard (latin and Korean subsets) for text, Cormorant Garamond (latin subset) for headings through `--font-display`, falling back to Pretendard then serif.
 - Colours, spacing and type come from semantic tokens in the Tailwind v4 `@theme` block.
 - No decorative gradient.
 - `border` (about 1.4:1 on the canvas) is decorative only: use it for separators and never to delimit a field or control. Fields, buttons and focusable boundaries use `border-strong` (at least 3:1 on canvas, surface and surface-raised).
