@@ -79,7 +79,7 @@
 @theme {
   --font-sans: 'Pretendard', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
     'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
-  --font-display: var(--font-sans);
+  --font-display: 'Cormorant Garamond', 'Pretendard', ui-serif, Georgia, serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   --text-caption: 0.8125rem;
@@ -98,7 +98,9 @@
   --text-display--line-height: 1.05;
 
   --tracking-label: 0.14em;
+}
 
+@theme {
   --radius-sm: 2px;
   --radius-md: 4px;
   --radius-pill: 999px;

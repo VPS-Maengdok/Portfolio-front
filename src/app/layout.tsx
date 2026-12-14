@@ -32,6 +32,12 @@ export default async function RootLayout({
     crossOrigin: 'anonymous',
   });
 
+  preload('/fonts/cormorant-garamond/cormorant-garamond-latin-wght-normal.woff2', {
+    as: 'font',
+    type: 'font/woff2',
+    crossOrigin: 'anonymous',
+  });
+
   return (
     <html lang={locale} data-theme={theme}>
       <body>{children}</body>
