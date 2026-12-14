@@ -35,7 +35,8 @@ npm run dev                 # dev server on :3000
 npm run lint                # ESLint, including the comment and hard-coded text rules
 npm run check:i18n          # fr, en and ko must have identical key sets
 npm run check:conventions   # comments in CSS, shell, YAML, Docker and env files; em dash everywhere
-npm run check               # lint, then check:i18n, then check:conventions
+npm run check:contrast      # WCAG AA contrast of the token pairs in both themes
+npm run check               # lint, check:i18n, check:conventions, then check:contrast
 npm run build               # production build, must pass before any pull request
 docker compose up -d        # dev in Docker, exposed on ${PORT:-3998}; needs the external `portfolio` network
 ```
@@ -87,7 +88,7 @@ Applies to `src/**/*.tsx`. It reports text written directly in JSX, string liter
 
 ## Design direction
 
-Direction A, "editorial and restrained", is the retained direction. The design system arrives in a dedicated batch: until then the code still uses per-component `style.css` and hard-coded colours, and new work should not add more of them.
+Direction A, "editorial and restrained", is the retained direction. Design system files: `src/app/tokens.css` (semantic tokens, themes, `@theme`), `fonts.css` (Pretendard `@font-face`, files in `public/fonts/pretendard`), `patterns.css` (`.pattern-*` masks from `public/pattern`, `.watermark`), `public/illustration/creatures.svg` (replaceable sprite, coloured by `--illustration-*`), `src/lib/illustration.ts` (slots) and `src/lib/theme.ts` plus `useTheme` (theme cookie). Use tokens (`bg-canvas`, `text-fg`, `text-accent`...) in new code, never hard-coded colours. The root layout `src/app/layout.tsx` owns `<html>` and `<body>`; `[locale]/layout.tsx` only adds providers.
 
 - Dark theme is dominant. Dark and light themes are switched with a `data-theme` attribute.
 - Accents: vermilion (cinnabar), celadon and gold.
