@@ -1,45 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio-front
 
-## Getting Started
+Public portfolio of Axel Baldocchi (Maengdok), served at https://maengdok.fr. Built with Next.js (App Router), React, TypeScript, Tailwind CSS v4 and next-intl (`fr`, `en`, `ko`).
 
-First, run the development server:
+## Getting started
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The dev server listens on http://localhost:3000. Set `BACKEND_INTERNAL_URL` (or `NEXT_PUBLIC_BACK_END_URL`) first: see `.env.example`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Design system
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Semantic tokens live in `src/app/tokens.css` (Tailwind v4 `@theme`): colours such as `canvas`, `surface`, `fg`, `accent`, `support`, `highlight`, plus type scale, radius, container, aspect and motion tokens.
+- Dark and light themes are switched with the `data-theme` attribute on `<html>`. The choice is stored in a `theme` cookie and applied on the server, so there is no flash. Without a cookie the system preference applies through `prefers-color-scheme`.
+- Fonts are self-hosted from `public/fonts`: Pretendard (variable, latin and Korean subsets) for text and Cormorant Garamond (variable, latin subset) for headings. No third-party font host is contacted.
+- Patterns, the hangul watermark and the replaceable creature illustrations are described in `CLAUDE.md`.
+- `npm run check:contrast` verifies WCAG AA contrast for the token pairs in both themes.
 
-## Learn More
+## Checks
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run check   # lint, i18n parity, conventions, contrast
+npm run build
+```
 
 ## CI
 
 Every pull request, and every push to `main` and `develop`, runs `.github/workflows/ci.yml`:
 
-- `npm ci`, `npm run lint` and `npm run build`;
+- `npm ci`, `npm run lint`, the i18n, conventions and contrast checks, and `npm run build`;
 - `npm audit --omit=dev --audit-level=high`: fails on a high or critical vulnerability in a production dependency;
 - a build of the production image (`docker/prod.Dockerfile`), not pushed;
 - a gitleaks secret scan of the new commits.
