@@ -45,13 +45,14 @@ export function useTheme() {
 
   const setTheme = useCallback((next: ThemePreference) => {
     const root = document.documentElement;
+    const secure = window.location.protocol === 'https:' ? '; Secure' : '';
     if (next === 'system') {
       delete root.dataset.theme;
-      document.cookie = `${THEME_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`;
+      document.cookie = `${THEME_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax${secure}`;
       return;
     }
     root.dataset.theme = next;
-    document.cookie = `${THEME_COOKIE}=${next}; Path=/; Max-Age=${THEME_MAX_AGE}; SameSite=Lax`;
+    document.cookie = `${THEME_COOKIE}=${next}; Path=/; Max-Age=${THEME_MAX_AGE}; SameSite=Lax${secure}`;
   }, []);
 
   return { preference, theme, setTheme };
