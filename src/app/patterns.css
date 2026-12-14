@@ -50,7 +50,7 @@
 }
 
 .watermark::before {
-  content: attr(data-glyph);
+  content: attr(data-glyph) / '';
   font-size: clamp(8rem, 40vw, 24rem);
   white-space: nowrap;
 }

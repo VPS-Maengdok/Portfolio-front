@@ -97,6 +97,7 @@ Direction A, "editorial and restrained", is the retained direction. Design syste
 - Colours, spacing and type come from semantic tokens in the Tailwind v4 `@theme` block.
 - No decorative gradient.
 - `border` (about 1.4:1 on the canvas) is decorative only: use it for separators and never to delimit a field or control. Fields, buttons and focusable boundaries use `border-strong` (at least 3:1 on canvas, surface and surface-raised).
+- Hangul watermark (`.watermark`): the carrying element must have `aria-hidden="true"`, and the glyph (`data-glyph`) comes from next-intl, never romanised.
 - Every screen is designed mobile-first as well (390 px wide).
 - Subjects the site presents: Asia, Asian mythology, video games, code and tabletop role-playing, plus a freelance section with a quote configurator.
 
