@@ -1,0 +1,56 @@
+.pattern {
+  display: block;
+  background-color: var(--pattern-color, var(--border-strong));
+  mask-image: var(--pattern-image);
+  mask-repeat: repeat;
+  mask-size: var(--pattern-size);
+  -webkit-mask-image: var(--pattern-image);
+  -webkit-mask-repeat: repeat;
+  -webkit-mask-size: var(--pattern-size);
+  pointer-events: none;
+}
+
+.pattern-band {
+  --pattern-image: url('/pattern/band.svg');
+  --pattern-size: 24px 6px;
+  --pattern-color: var(--highlight);
+  height: 6px;
+  mask-repeat: repeat-x;
+  -webkit-mask-repeat: repeat-x;
+}
+
+.pattern-lattice {
+  --pattern-image: url('/pattern/lattice.svg');
+  --pattern-size: 48px 48px;
+  opacity: 0.12;
+}
+
+.pattern-wave {
+  --pattern-image: url('/pattern/wave.svg');
+  --pattern-size: 64px 20px;
+  --pattern-color: var(--support);
+  height: 20px;
+  mask-repeat: repeat-x;
+  -webkit-mask-repeat: repeat-x;
+}
+
+.watermark {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fg);
+  opacity: 0.05;
+  pointer-events: none;
+  user-select: none;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.watermark::before {
+  content: attr(data-glyph);
+  font-size: clamp(8rem, 40vw, 24rem);
+  white-space: nowrap;
+}
