@@ -10,24 +10,34 @@ import {
 import Button from '@/component/ui/button';
 import { useI18n } from '@/i18n/i18nContext';
 import { useForm } from '@tanstack/react-form';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function SampleForm() {
   const { t } = useI18n();
   const [isSent, setIsSent] = useState(false);
+  const [invalidCount, setInvalidCount] = useState(0);
+  const formRef = useRef<HTMLFormElement>(null);
 
   const form = useForm({
     defaultValues: { name: '', email: '', project: 'site', message: '', consent: false },
     onSubmit: () => setIsSent(true),
+    onSubmitInvalid: () => setInvalidCount((count) => count + 1),
   });
+
+  useEffect(() => {
+    if (invalidCount > 0) {
+      formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+    }
+  }, [invalidCount]);
 
   const required = (value: string) =>
     value.trim() ? undefined : t('styleguide.form.errorRequired');
 
   return (
     <form
+      ref={formRef}
       noValidate
       className="flex max-w-prose flex-col gap-5"
       onSubmit={(event) => {

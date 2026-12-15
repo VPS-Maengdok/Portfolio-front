@@ -55,7 +55,7 @@ export function Field({
         'aria-required': required ? true : undefined,
       })}
       {error ? (
-        <p id={errorId} className="text-caption font-medium text-accent">
+        <p id={errorId} role="alert" className="text-caption font-medium text-accent">
           {error}
         </p>
       ) : null}
