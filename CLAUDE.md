@@ -61,7 +61,7 @@ src/
   app/                 layouts, pages, robots, sitemap, hooks, utils (normalizers, observers)
   component/
     layout/<name>/     index.tsx + style.css
-    ui/<name>/         reusable pieces: button, textLink, badge, sectionHeading, container, panel, field (Field, TextInput, TextArea, SelectInput, Checkbox), illustrationFrame, themeToggle, plus legacy card, icon, illustration, locale
+    ui/<name>/         reusable pieces: button, textLink, badge, sectionHeading, container, panel, field (Field, TextInput, TextArea, SelectInput, Checkbox), illustrationFrame, themeToggle, plus legacy card (Panel will progressively replace it), icon, illustration, locale
   i18n/                routing, navigation, request config, locales/{fr,en,ko}.json
   lib/                 env and SEO helpers
   service/             server-side API access (serverApi.ts, api/*.api.ts)
