@@ -4,6 +4,7 @@ type FieldControlProps = {
   id: string;
   'aria-describedby'?: string;
   'aria-invalid'?: true;
+  'aria-required'?: true;
 };
 
 type FieldProps = {
@@ -51,6 +52,7 @@ export function Field({
         id,
         'aria-describedby': describedBy,
         'aria-invalid': error ? true : undefined,
+        'aria-required': required ? true : undefined,
       })}
       {error ? (
         <p id={errorId} className="text-caption font-medium text-accent">
