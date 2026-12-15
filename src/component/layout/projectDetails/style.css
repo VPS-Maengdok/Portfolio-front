@@ -94,7 +94,7 @@
 .project-status {
   font-weight: normal;
   font-size: 1rem;
-  color: white;
+  color: var(--fg);
   margin-left: 8px;
 }
 
@@ -110,7 +110,7 @@
 
 .project-link-container .company,
 .project-link-container .school {
-  color: white;
+  color: var(--fg);
   font-weight: bold;
 }
 
