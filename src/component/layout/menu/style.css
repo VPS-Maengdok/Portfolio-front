@@ -8,7 +8,7 @@
 .menu > h2 {
   font-size: 1.4rem;
   font-weight: bold;
-  color: #c2d4dc;
+  color: var(--fg-muted);
   height: fit-content;
   width: fit-content;
   cursor: pointer;
@@ -20,7 +20,7 @@
 
 .menu > h2:hover,
 .menu > .selected {
-  color: #060606;
+  color: var(--accent);
 }
 
 .menu .left-bracket.selected,
@@ -28,7 +28,7 @@
 .menu .sep.selected,
 .menu .functionStart,
 .menu .functionEnd {
-  color: #e1ca99;
+  color: var(--highlight);
 }
 
 .menu .left-bracket {

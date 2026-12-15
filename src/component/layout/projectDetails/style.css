@@ -25,15 +25,15 @@
 }
 
 .project-details span {
-  color: #e1ca99;
+  color: var(--highlight);
 }
 
 .details {
   margin: 0px 40px 40px 40px;
-  background-color: rgb(12, 12, 12);
+  background-color: var(--surface);
   padding: 40px;
   border-radius: 10px;
-  border: 2px solid rgb(24, 24, 24);
+  border: 2px solid var(--border);
   opacity: 0;
   transform: translateX(40px);
   transition: transform 0.45s ease, opacity 0.45s ease;
@@ -87,7 +87,7 @@
 .project-title-status-container > h3 {
   font-weight: bold;
   font-size: 2rem;
-  color: #e1ca99;
+  color: var(--highlight);
   max-width: 80%;
 }
 
@@ -121,7 +121,7 @@
 .project-skills-container > h4 {
   font-weight: bold;
   font-size: 1.5rem;
-  color: #e1ca99;
+  color: var(--highlight);
 }
 
 .project-skill-container {
