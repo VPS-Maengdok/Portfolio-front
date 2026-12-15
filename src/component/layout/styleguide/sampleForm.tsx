@@ -127,12 +127,19 @@ export default function SampleForm() {
           </Field>
         )}
       </form.Field>
-      <form.Field name="consent">
+      <form.Field
+        name="consent"
+        validators={{
+          onSubmit: ({ value }) => (value ? undefined : t('styleguide.form.errorRequired')),
+        }}
+      >
         {(field) => (
           <Checkbox
             id="styleguide-consent"
             name={field.name}
             label={t('styleguide.form.consent')}
+            error={field.state.meta.errors[0]}
+            required
             checked={field.state.value}
             onChange={(event) => field.handleChange(event.target.checked)}
           />

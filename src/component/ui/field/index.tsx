@@ -78,20 +78,52 @@ export function SelectInput({ className = '', ...rest }: ComponentProps<'select'
 type CheckboxProps = Omit<ComponentProps<'input'>, 'type'> & {
   id: string;
   label: ReactNode;
+  hint?: ReactNode;
+  error?: ReactNode;
 };
 
-export function Checkbox({ id, label, className = '', ...rest }: CheckboxProps) {
+export function Checkbox({
+  id,
+  label,
+  hint,
+  error,
+  className = '',
+  ...rest
+}: CheckboxProps) {
+  const hintId = hint ? `${id}-hint` : undefined;
+  const errorId = error ? `${id}-error` : undefined;
+  const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;
+
   return (
-    <div className={`flex min-h-11 items-center gap-3 ${className}`}>
-      <input
-        {...rest}
-        id={id}
-        type="checkbox"
-        className="size-5 shrink-0 accent-accent"
-      />
-      <label htmlFor={id} className="text-body text-fg">
-        {label}
+    <div className={`flex flex-col gap-1 ${className}`}>
+      <label
+        htmlFor={id}
+        className="flex min-h-11 cursor-pointer items-center gap-3 text-body text-fg"
+      >
+        <input
+          {...rest}
+          id={id}
+          type="checkbox"
+          aria-describedby={describedBy}
+          aria-invalid={error ? true : undefined}
+          className="size-5 shrink-0 accent-accent"
+        />
+        <span>{label}</span>
       </label>
+      {hint ? (
+        <p id={hintId} className="ps-8 text-caption text-fg-muted">
+          {hint}
+        </p>
+      ) : null}
+      {error ? (
+        <p
+          id={errorId}
+          role="alert"
+          className="ps-8 text-caption font-medium text-accent"
+        >
+          {error}
+        </p>
+      ) : null}
     </div>
   );
 }
