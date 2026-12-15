@@ -1,95 +1,79 @@
 @import 'tailwindcss';
+@import './fonts.css';
+@import './tokens.css';
+@import './patterns.css';
 
-body {
-  background: #060606;
-  color: #c2d4dc;
-}
+@layer base {
+  html {
+    background-color: var(--canvas);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    scroll-padding-top: 4.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: Menlo;
-  font-weight: bold;
-}
+  body {
+    min-height: 100dvh;
+    background-color: var(--canvas);
+    color: var(--fg);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
+  }
 
-p,
-div,
-span,
-sup {
-  font-family: 'Helvetica Neue', Helvetica, sans-serif;
-}
+  :lang(ko) {
+    word-break: keep-all;
+  }
 
-p,
-div {
-  font-size: 1rem;
-  color: #c2d4dc;
-}
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--fg);
+  }
 
-span,
-p > span,
-p > strong,
-p > b,
-li > span,
-li > strong,
-li > b {
-  color: #e1ca99;
-}
-
-h1 {
-  font-size: 2.2rem;
-  color: #e1ca99;
-}
-
-h2 {
-  font-size: 2rem;
-  color: #c2d4dc;
-}
-
-h3 {
-  font-size: 1.8rem;
-  color: #c2d4dc;
-}
-
-h4 {
-  font-size: 1.6rem;
-  color: #c2d4dc;
-}
-
-h5 {
-  font-size: 1.4rem;
-  color: #e1ca99;
-}
-
-h6 {
-  font-size: 1.2rem;
-  color: #e1ca99;
-}
-
-@media (max-width: 1130px) {
   h1 {
-    font-size: 1.6rem;
+    font-size: var(--text-heading-1);
+    line-height: var(--text-heading-1--line-height);
   }
 
   h2 {
-    font-size: 1.5rem;
+    font-size: var(--text-heading-2);
+    line-height: var(--text-heading-2--line-height);
   }
 
   h3 {
-    font-size: 1.4rem;
+    font-size: var(--text-heading-3);
+    line-height: var(--text-heading-3--line-height);
   }
 
-  h4 {
-    font-size: 1.3rem;
+  a {
+    color: inherit;
   }
 
-  h5 {
-    font-size: 1.2rem;
+  ::selection {
+    background-color: var(--accent);
+    color: var(--on-accent);
   }
 
-  h6 {
-    font-size: 1.1rem;
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
