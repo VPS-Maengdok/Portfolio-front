@@ -163,7 +163,6 @@
     "light": "Light"
   },
   "styleguide": {
-    "meta": "Style guide",
     "eyebrow": "Design system",
     "title": "Style guide",
     "lead": "The base components of the portfolio, in both themes.",
@@ -215,11 +214,7 @@
       "interactive": "Interactive card"
     },
     "illustrations": {
-      "frame": "Illustration frame",
-      "glyph": "韓",
-      "label": "Illustration of a nine-tailed fox",
-      "band": "Band",
-      "wave": "Wave"
+      "glyph": "韓"
     },
     "form": {
       "name": "Name",

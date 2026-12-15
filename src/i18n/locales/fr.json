@@ -163,7 +163,6 @@
     "light": "Clair"
   },
   "styleguide": {
-    "meta": "Guide de style",
     "eyebrow": "Design system",
     "title": "Guide de style",
     "lead": "Les composants de base du portfolio, dans les deux thèmes.",
@@ -215,11 +214,7 @@
       "interactive": "Carte interactive"
     },
     "illustrations": {
-      "frame": "Cadre d’illustration",
-      "glyph": "韓",
-      "label": "Illustration d’un renard à neuf queues",
-      "band": "Bande",
-      "wave": "Vague"
+      "glyph": "韓"
     },
     "form": {
       "name": "Nom",

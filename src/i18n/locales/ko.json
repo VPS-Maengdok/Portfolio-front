@@ -163,7 +163,6 @@
     "light": "밝게"
   },
   "styleguide": {
-    "meta": "스타일 가이드",
     "eyebrow": "디자인 시스템",
     "title": "스타일 가이드",
     "lead": "두 가지 테마로 보는 포트폴리오의 기본 컴포넌트입니다.",
@@ -215,11 +214,7 @@
       "interactive": "상호작용 카드"
     },
     "illustrations": {
-      "frame": "일러스트 프레임",
-      "glyph": "韓",
-      "label": "구미호 일러스트",
-      "band": "띠",
-      "wave": "물결"
+      "glyph": "韓"
     },
     "form": {
       "name": "이름",
