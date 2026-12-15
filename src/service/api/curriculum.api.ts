@@ -10,11 +10,3 @@ export function getFirstCurriculum(
     tags: ['curriculum'],
   });
 }
-
-export function getPdfUrl(id: number, locale: string): string {
-  const base = process.env.NEXT_PUBLIC_BACK_END_URL ?? '';
-  const path = `/curriculum/pdf/${id}?locale=${encodeURIComponent(
-    locale,
-  )}&disposition=inline`;
-  return `${base.replace(/\/$/, '')}${path}`;
-}

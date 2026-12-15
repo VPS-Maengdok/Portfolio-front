@@ -5,7 +5,6 @@ import JpIcon from './flag/jp.icon';
 import KoIcon from './flag/ko.icon';
 import VnIcon from './flag/vn.icon';
 import ArrowLeftIcon from './misc/arrowLeft.icon';
-import DownloadIcon from './misc/download.icon';
 import GithubIcon from './misc/github.icon';
 import GitlabIcon from './misc/gitlab.icon';
 import LinkedinIcon from './misc/linkedin.icon';
@@ -40,7 +39,6 @@ export const icons = {
   ArrowLeftIcon,
   LinkedinIcon,
   PinIcon,
-  DownloadIcon,
   MenuIcon,
 
   frIcon: FrIcon,
