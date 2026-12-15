@@ -145,7 +145,8 @@
     "description": "Axel Baldocchi, full stack developer in Paris (Symfony, NestJS, React, TypeScript). Looking for a permanent remote role, open to freelance work.",
     "projects": "Projects",
     "resume": "Resume",
-    "jobTitle": "Full stack developer"
+    "jobTitle": "Full stack developer",
+    "styleguide": "Style guide"
   },
   "languages": {
     "fr": "French",
@@ -154,5 +155,86 @@
   },
   "common": {
     "skills": "Skills"
+  },
+  "theme": {
+    "label": "Theme",
+    "system": "Auto",
+    "dark": "Dark",
+    "light": "Light"
+  },
+  "styleguide": {
+    "meta": "Style guide",
+    "eyebrow": "Design system",
+    "title": "Style guide",
+    "lead": "The base components of the portfolio, in both themes.",
+    "sections": {
+      "themes": "Theme",
+      "colors": "Colours",
+      "type": "Typography",
+      "buttons": "Buttons and links",
+      "badges": "Badges",
+      "cards": "Cards",
+      "illustrations": "Illustrations and patterns",
+      "forms": "Form"
+    },
+    "tokens": {
+      "canvas": "Canvas",
+      "surface": "Surface",
+      "raised": "Raised surface",
+      "accent": "Vermilion",
+      "support": "Celadon",
+      "highlight": "Gold"
+    },
+    "type": {
+      "display": "Display",
+      "h1": "Level 1 heading",
+      "h2": "Level 2 heading",
+      "h3": "Level 3 heading",
+      "lead": "Introductory text to present a section.",
+      "body": "Body text that reads well on mobile and on large screens.",
+      "caption": "Caption and secondary information"
+    },
+    "buttons": {
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "ghost": "Ghost",
+      "disabled": "Disabled",
+      "link": "Internal link",
+      "external": "External link"
+    },
+    "badges": {
+      "neutral": "Neutral",
+      "accent": "Vermilion",
+      "support": "Celadon",
+      "highlight": "Gold"
+    },
+    "cards": {
+      "title": "Card title",
+      "text": "Card content on a restrained surface with a thin border.",
+      "raised": "Raised card",
+      "interactive": "Interactive card"
+    },
+    "illustrations": {
+      "frame": "Illustration frame",
+      "glyph": "韓",
+      "label": "Illustration of a nine-tailed fox",
+      "band": "Band",
+      "wave": "Wave"
+    },
+    "form": {
+      "name": "Name",
+      "nameHint": "Your full name.",
+      "email": "Email address",
+      "project": "Project type",
+      "projectSite": "Showcase website",
+      "projectApp": "Web application",
+      "message": "Message",
+      "consent": "I agree to be contacted about my request.",
+      "submit": "Send",
+      "errorRequired": "This field is required.",
+      "errorEmail": "Enter a valid email address.",
+      "notice": "The information entered is only used to answer your request.",
+      "sent": "Form is valid, no data is sent from this guide."
+    }
   }
 }
