@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './fonts.css';
+@import './fonts-ko.css';
 @import './tokens.css';
 @import './patterns.css';
 

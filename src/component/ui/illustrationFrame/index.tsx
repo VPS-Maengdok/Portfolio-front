@@ -22,7 +22,7 @@ export default function IllustrationFrame({
     >
       <span aria-hidden="true" className="pattern pattern-lattice absolute inset-0" />
       {glyph ? (
-        <span aria-hidden="true" data-glyph={glyph} className="watermark" />
+        <span aria-hidden="true" lang="ko" data-glyph={glyph} className="watermark" />
       ) : null}
       <Illustration
         slot={slot}

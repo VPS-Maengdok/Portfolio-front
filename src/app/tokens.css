@@ -80,6 +80,8 @@
   --font-sans: 'Pretendard', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
     'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
   --font-display: 'Cormorant Garamond', 'Pretendard', ui-serif, Georgia, serif;
+  --font-watermark: 'Noto Sans KR', 'Pretendard', ui-sans-serif, system-ui,
+    sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   --text-caption: 0.8125rem;
@@ -114,4 +116,9 @@
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --duration-fast: 150ms;
   --duration-base: 300ms;
+}
+
+:lang(ko) {
+  --font-display: 'Noto Serif KR', 'Noto Serif CJK KR', 'Pretendard', ui-serif,
+    serif;
 }
