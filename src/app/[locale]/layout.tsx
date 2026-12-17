@@ -87,10 +87,9 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  const [github, linkedin, a11y, meta] = await Promise.all([
+  const [github, linkedin, meta] = await Promise.all([
     searchLink('Github', locale),
     searchLink('Linkedin', locale),
-    getTranslations({ locale, namespace: 'a11y' }),
     getTranslations({ locale, namespace: 'meta' }),
   ]);
   const personJsonLd = buildPersonJsonLd(meta('jobTitle'));
@@ -103,9 +102,6 @@ export default async function LocaleLayout({
           __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c'),
         }}
       />
-      <a className="skip-link" href="#main">
-        {a11y('skipToContent')}
-      </a>
       <NextIntlClientProvider>
         <Shell links={{ github: github.data, linkedin: linkedin.data }}>
           {children}
