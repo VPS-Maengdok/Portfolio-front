@@ -6,14 +6,6 @@
       "풀스택 개발자"
     ]
   },
-  "menu": {
-    "whoAmI": "저는 누구인가요?",
-    "whoAmISelected": "whoAmI",
-    "projects": "프로젝트",
-    "projectsSelected": "projects",
-    "resume": "이력서",
-    "resumeSelected": "resume"
-  },
   "misc": {
     "projectType": {
       "workProject": "업무 프로젝트",
@@ -133,11 +125,9 @@
   },
   "a11y": {
     "skipToContent": "본문으로 건너뛰기",
-    "mainMenu": "주 메뉴",
     "openMenu": "메뉴 열기",
     "closeMenu": "메뉴 닫기",
-    "back": "프로젝트 목록으로 돌아가기",
-    "languages": "언어"
+    "back": "프로젝트 목록으로 돌아가기"
   },
   "meta": {
     "title": "Axel Baldocchi | 풀스택 개발자 (Symfony, NestJS, React) · 파리",
@@ -229,6 +219,33 @@
       "errorEmail": "올바른 이메일 주소를 입력하세요.",
       "notice": "입력한 정보는 문의에 답변하는 용도로만 사용됩니다.",
       "sent": "양식이 유효합니다. 이 가이드에서는 데이터를 전송하지 않습니다."
+    }
+  },
+  "shell": {
+    "brand": {
+      "label": "Axel Baldocchi, 홈"
+    },
+    "nav": {
+      "label": "주 메뉴",
+      "menu": "메뉴",
+      "home": "홈",
+      "projects": "프로젝트",
+      "resume": "이력서"
+    },
+    "locale": {
+      "label": "언어",
+      "names": {
+        "fr": "Français",
+        "en": "English",
+        "ko": "한국어"
+      }
+    },
+    "availability": {
+      "label": "원격 근무 정규직, 프리랜서 의뢰 가능"
+    },
+    "footer": {
+      "socialLabel": "소셜 링크",
+      "copyright": "© 2026 Axel Baldocchi"
     }
   }
 }

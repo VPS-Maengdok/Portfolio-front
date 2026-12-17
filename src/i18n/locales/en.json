@@ -6,14 +6,6 @@
       "Back End Developer"
     ]
   },
-  "menu": {
-    "whoAmI": "Who Am I?",
-    "whoAmISelected": "whoAmI",
-    "projects": "Projects",
-    "projectsSelected": "projects",
-    "resume": "Resume",
-    "resumeSelected": "resume"
-  },
   "misc": {
     "projectType": {
       "workProject": "Work project",
@@ -133,11 +125,9 @@
   },
   "a11y": {
     "skipToContent": "Skip to content",
-    "mainMenu": "Main menu",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "back": "Back to the project list",
-    "languages": "Languages"
+    "back": "Back to the project list"
   },
   "meta": {
     "title": "Axel Baldocchi | Full stack developer (Symfony, NestJS, React) · Paris",
@@ -229,6 +219,33 @@
       "errorEmail": "Enter a valid email address.",
       "notice": "The information entered is only used to answer your request.",
       "sent": "Form is valid, no data is sent from this guide."
+    }
+  },
+  "shell": {
+    "brand": {
+      "label": "Axel Baldocchi, home"
+    },
+    "nav": {
+      "label": "Main navigation",
+      "menu": "Menu",
+      "home": "Home",
+      "projects": "Projects",
+      "resume": "Resume"
+    },
+    "locale": {
+      "label": "Language",
+      "names": {
+        "fr": "Français",
+        "en": "English",
+        "ko": "한국어"
+      }
+    },
+    "availability": {
+      "label": "Permanent remote contract, open to freelance"
+    },
+    "footer": {
+      "socialLabel": "Social links",
+      "copyright": "© 2026 Axel Baldocchi"
     }
   }
 }
