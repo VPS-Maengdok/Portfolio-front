@@ -16,12 +16,13 @@
   color: var(--highlight);
 }
 
-.introduction h3 {
+.introduction h2 {
+  font-size: var(--text-heading-3);
   font-weight: bold;
   margin-bottom: 12px;
 }
 
-.introduction h3 > span {
+.introduction h2 > span {
   color: var(--highlight);
 }
 
@@ -90,7 +91,7 @@
     -webkit-overflow-scrolling: touch;
   }
 
-  .introduction h3 {
+  .introduction h2 {
     font-size: 1.1rem;
   }
 }
