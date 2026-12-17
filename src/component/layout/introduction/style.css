@@ -1,9 +1,7 @@
 .introduction {
   display: grid;
   margin: 2.5em;
-  overflow: hidden;
   row-gap: 2em;
-  height: calc(100vh - 5em);
   grid-template-rows: auto 1fr;
   min-height: 0;
 }
@@ -28,7 +26,6 @@
 
 .introduction .container {
   display: grid;
-  overflow-y: auto;
   -ms-overflow-style: none;
   scrollbar-width: none;
   min-height: 0;
@@ -76,7 +73,6 @@
 @media (max-width: 1130px) {
   .introduction {
     margin: 1.5rem;
-    height: calc(100vh - 4rem);
   }
 
   .introduction-description,

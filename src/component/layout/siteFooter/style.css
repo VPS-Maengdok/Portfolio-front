@@ -1,0 +1,47 @@
+.site-footer {
+  border-top: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--fg-muted);
+  font-size: 0.9rem;
+}
+
+.site-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 1.5rem;
+}
+
+.site-footer-copyright {
+  margin: 0;
+}
+
+.site-footer-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.site-footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-footer-social a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--fg);
+  text-decoration-color: var(--highlight);
+  text-underline-offset: 4px;
+}

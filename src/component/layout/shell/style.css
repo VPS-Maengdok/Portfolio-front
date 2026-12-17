@@ -1,0 +1,16 @@
+.shell {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  background-color: var(--canvas);
+  color: var(--fg);
+}
+
+.shell-main {
+  flex: 1 0 auto;
+  min-width: 0;
+}
+
+.shell-main:focus {
+  outline: none;
+}

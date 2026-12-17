@@ -1,9 +1,7 @@
 .resume {
   display: grid;
   margin: 2.5em;
-  overflow: hidden;
   row-gap: 2em;
-  height: calc(100vh - 5em);
   grid-template-rows: auto 1fr;
   min-height: 0;
 }
@@ -28,7 +26,6 @@
   display: flex;
   flex-direction: column;
   min-height: 0;
-  overflow-y: auto;
   -ms-overflow-style: none;
   scrollbar-width: none;
   margin-bottom: 40px;
@@ -38,7 +35,7 @@
 
 .resume-container.is-loading {
   display: grid;
-  height: 100vh;
+  min-height: 40vh;
   text-align: center;
 }
 
@@ -63,7 +60,6 @@
 @media (max-width: 1130px) {
   .resume {
     margin: 1.5em;
-    height: calc(100vh - 4rem);
   }
 
   .resume-container {
