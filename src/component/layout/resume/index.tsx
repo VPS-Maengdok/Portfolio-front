@@ -103,7 +103,7 @@ export default function Resume({ curriculum: data, hasError }: ResumeProps) {
   if (hasError || !data) {
     return (
       <div className={`${className}`}>
-        <h2>{normalizeTitle(t, 'resume.title')}</h2>
+        <h1>{normalizeTitle(t, 'resume.title')}</h1>
         <div className={`${className}-container is-loading`}>
           <p role={hasError ? 'alert' : undefined}>
             {t(hasError ? 'resume.error' : 'resume.empty')}
@@ -116,12 +116,12 @@ export default function Resume({ curriculum: data, hasError }: ResumeProps) {
   return (
     <div className={`${className}`}>
       <div className={`${className}-title`}>
-        <h2>
+        <h1>
           {normalizeTitle(
             t,
             isMobileScreen ? 'resume.mobileTitle' : 'resume.title',
           )}
-        </h2>
+        </h1>
       </div>
 
       <div className={`${className}-container`}>

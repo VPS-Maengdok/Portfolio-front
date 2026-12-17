@@ -6,7 +6,7 @@
   min-height: 0;
 }
 
-.project-list > h2 {
+.project-list > h1 {
   font-weight: bold;
   font-size: 2rem;
 }

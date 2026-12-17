@@ -39,7 +39,7 @@ export default function Introduction() {
 
   return (
     <div className="introduction">
-      <h2>{normalizeTitle(t, 'introduction.selfIntroduction.title')}</h2>
+      <h1>{normalizeTitle(t, 'introduction.selfIntroduction.title')}</h1>
       <div className="container">
         <div className="title-introduction-container">
           <div

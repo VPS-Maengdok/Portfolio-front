@@ -6,7 +6,8 @@
   min-height: 0;
 }
 
-.introduction > h2 {
+.introduction > h1 {
+  font-size: var(--text-heading-2);
   font-weight: bold;
 }
 

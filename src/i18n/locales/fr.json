@@ -247,5 +247,12 @@
       "socialLabel": "Réseaux",
       "copyright": "© 2026 Axel Baldocchi"
     }
+  },
+  "errors": {
+    "notFound": {
+      "title": "Page introuvable",
+      "text": "La page demandée n'existe pas ou a été déplacée.",
+      "goHome": "Retour à l'accueil"
+    }
   }
 }

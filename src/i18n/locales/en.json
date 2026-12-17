@@ -247,5 +247,12 @@
       "socialLabel": "Social links",
       "copyright": "© 2026 Axel Baldocchi"
     }
+  },
+  "errors": {
+    "notFound": {
+      "title": "Page not found",
+      "text": "The requested page does not exist or has been moved.",
+      "goHome": "Back to the home page"
+    }
   }
 }
