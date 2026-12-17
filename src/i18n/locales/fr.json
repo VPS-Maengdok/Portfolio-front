@@ -145,7 +145,8 @@
     "description": "Axel Baldocchi, développeur full stack à Paris (Symfony, NestJS, React, TypeScript), disponible en CDI en télétravail ou en freelance.",
     "projects": "Projets",
     "resume": "CV",
-    "jobTitle": "Développeur full stack"
+    "jobTitle": "Développeur full stack",
+    "styleguide": "Guide de style"
   },
   "languages": {
     "fr": "Français",
@@ -154,5 +155,81 @@
   },
   "common": {
     "skills": "Compétences"
+  },
+  "theme": {
+    "label": "Thème",
+    "system": "Auto",
+    "dark": "Sombre",
+    "light": "Clair"
+  },
+  "styleguide": {
+    "eyebrow": "Design system",
+    "title": "Guide de style",
+    "lead": "Les composants de base du portfolio, dans les deux thèmes.",
+    "sections": {
+      "themes": "Thème",
+      "colors": "Couleurs",
+      "type": "Typographie",
+      "buttons": "Boutons et liens",
+      "badges": "Badges",
+      "cards": "Cartes",
+      "illustrations": "Illustrations et motifs",
+      "forms": "Formulaire"
+    },
+    "tokens": {
+      "canvas": "Fond",
+      "surface": "Surface",
+      "raised": "Surface élevée",
+      "accent": "Cinabre",
+      "support": "Céladon",
+      "highlight": "Or"
+    },
+    "type": {
+      "display": "Affichage",
+      "h1": "Titre de niveau 1",
+      "h2": "Titre de niveau 2",
+      "h3": "Titre de niveau 3",
+      "lead": "Texte d’introduction pour présenter une section.",
+      "body": "Texte courant lisible sur mobile comme sur grand écran.",
+      "caption": "Légende et information secondaire"
+    },
+    "buttons": {
+      "primary": "Principal",
+      "secondary": "Secondaire",
+      "ghost": "Discret",
+      "disabled": "Désactivé",
+      "link": "Lien interne",
+      "external": "Lien externe"
+    },
+    "badges": {
+      "neutral": "Neutre",
+      "accent": "Cinabre",
+      "support": "Céladon",
+      "highlight": "Or"
+    },
+    "cards": {
+      "title": "Titre de carte",
+      "text": "Contenu de carte sur une surface sobre avec une bordure fine.",
+      "raised": "Carte surélevée",
+      "interactive": "Carte interactive"
+    },
+    "illustrations": {
+      "glyph": "韓"
+    },
+    "form": {
+      "name": "Nom",
+      "nameHint": "Votre nom complet.",
+      "email": "Adresse e-mail",
+      "project": "Type de projet",
+      "projectSite": "Site vitrine",
+      "projectApp": "Application web",
+      "message": "Message",
+      "consent": "J’accepte d’être recontacté à propos de ma demande.",
+      "submit": "Envoyer",
+      "errorRequired": "Ce champ est obligatoire.",
+      "errorEmail": "Saisissez une adresse e-mail valide.",
+      "notice": "Les informations saisies servent uniquement à répondre à votre demande.",
+      "sent": "Formulaire valide, aucune donnée n’est envoyée dans ce guide."
+    }
   }
 }

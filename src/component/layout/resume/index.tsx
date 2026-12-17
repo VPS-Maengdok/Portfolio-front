@@ -134,7 +134,7 @@ export default function Resume({ curriculum: data, hasError }: ResumeProps) {
           <Icon
             name={`DownloadIcon` as IconName}
             className={`icon ${className}-download`}
-            fill="#e1ca99"
+            fill="var(--highlight)"
             size={30}
           />
         </a>

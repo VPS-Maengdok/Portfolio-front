@@ -145,7 +145,8 @@
     "description": "파리의 풀스택 개발자 Axel Baldocchi (Symfony, NestJS, React, TypeScript). 재택 정규직을 찾고 있으며 프리랜서도 가능합니다.",
     "projects": "프로젝트",
     "resume": "이력서",
-    "jobTitle": "풀스택 개발자"
+    "jobTitle": "풀스택 개발자",
+    "styleguide": "스타일 가이드"
   },
   "languages": {
     "fr": "프랑스어",
@@ -154,5 +155,81 @@
   },
   "common": {
     "skills": "역량"
+  },
+  "theme": {
+    "label": "테마",
+    "system": "자동",
+    "dark": "어둡게",
+    "light": "밝게"
+  },
+  "styleguide": {
+    "eyebrow": "디자인 시스템",
+    "title": "스타일 가이드",
+    "lead": "두 가지 테마로 보는 포트폴리오의 기본 컴포넌트입니다.",
+    "sections": {
+      "themes": "테마",
+      "colors": "색상",
+      "type": "타이포그래피",
+      "buttons": "버튼과 링크",
+      "badges": "배지",
+      "cards": "카드",
+      "illustrations": "일러스트와 문양",
+      "forms": "양식"
+    },
+    "tokens": {
+      "canvas": "배경",
+      "surface": "표면",
+      "raised": "높은 표면",
+      "accent": "주홍",
+      "support": "청자",
+      "highlight": "금색"
+    },
+    "type": {
+      "display": "디스플레이",
+      "h1": "1단계 제목",
+      "h2": "2단계 제목",
+      "h3": "3단계 제목",
+      "lead": "섹션을 소개하는 도입 문장입니다.",
+      "body": "모바일과 큰 화면에서 모두 읽기 편한 본문입니다.",
+      "caption": "캡션과 보조 정보"
+    },
+    "buttons": {
+      "primary": "기본",
+      "secondary": "보조",
+      "ghost": "단순",
+      "disabled": "비활성",
+      "link": "내부 링크",
+      "external": "외부 링크"
+    },
+    "badges": {
+      "neutral": "중립",
+      "accent": "주홍",
+      "support": "청자",
+      "highlight": "금색"
+    },
+    "cards": {
+      "title": "카드 제목",
+      "text": "가는 테두리가 있는 절제된 표면 위의 카드 내용입니다.",
+      "raised": "높은 카드",
+      "interactive": "상호작용 카드"
+    },
+    "illustrations": {
+      "glyph": "韓"
+    },
+    "form": {
+      "name": "이름",
+      "nameHint": "전체 이름을 입력하세요.",
+      "email": "이메일 주소",
+      "project": "프로젝트 유형",
+      "projectSite": "소개 웹사이트",
+      "projectApp": "웹 애플리케이션",
+      "message": "메시지",
+      "consent": "문의와 관련해 연락받는 데 동의합니다.",
+      "submit": "보내기",
+      "errorRequired": "필수 입력 항목입니다.",
+      "errorEmail": "올바른 이메일 주소를 입력하세요.",
+      "notice": "입력한 정보는 문의에 답변하는 용도로만 사용됩니다.",
+      "sent": "양식이 유효합니다. 이 가이드에서는 데이터를 전송하지 않습니다."
+    }
   }
 }

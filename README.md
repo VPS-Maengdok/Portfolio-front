@@ -9,7 +9,7 @@ npm ci
 npm run dev
 ```
 
-The dev server listens on http://localhost:3000. Set `BACKEND_INTERNAL_URL` (or `NEXT_PUBLIC_BACK_END_URL`) first: see `.env.example`.
+The dev server listens on http://localhost:3000. Set `BACKEND_INTERNAL_URL` (or `NEXT_PUBLIC_BACK_END_URL`) first: see `.env.example`. Set `STYLEGUIDE_ENABLED=true` (already in `.env.example`) to expose `/[locale]/styleguide` locally.
 
 ## Design system
 

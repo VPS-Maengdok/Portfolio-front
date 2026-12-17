@@ -1,14 +1,14 @@
 .body {
   grid-area: body;
-  background-color: #060606;
-  color: white;
+  background-color: var(--canvas);
+  color: var(--fg);
   overflow: hidden;
 }
 
 .body-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: color-mix(in srgb, var(--canvas) 70%, transparent);
   z-index: 6;
 }
 

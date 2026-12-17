@@ -21,3 +21,7 @@ export function getBackendUrl(): string {
 
   return raw;
 }
+
+export function isStyleguideEnabled(): boolean {
+  return process.env.STYLEGUIDE_ENABLED === 'true';
+}

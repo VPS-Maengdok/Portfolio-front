@@ -3,10 +3,10 @@
   transform: translateX(40px);
   transition: opacity 0.45s ease, transform 0.45s ease;
   will-change: opacity, transform;
-  background-color: #080808;
+  background-color: var(--surface);
   padding: 40px;
   border-radius: 10px;
-  border: 2px solid #181818;
+  border: 2px solid var(--border);
   width: 100%;
   margin-bottom: 20px;
   height: max-content;
@@ -28,7 +28,7 @@
 }
 
 .card.clickable:hover {
-  background-color: #212227;
+  background-color: var(--surface-raised);
   cursor: pointer;
 }
 
@@ -118,7 +118,7 @@
 .card h5 {
   font-size: 1.3rem;
   font-weight: bold;
-  color: #e1ca99;
+  color: var(--highlight);
 }
 
 .card:not(.background-image) .project-list-project-description,
