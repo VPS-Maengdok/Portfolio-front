@@ -35,7 +35,7 @@ export default function Body({ children }: { children: ReactNode }) {
             name={`MenuIcon` as IconName}
             className="icon hamburger-menu"
             size={30}
-            fill="#e1ca99"
+            fill="var(--highlight)"
           />
         </button>
       )}

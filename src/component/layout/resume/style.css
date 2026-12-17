@@ -16,12 +16,12 @@
 .resume h6 {
   font-weight: bold;
   font-size: 1.1rem;
-  color: #e1ca99;
+  color: var(--highlight);
 }
 
 .resume span,
 .resume strong {
-  color: #e1ca99;
+  color: var(--highlight);
 }
 
 .resume-container {
@@ -46,7 +46,7 @@
   font-size: 1.8rem;
   text-align: center;
   font-weight: bold;
-  color: #e1ca99;
+  color: var(--highlight);
 }
 
 .resume h4 {

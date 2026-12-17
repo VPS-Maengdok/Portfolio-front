@@ -14,7 +14,7 @@
 
 .introduction span,
 .introduction strong {
-  color: #e1ca99;
+  color: var(--highlight);
 }
 
 .introduction h3 {
@@ -23,7 +23,7 @@
 }
 
 .introduction h3 > span {
-  color: #e1ca99;
+  color: var(--highlight);
 }
 
 .introduction .container {
@@ -56,10 +56,10 @@
   row-gap: 1rem;
   width: 100%;
   height: max-content;
-  background-color: rgb(12, 12, 12);
+  background-color: var(--surface);
   padding: 40px;
   border-radius: 10px;
-  border: 2px solid rgb(24, 24, 24);
+  border: 2px solid var(--border);
   text-align: justify;
 }
 

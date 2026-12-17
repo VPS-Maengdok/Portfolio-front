@@ -67,7 +67,7 @@ export default function ProjectDetails({
             name="ArrowLeftIcon"
             className="icon arrow-return"
             size={24}
-            fill="#e1ca99"
+            fill="var(--highlight)"
           />
         </LocaleLink>
         <div className="project-details is-loading">
@@ -126,7 +126,7 @@ export default function ProjectDetails({
           name="ArrowLeftIcon"
           className="icon arrow-return"
           size={24}
-          fill="#e1ca99"
+          fill="var(--highlight)"
         />
       </LocaleLink>
       <div className="project-details">

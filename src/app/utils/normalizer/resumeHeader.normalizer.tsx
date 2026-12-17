@@ -30,7 +30,7 @@ export const normalizeHeader = (
             <Icon
               name={'PinIcon' as IconName}
               className={`icon ${className}-icon`}
-              stroke="#e1ca99"
+              stroke="var(--highlight)"
             />
             <p>{data?.city}, </p>
             {normalizeCountry(data.location, `${className}-location`)}
