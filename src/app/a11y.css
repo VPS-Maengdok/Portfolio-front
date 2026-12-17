@@ -59,8 +59,3 @@ summary:focus-visible {
   padding: 0;
   cursor: default;
 }
-
-.resume .resume-download-link {
-  align-self: center;
-  display: flex;
-}

@@ -13,9 +13,7 @@ import {
 } from '@/app/utils/normalizer/title.normalizer';
 import { useVisibilityObservers } from '@/app/utils/observer/visibility.observer';
 import Card from '@/component/ui/card';
-import Icon, { IconName } from '@/component/ui/icon';
 import { useI18n } from '@/i18n/i18nContext';
-import { getPdfUrl } from '@/service/api/curriculum.api';
 import { Curriculum } from '@/types/api/curriculum.type';
 import { Education } from '@/types/api/education.type';
 import { Experience } from '@/types/api/experience.type';
@@ -124,20 +122,6 @@ export default function Resume({ curriculum: data, hasError }: ResumeProps) {
             isMobileScreen ? 'resume.mobileTitle' : 'resume.title',
           )}
         </h2>
-        <a
-          className={`${className}-download-link`}
-          href={getPdfUrl(data.id, locale)}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={t('a11y.downloadResume')}
-        >
-          <Icon
-            name={`DownloadIcon` as IconName}
-            className={`icon ${className}-download`}
-            fill="var(--highlight)"
-            size={30}
-          />
-        </a>
       </div>
 
       <div className={`${className}-container`}>
