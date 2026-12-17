@@ -122,20 +122,6 @@ export default function Resume({ curriculum: data, hasError }: ResumeProps) {
             isMobileScreen ? 'resume.mobileTitle' : 'resume.title',
           )}
         </h2>
-        <a
-          className={`${className}-download-link`}
-          href={getPdfUrl(data.id, locale)}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={t('a11y.downloadResume')}
-        >
-          <Icon
-            name={`DownloadIcon` as IconName}
-            className={`icon ${className}-download`}
-            fill="var(--highlight)"
-            size={30}
-          />
-        </a>
       </div>
 
       <div className={`${className}-container`}>
