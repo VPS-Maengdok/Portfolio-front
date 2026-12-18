@@ -1,12 +1,19 @@
 import Badge from '@/component/ui/badge';
 import Button from '@/component/ui/button';
 import Container from '@/component/ui/container';
+import ContrastTable from '@/component/ui/contrastTable';
+import Faq from '@/component/ui/faq';
+import Icon from '@/component/ui/icon';
 import IllustrationFrame from '@/component/ui/illustrationFrame';
+import LocaleSwitcher from '@/component/ui/localeSwitcher';
 import Panel from '@/component/ui/panel';
+import ProcessSteps from '@/component/ui/processSteps';
 import Rule from '@/component/ui/rule';
 import SectionHeading from '@/component/ui/sectionHeading';
 import TextLink from '@/component/ui/textLink';
 import ThemeToggle from '@/component/ui/themeToggle';
+import Watermark from '@/component/ui/watermark';
+import WizardSteps from '@/component/ui/wizardSteps';
 import { ILLUSTRATIONS } from '@/lib/illustration';
 import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
@@ -19,7 +26,15 @@ const SWATCHES = [
   { key: 'accent', className: 'bg-accent' },
   { key: 'support', className: 'bg-support' },
   { key: 'highlight', className: 'bg-highlight' },
+  { key: 'fg', className: 'bg-fg' },
+  { key: 'fgMuted', className: 'bg-fg-muted' },
+  { key: 'border', className: 'bg-border' },
+  { key: 'borderStrong', className: 'bg-border-strong' },
+  { key: 'onAccent', className: 'bg-on-accent' },
 ] as const;
+
+const PROCESS_KEYS = ['one', 'two', 'three', 'four', 'five'] as const;
+const WIZARD_KEYS = ['project', 'features', 'deadline', 'estimate', 'send'] as const;
 
 const BADGE_TONES = ['neutral', 'accent', 'support', 'highlight'] as const;
 
@@ -47,6 +62,10 @@ export default async function Styleguide({ locale }: { locale: string }) {
         <ThemeToggle />
       </Block>
 
+      <Block id="sg-locale" title={t('sections.locale')}>
+        <LocaleSwitcher />
+      </Block>
+
       <Block id="sg-colors" title={t('sections.colors')}>
         <ul className="grid grid-cols-2 gap-4 md:grid-cols-3">
           {SWATCHES.map(({ key, className }) => (
@@ -67,6 +86,12 @@ export default async function Styleguide({ locale }: { locale: string }) {
           <p className="text-lead text-fg-muted">{t('type.lead')}</p>
           <p className="text-body">{t('type.body')}</p>
           <p className="text-caption text-fg-muted">{t('type.caption')}</p>
+          <p lang="ko" className="font-display text-heading-2 font-bold">
+            {t('type.koSample')}
+          </p>
+          <p lang="ko" className="text-body">
+            {t('type.koText')}
+          </p>
         </div>
       </Block>
 
@@ -96,6 +121,45 @@ export default async function Styleguide({ locale }: { locale: string }) {
             </li>
           ))}
         </ul>
+      </Block>
+
+      <Block id="sg-pills" title={t('sections.pills')}>
+        <ul className="flex flex-wrap gap-3">
+          <li>
+            <Badge icon={<Icon name="PhpIcon" size={16} />}>{t('pills.tech')}</Badge>
+          </li>
+          <li>
+            <Badge>{t('pills.tech')}</Badge>
+          </li>
+        </ul>
+        <p className="text-caption text-fg-muted">{t('pills.caption')}</p>
+      </Block>
+
+      <Block id="sg-steps" title={t('sections.steps')}>
+        <ProcessSteps
+          steps={PROCESS_KEYS.map((key) => ({
+            id: key,
+            title: t(`steps.${key}`),
+            text: t(`steps.${key}Text`),
+          }))}
+        />
+      </Block>
+
+      <Block id="sg-wizard" title={t('sections.wizard')}>
+        <WizardSteps
+          label={t('wizard.label')}
+          current={2}
+          steps={WIZARD_KEYS.map((key) => ({ id: key, label: t(`wizard.${key}`) }))}
+        />
+      </Block>
+
+      <Block id="sg-faq" title={t('sections.faq')}>
+        <Faq
+          items={[
+            { id: 'q1', question: t('faq.q1'), answer: t('faq.a1') },
+            { id: 'q2', question: t('faq.q2'), answer: t('faq.a2') },
+          ]}
+        />
       </Block>
 
       <Block id="sg-cards" title={t('sections.cards')}>
@@ -136,6 +200,28 @@ export default async function Styleguide({ locale }: { locale: string }) {
       <Block id="sg-rule" title={t('sections.rule')}>
         <Rule />
         <p className="text-caption text-fg-muted">{t('rule.caption')}</p>
+      </Block>
+
+      <Block id="sg-watermark" title={t('sections.watermark')}>
+        <div className="relative min-h-48 overflow-hidden rounded-md border border-border bg-surface">
+          <Watermark glyph={t('watermark.glyph')} />
+        </div>
+        <p className="text-caption text-fg-muted">{t('watermark.caption')}</p>
+      </Block>
+
+      <Block id="sg-contrast" title={t('sections.contrast')}>
+        <ContrastTable
+          caption={t('contrast.caption')}
+          headers={{
+            pair: t('contrast.pair'),
+            minimum: t('contrast.minimum'),
+            dark: t('contrast.dark'),
+            light: t('contrast.light'),
+            status: t('contrast.status'),
+          }}
+          pass={t('contrast.pass')}
+          fail={t('contrast.fail')}
+        />
       </Block>
 
       <Block id="sg-form" title={t('sections.forms')}>
