@@ -40,7 +40,7 @@
 }
 
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
+  :root[data-theme='system'] {
     color-scheme: light;
     --canvas: #f5f0e6;
     --surface: #ece5d6;

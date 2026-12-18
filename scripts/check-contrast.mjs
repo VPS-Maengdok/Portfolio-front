@@ -5,7 +5,7 @@ const css = fs.readFileSync('src/app/tokens.css', 'utf8');
 const blocks = {
   dark: /:root,\s*:root\[data-theme='dark'\]\s*\{([^}]*)\}/,
   light: /:root\[data-theme='light'\]\s*\{([^}]*)\}/,
-  system: /:root:not\(\[data-theme\]\)\s*\{([^}]*)\}/,
+  system: /:root\[data-theme='system'\]\s*\{([^}]*)\}/,
 };
 
 const parse = (re) => {
