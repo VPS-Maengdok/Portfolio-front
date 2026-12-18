@@ -11,7 +11,10 @@ export const normalizeProject = (
   className: string,
   isLinkable = false,
   isMobileScreen = false,
+  headingLevel: 'h2' | 'h3' = 'h3',
 ) => {
+  const Title = headingLevel;
+  const Subtitle = headingLevel === 'h2' ? 'h3' : 'h4';
   const getProjectType = (project: Project) => {
     return project?.company?.id
       ? t('misc.projectType.workProject')
@@ -47,7 +50,7 @@ export const normalizeProject = (
                 )}
               </p>
             </div>
-            <h5>
+            <Title className="card-title">
               {isLinkable ? (
                 <Link
                   href={`/projects/${encodeURIComponent(i18n.slug || String(project.id))}`}
@@ -58,7 +61,7 @@ export const normalizeProject = (
               ) : (
                 i18n.label
               )}
-            </h5>
+            </Title>
           </div>
 
           {i18n?.shortDescription && (
@@ -81,7 +84,7 @@ export const normalizeProject = (
 
           {project?.skill && project.skill.length > 0 && (
             <div className={`${className}-skill-block`}>
-              <h6>{t('common.skills')}</h6>
+              <Subtitle className="card-subtitle">{t('common.skills')}</Subtitle>
               {normalizeSkills(project.skill, `${className}-skill`)}
             </div>
           )}

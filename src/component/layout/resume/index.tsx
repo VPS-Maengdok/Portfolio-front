@@ -144,7 +144,7 @@ export default function Resume({ curriculum: data, hasError }: ResumeProps) {
             className={`${className}-experience`}
             ref={experienceContainerRef}
           >
-            <h4>
+            <h2 className="resume-section-title">
               {normalizeSubtitle(
                 t,
                 isMobileScreen ? 'resume.mobileTitle' : 'resume.title',
@@ -152,7 +152,7 @@ export default function Resume({ curriculum: data, hasError }: ResumeProps) {
                   ? 'resume.experience.mobileTitle'
                   : 'resume.experience.title',
               )}
-            </h4>
+            </h2>
             {data.experience &&
               data.experience.map((experience: Experience) => (
                 <Card
@@ -172,13 +172,13 @@ export default function Resume({ curriculum: data, hasError }: ResumeProps) {
           </div>
 
           <div className={`${className}-education`} ref={educationContainerRef}>
-            <h4>
+            <h2 className="resume-section-title">
               {normalizeSubtitle(
                 t,
                 isMobileScreen ? 'resume.mobileTitle' : 'resume.title',
                 'resume.education.title',
               )}
-            </h4>
+            </h2>
             {data.education &&
               data.education.map((education: Education) => (
                 <Card
@@ -198,13 +198,13 @@ export default function Resume({ curriculum: data, hasError }: ResumeProps) {
           </div>
 
           <div className={`${className}-project`} ref={projectContainerRef}>
-            <h4>
+            <h2 className="resume-section-title">
               {normalizeSubtitle(
                 t,
                 isMobileScreen ? 'resume.mobileTitle' : 'resume.title',
                 'resume.project.title',
               )}
-            </h4>
+            </h2>
             {data.project &&
               data.project.map((project: Project) => (
                 <Card
@@ -227,13 +227,13 @@ export default function Resume({ curriculum: data, hasError }: ResumeProps) {
             className={`${className}-technology`}
             ref={technologyContainerRef}
           >
-            <h4>
+            <h2 className="resume-section-title">
               {normalizeSubtitle(
                 t,
                 isMobileScreen ? 'resume.mobileTitle' : 'resume.title',
                 'resume.technology.title',
               )}
-            </h4>
+            </h2>
             <Card
               className={`${className}-technology`}
               normalizer={normalizeTechnologies(
@@ -245,13 +245,13 @@ export default function Resume({ curriculum: data, hasError }: ResumeProps) {
           </div>
 
           <div className={`${className}-skill`} ref={skillContainerRef}>
-            <h4>
+            <h2 className="resume-section-title">
               {normalizeSubtitle(
                 t,
                 isMobileScreen ? 'resume.mobileTitle' : 'resume.title',
                 'resume.skill.title',
               )}
-            </h4>
+            </h2>
             <Card
               className={`${className}-skill`}
               normalizer={normalizeSkills(

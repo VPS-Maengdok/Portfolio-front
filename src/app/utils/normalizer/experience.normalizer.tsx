@@ -30,7 +30,7 @@ export const normalizeExperience = (
               )}
             </div>
           )}
-          <h5>{i18n.label}</h5>
+          <h3 className="card-title">{i18n.label}</h3>
           {experience.company && (
             <div className={`${className}-company`}>
               <p>
@@ -82,7 +82,7 @@ export const normalizeExperience = (
 
           {experience?.skill && experience.skill.length > 0 && (
             <div>
-              <h6>{t('common.skills')}</h6>
+              <h4 className="card-subtitle">{t('common.skills')}</h4>
               {normalizeSkills(experience.skill, `${className}-skill`)}
             </div>
           )}

@@ -57,6 +57,7 @@ export default function ProjectList({ projects, hasError }: ProjectListProps) {
               `${className}-project`,
               true,
               isMobileScreen,
+              'h2',
             )}
             visible={visibleProjectIds}
             visibleId={project.id}
