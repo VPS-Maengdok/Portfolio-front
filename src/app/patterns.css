@@ -74,8 +74,28 @@
   opacity: 0.55;
 }
 
+.watermark-corner {
+  position: absolute;
+  top: 0.5rem;
+  right: 2vw;
+  color: var(--fg);
+  opacity: 0.045;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-watermark);
+  font-size: clamp(9rem, 26vw, 22rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.watermark-corner::before {
+  content: attr(data-glyph) / '';
+}
+
 @media print {
-  .rule-dancheong {
+  .rule-dancheong,
+  .watermark,
+  .watermark-corner {
     display: none !important;
   }
 }
