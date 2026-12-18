@@ -116,6 +116,7 @@ Direction A, "editorial and restrained", is the retained direction. Design syste
 - Never add inline `<script>` or inline event handlers that would require `unsafe-inline` in a Content-Security-Policy.
 - Forms that collect personal data show a short information notice next to the submit button and collect the minimum.
 - No personal data in logs, URLs or analytics events.
+- The only cookie is `theme` (`dark`, `light` or `system`): set client-side only when the visitor clicks a theme button, Path `/`, SameSite Lax, Secure over https, 6 months, no personal data. The next-intl locale cookie is disabled (`localeCookie: false`); do not add another cookie or any browser storage without an explicit task.
 
 ## Environment
 
