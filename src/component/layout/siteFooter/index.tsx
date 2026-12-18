@@ -4,7 +4,7 @@ import { normalizeTranslations } from '@/app/utils/normalizer/translation.normal
 import Badge from '@/component/ui/badge';
 import Container from '@/component/ui/container';
 import Icon from '@/component/ui/icon';
-import { useI18n } from '@/i18n/i18nContext';
+import { useTranslations } from 'next-intl';
 import { Link, LinkI18n } from '@/types/api/link.type';
 import './style.css';
 
@@ -34,17 +34,17 @@ export default function SiteFooter({
   links: SocialLinks;
   inert?: boolean;
 }) {
-  const { t } = useI18n();
+  const t = useTranslations('shell');
 
   return (
     <footer className="site-footer" inert={inert}>
       <Container className="site-footer-bar">
-        <p className="site-footer-copyright">{t('shell.footer.copyright')}</p>
+        <p className="site-footer-copyright">{t('footer.copyright', { year: new Date().getFullYear() })}</p>
         <Badge tone="support" className="site-footer-availability">
           <span className="site-footer-dot" aria-hidden="true" />
-          {t('shell.availability.label')}
+          {t('availability.label')}
         </Badge>
-        <nav aria-label={t('shell.footer.socialLabel')}>
+        <nav aria-label={t('footer.socialLabel')}>
           <ul className="site-footer-social">
             <SocialLink link={links.github} />
             <SocialLink link={links.linkedin} />

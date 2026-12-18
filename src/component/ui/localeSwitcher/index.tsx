@@ -19,7 +19,7 @@ export default function LocaleSwitcher() {
               locale={code}
               lang={code}
               hrefLang={code}
-              aria-label={t(`shell.locale.names.${code}`)}
+              aria-label={t(`shell.locale.labels.${code}`)}
               aria-current={code === locale ? 'true' : undefined}
             >
               <span aria-hidden="true">{code.toUpperCase()}</span>

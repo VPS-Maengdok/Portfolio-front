@@ -16,18 +16,19 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'meta' });
+  const brand = (await getTranslations({ locale, namespace: 'shell.brand' }))('name');
   const title = t('title');
   const description = t('description');
 
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: title, template: '%s | Axel Baldocchi' },
+    title: { default: title, template: `%s | ${brand}` },
     description,
     openGraph: {
       title,
       description,
       type: 'profile',
-      siteName: 'Axel Baldocchi',
+      siteName: brand,
       locale: openGraphLocale(locale),
     },
     twitter: {

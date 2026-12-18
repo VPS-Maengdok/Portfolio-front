@@ -80,7 +80,7 @@ export default function Header({ open, onOpenChange }: HeaderProps) {
           aria-label={t('shell.brand.label')}
           aria-current={pathname === '/' ? 'page' : undefined}
         >
-          Axel Baldocchi<span aria-hidden="true">{'.'}</span>
+          {t('shell.brand.name')}<span aria-hidden="true">{'.'}</span>
         </Link>
         <button
           ref={button}

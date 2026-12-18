@@ -223,7 +223,8 @@
   },
   "shell": {
     "brand": {
-      "label": "Axel Baldocchi, 홈"
+      "label": "Axel Baldocchi, 홈",
+      "name": "Axel Baldocchi"
     },
     "nav": {
       "label": "주 메뉴",
@@ -234,10 +235,10 @@
     },
     "locale": {
       "label": "언어",
-      "names": {
-        "fr": "Français",
-        "en": "English",
-        "ko": "한국어"
+      "labels": {
+        "fr": "FR, Français",
+        "en": "EN, English",
+        "ko": "KO, 한국어"
       }
     },
     "availability": {
@@ -245,7 +246,7 @@
     },
     "footer": {
       "socialLabel": "소셜 링크",
-      "copyright": "© 2026 Axel Baldocchi"
+      "copyright": "© {year} Axel Baldocchi"
     }
   },
   "errors": {

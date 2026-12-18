@@ -223,7 +223,8 @@
   },
   "shell": {
     "brand": {
-      "label": "Axel Baldocchi, accueil"
+      "label": "Axel Baldocchi, accueil",
+      "name": "Axel Baldocchi"
     },
     "nav": {
       "label": "Navigation principale",
@@ -234,10 +235,10 @@
     },
     "locale": {
       "label": "Langue",
-      "names": {
-        "fr": "Français",
-        "en": "English",
-        "ko": "한국어"
+      "labels": {
+        "fr": "FR, Français",
+        "en": "EN, English",
+        "ko": "KO, 한국어"
       }
     },
     "availability": {
@@ -245,7 +246,7 @@
     },
     "footer": {
       "socialLabel": "Réseaux",
-      "copyright": "© 2026 Axel Baldocchi"
+      "copyright": "© {year} Axel Baldocchi"
     }
   },
   "errors": {
