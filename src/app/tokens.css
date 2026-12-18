@@ -13,6 +13,7 @@
   --support: #8fc0ac;
   --highlight: #cfa95f;
   --focus: #cfa95f;
+  --shadow: #000000;
   --illustration-ink: #ece6da;
   --illustration-accent: #cfa95f;
   --illustration-ground: #0f0e0d;
@@ -32,6 +33,7 @@
   --support: #2f6a56;
   --highlight: #7a5810;
   --focus: #7a5810;
+  --shadow: #1c1a17;
   --illustration-ink: #1c1a17;
   --illustration-accent: #7a5810;
   --illustration-ground: #f5f0e6;
@@ -71,6 +73,7 @@
   --color-support: var(--support);
   --color-highlight: var(--highlight);
   --color-focus: var(--focus);
+  --color-shadow: var(--shadow);
   --color-illustration-ink: var(--illustration-ink);
   --color-illustration-accent: var(--illustration-accent);
   --color-illustration-ground: var(--illustration-ground);

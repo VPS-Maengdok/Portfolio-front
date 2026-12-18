@@ -140,7 +140,7 @@
     overflow-y: auto;
     background-color: var(--canvas);
     border-bottom: 1px solid var(--border);
-    box-shadow: 0 12px 24px color-mix(in srgb, var(--canvas) 60%, black);
+    box-shadow: 0 12px 24px color-mix(in srgb, var(--shadow) 35%, transparent);
   }
 
   html:has(.site-header[data-open]) {
