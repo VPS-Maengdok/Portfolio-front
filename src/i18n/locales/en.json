@@ -163,7 +163,8 @@
       "badges": "Badges",
       "cards": "Cards",
       "illustrations": "Illustrations and patterns",
-      "forms": "Form"
+      "forms": "Form",
+      "rule": "Dancheong rule"
     },
     "tokens": {
       "canvas": "Canvas",
@@ -219,6 +220,9 @@
       "errorEmail": "Enter a valid email address.",
       "notice": "The information entered is only used to answer your request.",
       "sent": "Form is valid, no data is sent from this guide."
+    },
+    "rule": {
+      "caption": "Five hard-stop bands, 3 px, reduced opacity, hidden when printing."
     }
   },
   "shell": {

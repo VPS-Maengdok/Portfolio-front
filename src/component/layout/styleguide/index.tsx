@@ -3,6 +3,7 @@ import Button from '@/component/ui/button';
 import Container from '@/component/ui/container';
 import IllustrationFrame from '@/component/ui/illustrationFrame';
 import Panel from '@/component/ui/panel';
+import Rule from '@/component/ui/rule';
 import SectionHeading from '@/component/ui/sectionHeading';
 import TextLink from '@/component/ui/textLink';
 import ThemeToggle from '@/component/ui/themeToggle';
@@ -130,6 +131,11 @@ export default async function Styleguide({ locale }: { locale: string }) {
           <span className="pattern pattern-band" />
           <span className="pattern pattern-wave" />
         </div>
+      </Block>
+
+      <Block id="sg-rule" title={t('sections.rule')}>
+        <Rule />
+        <p className="text-caption text-fg-muted">{t('rule.caption')}</p>
       </Block>
 
       <Block id="sg-form" title={t('sections.forms')}>

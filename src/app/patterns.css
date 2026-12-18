@@ -57,3 +57,25 @@
   font-size: min(24rem, 30cqi);
   white-space: nowrap;
 }
+
+.rule-dancheong {
+  display: block;
+  height: 3px;
+  margin: 0;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    var(--accent) 0 20%,
+    var(--highlight) 20% 40%,
+    var(--fg) 40% 60%,
+    var(--support) 60% 80%,
+    var(--fg-muted) 80%
+  );
+  opacity: 0.55;
+}
+
+@media print {
+  .rule-dancheong {
+    display: none !important;
+  }
+}

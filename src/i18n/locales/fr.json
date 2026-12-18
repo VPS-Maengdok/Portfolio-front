@@ -163,7 +163,8 @@
       "badges": "Badges",
       "cards": "Cartes",
       "illustrations": "Illustrations et motifs",
-      "forms": "Formulaire"
+      "forms": "Formulaire",
+      "rule": "Filet dancheong"
     },
     "tokens": {
       "canvas": "Fond",
@@ -219,6 +220,9 @@
       "errorEmail": "Saisissez une adresse e-mail valide.",
       "notice": "Les informations saisies servent uniquement à répondre à votre demande.",
       "sent": "Formulaire valide, aucune donnée n’est envoyée dans ce guide."
+    },
+    "rule": {
+      "caption": "Cinq bandes à arrêts nets, 3 px, opacité réduite, masquées à l’impression."
     }
   },
   "shell": {
