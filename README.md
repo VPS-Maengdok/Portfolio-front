@@ -15,7 +15,7 @@ The dev server listens on http://localhost:3000. Set `BACKEND_INTERNAL_URL` (or 
 
 - Semantic tokens live in `src/app/tokens.css` (Tailwind v4 `@theme`): colours such as `canvas`, `surface`, `fg`, `accent`, `support`, `highlight`, plus type scale, radius, container, aspect and motion tokens.
 - Dark and light themes are switched with the `data-theme` attribute on `<html>`. The choice is stored in a `theme` cookie and applied on the server, so there is no flash. Without a cookie the system preference applies through `prefers-color-scheme`.
-- Fonts are self-hosted from `public/fonts`: Pretendard (variable, latin and Korean subsets) for text and Cormorant Garamond (variable, latin subset) for headings. No third-party font host is contacted.
+- Fonts are self-hosted from `public/fonts`: Pretendard (variable, latin subset) for fr and en text, Cormorant Garamond (variable, latin subset) for fr and en headings, and Noto Serif KR (all Korean text) with Noto Sans KR (watermark), both variable and sliced by `unicode-range`. No third-party font host is contacted.
 - Patterns, the hangul watermark and the replaceable creature illustrations are described in `CLAUDE.md`.
 - `npm run check:contrast` verifies WCAG AA contrast for the token pairs in both themes.
 

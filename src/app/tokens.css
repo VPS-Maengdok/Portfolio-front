@@ -84,7 +84,7 @@
   --font-sans: 'Pretendard', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
     'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
   --font-display: 'Cormorant Garamond', 'Pretendard', ui-serif, Georgia, serif;
-  --font-watermark: 'Noto Sans KR', 'Pretendard', ui-sans-serif, system-ui,
+  --font-watermark: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic',
     sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
@@ -122,7 +122,14 @@
   --duration-base: 300ms;
 }
 
+:root {
+  --font-ko-text: 'Noto Serif KR', 'Noto Serif CJK KR', 'Apple SD Gothic Neo',
+    'Malgun Gothic', serif;
+}
+
 :lang(ko) {
-  --font-display: 'Noto Serif KR', 'Noto Serif CJK KR', 'Pretendard', ui-serif,
-    serif;
+  --font-display: var(--font-ko-text);
+  --font-sans: var(--font-ko-text);
+  --tracking-label: 0.08em;
+  font-family: var(--font-ko-text);
 }

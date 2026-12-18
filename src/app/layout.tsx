@@ -26,17 +26,25 @@ export default async function RootLayout({
   const [locale, cookieStore] = await Promise.all([getLocale(), cookies()]);
   const theme = parseTheme(cookieStore.get(THEME_COOKIE)?.value);
 
-  preload('/fonts/pretendard/PretendardVariable.subset.91.woff2', {
-    as: 'font',
-    type: 'font/woff2',
-    crossOrigin: 'anonymous',
-  });
+  if (locale === 'ko') {
+    preload('/fonts/noto-serif-kr/noto-serif-kr-latin-wght-normal.woff2', {
+      as: 'font',
+      type: 'font/woff2',
+      crossOrigin: 'anonymous',
+    });
+  } else {
+    preload('/fonts/pretendard/PretendardVariable.subset.91.woff2', {
+      as: 'font',
+      type: 'font/woff2',
+      crossOrigin: 'anonymous',
+    });
 
-  preload('/fonts/cormorant-garamond/cormorant-garamond-latin-wght-normal.woff2', {
-    as: 'font',
-    type: 'font/woff2',
-    crossOrigin: 'anonymous',
-  });
+    preload('/fonts/cormorant-garamond/cormorant-garamond-latin-wght-normal.woff2', {
+      as: 'font',
+      type: 'font/woff2',
+      crossOrigin: 'anonymous',
+    });
+  }
 
   return (
     <html lang={locale} data-theme={theme}>

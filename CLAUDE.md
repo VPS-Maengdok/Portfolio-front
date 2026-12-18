@@ -89,12 +89,12 @@ Applies to `src/**/*.tsx`. It reports text written directly in JSX, string liter
 
 ## Design direction
 
-Direction A, "editorial and restrained", is the retained direction. Design system files: `src/app/tokens.css` (semantic tokens, themes, `@theme`), `fonts.css` (Pretendard `@font-face`, files in `public/fonts/pretendard`), `patterns.css` (`.pattern-*` masks from `public/pattern`, `.watermark`), `public/illustration/creatures.svg` (replaceable sprite, coloured by `--illustration-*`), `src/lib/illustration.ts` (slots) and `src/lib/theme.ts` plus `useTheme` (theme cookie). Use tokens (`bg-canvas`, `text-fg`, `text-accent`...) in new code, never hard-coded colours. The root layout `src/app/layout.tsx` owns `<html>` and `<body>`; `[locale]/layout.tsx` only adds providers.
+Direction A, "editorial and restrained", is the retained direction. Design system files: `src/app/tokens.css` (semantic tokens, themes, `@theme`), `fonts.css` (Pretendard latin and Cormorant Garamond `@font-face`) and `fonts-ko.css` (Noto Serif KR and Noto Sans KR `@font-face` in `unicode-range` slices), files in `public/fonts`, `patterns.css` (`.pattern-*` masks from `public/pattern`, `.watermark`), `public/illustration/creatures.svg` (replaceable sprite, coloured by `--illustration-*`), `src/lib/illustration.ts` (slots) and `src/lib/theme.ts` plus `useTheme` (theme cookie). Use tokens (`bg-canvas`, `text-fg`, `text-accent`...) in new code, never hard-coded colours. The root layout `src/app/layout.tsx` owns `<html>` and `<body>`; `[locale]/layout.tsx` only adds providers.
 
 - Dark theme is dominant. Dark and light themes are switched with a `data-theme` attribute.
 - Accents: vermilion (cinnabar), celadon and gold.
 - Korean creatures are SVG illustrations that can be replaced later. Hangul appears as a faint watermark.
-- Typefaces, self-hosted: Pretendard (latin and Korean subsets) for text, Cormorant Garamond (latin subset) for headings through `--font-display`, falling back to Pretendard then serif.
+- Typefaces, self-hosted: in fr and en, Pretendard (latin subset only) for text and Cormorant Garamond (latin subset) for headings through `--font-display`, falling back to Pretendard then serif. Pretendard never serves Korean. Whenever `:lang(ko)` applies (the `/ko` pages and any `lang="ko"` fragment), all text, form controls included, uses Noto Serif KR through `--font-ko-text`; only the watermark uses Noto Sans KR (`--font-watermark`). Korean typographic settings: body line height 1.8, titles 1.3, weight 600 on `b`, `strong`, `dt` and `summary`, label tracking 0.08em.
 - Colours, spacing and type come from semantic tokens in the Tailwind v4 `@theme` block.
 - No decorative gradient.
 - `border` (about 1.4:1 on the canvas) is decorative only: use it for separators and never to delimit a field or control. Fields, buttons and focusable boundaries use `border-strong` (at least 3:1 on canvas, surface and surface-raised).
