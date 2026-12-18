@@ -76,6 +76,23 @@ for (const name of Object.keys(themes)) {
   }
 }
 
+const contrastSource = fs.readFileSync('src/lib/contrast.ts', 'utf8');
+for (const name of Object.keys(themes)) {
+  const block = contrastSource.match(new RegExp(`\\s${name}: \\{([^}]*)\\}`));
+  if (!block) {
+    errors.push(`${name}: THEME_TOKENS block not found in src/lib/contrast.ts`);
+    continue;
+  }
+  const declared = Object.fromEntries(
+    [...block[1].matchAll(/'?([a-z-]+)'?:\s*'(#[0-9a-fA-F]{6})'/g)].map((m) => [m[1], m[2].toLowerCase()]),
+  );
+  for (const [token, value] of Object.entries(declared)) {
+    if (themes[name][token] !== value) {
+      errors.push(`${name}: --${token} in src/lib/contrast.ts differs from tokens.css`);
+    }
+  }
+}
+
 for (const [name, tokens] of Object.entries(themes)) {
   const missing = required.filter((token) => !tokens[token]);
   for (const token of missing) errors.push(`${name}: token --${token} not found`);
