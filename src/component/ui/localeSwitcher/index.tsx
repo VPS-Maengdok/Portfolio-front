@@ -5,12 +5,12 @@ import { Link, usePathname } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import './style.css';
 
-export default function LocaleSwitcher() {
+export default function LocaleSwitcher({ label }: { label?: string }) {
   const { locale, t } = useI18n();
   const pathname = usePathname();
 
   return (
-    <nav className="locale-switcher" aria-label={t('shell.locale.label')}>
+    <nav className="locale-switcher" aria-label={label ?? t('shell.locale.label')}>
       <ul>
         {routing.locales.map((code) => (
           <li key={code}>

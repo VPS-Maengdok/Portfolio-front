@@ -63,7 +63,7 @@ export default async function Styleguide({ locale }: { locale: string }) {
       </Block>
 
       <Block id="sg-locale" title={t('sections.locale')}>
-        <LocaleSwitcher />
+        <LocaleSwitcher label={t('sections.locale')} />
       </Block>
 
       <Block id="sg-colors" title={t('sections.colors')}>
