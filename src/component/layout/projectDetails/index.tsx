@@ -1,5 +1,6 @@
 'use client';
 
+import { normalizeTitle } from '@/app/utils/normalizer/title.normalizer';
 import { normalizeTranslations } from '@/app/utils/normalizer/translation.normalizer';
 import Icon, { IconName } from '@/component/ui/icon';
 import { useI18n } from '@/i18n/i18nContext';
@@ -71,6 +72,7 @@ export default function ProjectDetails({
           />
         </LocaleLink>
         <div className="project-details is-loading">
+          <h1>{normalizeTitle(t, 'projects.title')}</h1>
           <p role={hasError ? 'alert' : undefined}>
             {t(hasError ? 'projectDetails.error' : 'projectDetails.empty')}
           </p>
@@ -165,7 +167,7 @@ export default function ProjectDetails({
           </div>
 
           <div className="project-title-status-container">
-            <h3>
+            <h1>
               {projectI18n.label}
               {data.status && statusI18n && (
                 <sup
@@ -175,7 +177,7 @@ export default function ProjectDetails({
                   {statusI18n.label}
                 </sup>
               )}
-            </h3>
+            </h1>
           </div>
           <div className="project-company-school-container">
             {(data.company || data.school) && (
@@ -209,7 +211,7 @@ export default function ProjectDetails({
             />
           </div>
           <div className="project-skills-container">
-            <h4>{t('common.skills')}</h4>
+            <h2>{t('common.skills')}</h2>
             <div className="project-skills">
               {flatSkill.map(
                 (skillI18n: SkillI18n & { skillId: number }, index: number) => (

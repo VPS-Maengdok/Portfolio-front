@@ -82,7 +82,8 @@
   width: 100%;
 }
 
-.project-title-status-container > h3 {
+.project-title-status-container > h1 {
+  line-height: var(--text-heading-3--line-height);
   font-weight: bold;
   font-size: 2rem;
   color: var(--highlight);
@@ -116,7 +117,8 @@
   margin-top: 20px;
 }
 
-.project-skills-container > h4 {
+.project-skills-container > h2 {
+  line-height: inherit;
   font-weight: bold;
   font-size: 1.5rem;
   color: var(--highlight);
@@ -191,14 +193,19 @@
     margin-bottom: 20px;
   }
 
-  .project-title-status-container > h3 {
+  .project-title-status-container > h1 {
     display: flex;
     flex-wrap: wrap;
     max-width: 100%;
   }
 
-  .project-title-status-container > h3 > sup {
+  .project-title-status-container > h1 > sup {
     align-self: center;
     margin-top: 8px;
   }
+}
+
+.project-details.is-loading > h1 {
+  font-size: var(--text-heading-2);
+  font-weight: bold;
 }
