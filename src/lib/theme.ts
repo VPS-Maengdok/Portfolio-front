@@ -1,5 +1,5 @@
 export const THEME_COOKIE = 'theme';
-export const THEME_MAX_AGE = 60 * 60 * 24 * 365;
+export const THEME_MAX_AGE = 60 * 60 * 24 * 180;
 export const THEMES = ['dark', 'light'] as const;
 
 export type Theme = (typeof THEMES)[number];
