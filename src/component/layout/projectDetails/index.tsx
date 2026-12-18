@@ -56,7 +56,13 @@ export default function ProjectDetails({
     return () => observer.disconnect();
   }, [data]);
 
-  if (hasError || !data) {
+  const projectI18n: ProjectI18n | null = !data
+    ? null
+    : Array.isArray(data.i18n)
+    ? data.i18n[0] ?? null
+    : data.i18n;
+
+  if (hasError || !data || !projectI18n) {
     return (
       <div className="project-details-container">
         <LocaleLink
@@ -81,19 +87,11 @@ export default function ProjectDetails({
     );
   }
 
-  const projectI18n: ProjectI18n | null = Array.isArray(data.i18n)
-    ? data.i18n[0] ?? null
-    : data.i18n;
-
   const statusI18n: StatusI18n | null = data.status
     ? Array.isArray(data.status.i18n)
       ? data.status.i18n[0] ?? null
       : data.status.i18n
     : null;
-
-  if (!projectI18n) {
-    return null;
-  }
 
   const type = data.company
     ? t('misc.projectType.workProject')
