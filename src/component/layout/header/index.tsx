@@ -5,7 +5,7 @@ import LocaleSwitcher from '@/component/ui/localeSwitcher';
 import ThemeToggle from '@/component/ui/themeToggle';
 import { useI18n } from '@/i18n/i18nContext';
 import { Link, usePathname } from '@/i18n/navigation';
-import { KeyboardEvent, useEffect, useRef, useSyncExternalStore } from 'react';
+import { MouseEvent, useEffect, useRef, useSyncExternalStore } from 'react';
 import './style.css';
 
 type HeaderProps = {
@@ -44,6 +44,12 @@ export default function Header({ open, onOpenChange }: HeaderProps) {
 
   useEffect(() => {
     if (!open) return;
+    const closeOnEscape = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      onOpenChange(false);
+      button.current?.focus();
+    };
+    document.addEventListener('keydown', closeOnEscape);
     const media = window.matchMedia(DESKTOP_QUERY);
     const closeOnDesktop = (event: MediaQueryListEvent) => {
       if (event.matches) onOpenChange(false);
@@ -54,13 +60,14 @@ export default function Header({ open, onOpenChange }: HeaderProps) {
     media.addEventListener('change', closeOnDesktop);
     document.addEventListener('pointerdown', closeOnOutside);
     return () => {
+      document.removeEventListener('keydown', closeOnEscape);
       media.removeEventListener('change', closeOnDesktop);
       document.removeEventListener('pointerdown', closeOnOutside);
     };
   }, [open, onOpenChange]);
 
-  const onKeyDown = (event: KeyboardEvent) => {
-    if (event.key !== 'Escape' || !open) return;
+  const onMenuClick = (event: MouseEvent) => {
+    if (!open || !(event.target as Element).closest('a')) return;
     onOpenChange(false);
     button.current?.focus();
   };
@@ -71,7 +78,6 @@ export default function Header({ open, onOpenChange }: HeaderProps) {
       className="site-header"
       data-ready={ready ? '' : undefined}
       data-open={open ? '' : undefined}
-      onKeyDown={onKeyDown}
     >
       <Container className="site-header-bar">
         <Link
@@ -94,7 +100,12 @@ export default function Header({ open, onOpenChange }: HeaderProps) {
           <span className="site-menu-icon" aria-hidden="true" />
           <span>{t('shell.nav.menu')}</span>
         </button>
-        <div id="site-menu" ref={menu} className="site-menu">
+        <div
+          id="site-menu"
+          ref={menu}
+          className="site-menu"
+          onClick={onMenuClick}
+        >
           <nav className="site-nav" aria-label={t('shell.nav.label')}>
             <ul>
               {NAV_ITEMS.map((item) => (
@@ -104,7 +115,6 @@ export default function Header({ open, onOpenChange }: HeaderProps) {
                     aria-current={
                       isCurrent(pathname, item.href) ? 'page' : undefined
                     }
-                    onClick={() => onOpenChange(false)}
                   >
                     {t(`shell.nav.${item.key}`)}
                   </Link>
