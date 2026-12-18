@@ -13,6 +13,7 @@
   --support: #8fc0ac;
   --highlight: #cfa95f;
   --focus: #cfa95f;
+  --shadow: #000000;
   --illustration-ink: #ece6da;
   --illustration-accent: #cfa95f;
   --illustration-ground: #0f0e0d;
@@ -32,13 +33,14 @@
   --support: #2f6a56;
   --highlight: #7a5810;
   --focus: #7a5810;
+  --shadow: #1c1a17;
   --illustration-ink: #1c1a17;
   --illustration-accent: #7a5810;
   --illustration-ground: #f5f0e6;
 }
 
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
+  :root[data-theme='system'] {
     color-scheme: light;
     --canvas: #f5f0e6;
     --surface: #ece5d6;
@@ -52,6 +54,7 @@
     --support: #2f6a56;
     --highlight: #7a5810;
     --focus: #7a5810;
+    --shadow: #1c1a17;
     --illustration-ink: #1c1a17;
     --illustration-accent: #7a5810;
     --illustration-ground: #f5f0e6;
@@ -71,15 +74,19 @@
   --color-support: var(--support);
   --color-highlight: var(--highlight);
   --color-focus: var(--focus);
+  --color-shadow: var(--shadow);
   --color-illustration-ink: var(--illustration-ink);
   --color-illustration-accent: var(--illustration-accent);
   --color-illustration-ground: var(--illustration-ground);
 }
 
 @theme {
-  --font-sans: 'Pretendard', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
-    'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
-  --font-display: 'Cormorant Garamond', 'Pretendard', ui-serif, Georgia, serif;
+  --font-sans: 'Pretendard', 'Noto Serif KR', ui-sans-serif, system-ui,
+    -apple-system, 'Segoe UI', 'Apple SD Gothic Neo', sans-serif;
+  --font-display: 'Cormorant Garamond', 'Pretendard', 'Noto Serif KR', ui-serif,
+    Georgia, serif;
+  --font-watermark: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic',
+    sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   --text-caption: 0.8125rem;
@@ -114,4 +121,16 @@
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --duration-fast: 150ms;
   --duration-base: 300ms;
+}
+
+:root {
+  --font-ko-text: 'Noto Serif KR', 'Noto Serif CJK KR', 'Apple SD Gothic Neo',
+    'Malgun Gothic', serif;
+}
+
+:lang(ko) {
+  --font-display: var(--font-ko-text);
+  --font-sans: var(--font-ko-text);
+  --tracking-label: 0.08em;
+  font-family: var(--font-ko-text);
 }

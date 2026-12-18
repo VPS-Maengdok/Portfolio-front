@@ -16,7 +16,7 @@ export const normalizeHeader = (
     <div className={`${className}-content`} data-header-id={1}>
       {tList('header.title').map(
         (paragraph: string, index: number) =>
-          index === 0 && <h3 key={index}>{paragraph}</h3>,
+          index === 0 && <h2 key={index}>{paragraph}</h2>,
       )}
       <div className={`${className}-info-container`}>
         <div className={`${className} info`}>

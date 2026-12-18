@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './fonts.css';
+@import './fonts-ko.css';
 @import './tokens.css';
 @import './patterns.css';
 
@@ -24,6 +25,19 @@
 
   :lang(ko) {
     word-break: keep-all;
+  }
+
+  html:lang(ko) body {
+    line-height: 1.8;
+    font-weight: 400;
+  }
+
+  :lang(ko) :is(h1, h2, h3) {
+    line-height: 1.3;
+  }
+
+  :lang(ko) :is(b, strong, dt, summary) {
+    font-weight: 600;
   }
 
   h1,

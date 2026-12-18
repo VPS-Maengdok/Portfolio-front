@@ -8,7 +8,6 @@ import ArrowLeftIcon from './misc/arrowLeft.icon';
 import GithubIcon from './misc/github.icon';
 import GitlabIcon from './misc/gitlab.icon';
 import LinkedinIcon from './misc/linkedin.icon';
-import MenuIcon from './misc/menu.icon';
 import PinIcon from './misc/pin.icon';
 import DjangoIcon from './technology/django.icon';
 import DockerIcon from './technology/docker.icon';
@@ -39,7 +38,6 @@ export const icons = {
   ArrowLeftIcon,
   LinkedinIcon,
   PinIcon,
-  MenuIcon,
 
   frIcon: FrIcon,
   enIcon: EnIcon,

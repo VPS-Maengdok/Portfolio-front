@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { openGraphLocale, SITE_URL } from '@/lib/seo';
 import { searchLink } from '@/service/api/link.api';
-import ClientLayout from '../clientLayout';
+import Shell from '@/component/layout/shell';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,18 +16,19 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'meta' });
+  const brand = (await getTranslations({ locale, namespace: 'shell.brand' }))('name');
   const title = t('title');
   const description = t('description');
 
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: title, template: '%s | Axel Baldocchi' },
+    title: { default: title, template: `%s | ${brand}` },
     description,
     openGraph: {
       title,
       description,
       type: 'profile',
-      siteName: 'Axel Baldocchi',
+      siteName: brand,
       locale: openGraphLocale(locale),
     },
     twitter: {
@@ -87,10 +88,9 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  const [github, linkedin, a11y, meta] = await Promise.all([
+  const [github, linkedin, meta] = await Promise.all([
     searchLink('Github', locale),
     searchLink('Linkedin', locale),
-    getTranslations({ locale, namespace: 'a11y' }),
     getTranslations({ locale, namespace: 'meta' }),
   ]);
   const personJsonLd = buildPersonJsonLd(meta('jobTitle'));
@@ -103,13 +103,10 @@ export default async function LocaleLayout({
           __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c'),
         }}
       />
-      <a className="skip-link" href="#main">
-        {a11y('skipToContent')}
-      </a>
       <NextIntlClientProvider>
-        <ClientLayout links={{ github: github.data, linkedin: linkedin.data }}>
+        <Shell links={{ github: github.data, linkedin: linkedin.data }}>
           {children}
-        </ClientLayout>
+        </Shell>
       </NextIntlClientProvider>
     </>
   );

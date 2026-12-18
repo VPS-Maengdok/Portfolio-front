@@ -2,13 +2,11 @@
   display: grid;
   margin: 2.5em;
   gap: 2em;
-  overflow: hidden;
-  height: calc(100vh - 5em);
   grid-template-rows: auto 1fr;
   min-height: 0;
 }
 
-.project-list > h2 {
+.project-list > h1 {
   font-weight: bold;
   font-size: 2rem;
 }
@@ -16,7 +14,6 @@
 .project-list-container {
   display: flex;
   flex-direction: column;
-  overflow-y: auto;
   -ms-overflow-style: none;
   scrollbar-width: none;
   margin-bottom: 40px;
@@ -25,14 +22,13 @@
 
 .project-list-container.is-loading {
   display: grid;
-  height: 100vh;
+  min-height: 40vh;
   text-align: center;
 }
 
 @media (max-width: 1130px) {
   .project-list {
     margin: 1.5rem;
-    height: calc(100vh - 4rem);
   }
 
   .project-list-container {

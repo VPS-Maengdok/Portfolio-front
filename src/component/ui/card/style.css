@@ -115,7 +115,8 @@
   margin-left: 4px;
 }
 
-.card h5 {
+.card .card-title {
+  line-height: inherit;
   font-size: 1.3rem;
   font-weight: bold;
   color: var(--highlight);

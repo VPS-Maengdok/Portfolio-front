@@ -39,7 +39,7 @@ export default function Introduction() {
 
   return (
     <div className="introduction">
-      <h2>{normalizeTitle(t, 'introduction.selfIntroduction.title')}</h2>
+      <h1>{normalizeTitle(t, 'introduction.selfIntroduction.title')}</h1>
       <div className="container">
         <div className="title-introduction-container">
           <div
@@ -62,7 +62,7 @@ export default function Introduction() {
         </div>
 
         <div className="journey-container">
-          <h3>
+          <h2>
             {normalizeSubtitle(
               t,
               'introduction.selfIntroduction.title',
@@ -70,7 +70,7 @@ export default function Introduction() {
                 ? 'introduction.journey.mobileTitle'
                 : 'introduction.journey.title',
             )}
-          </h3>
+          </h2>
           <div
             className={`journey-description ${
               visibleMap.journey ? 'is-visible' : ''
@@ -91,7 +91,7 @@ export default function Introduction() {
         </div>
 
         <div className="motivation-container">
-          <h3>
+          <h2>
             {normalizeSubtitle(
               t,
               'introduction.selfIntroduction.title',
@@ -99,7 +99,7 @@ export default function Introduction() {
                 ? 'introduction.motivation.mobileTitle'
                 : 'introduction.motivation.title',
             )}
-          </h3>
+          </h2>
           <div
             className={`motivation-description ${
               visibleMap.motivation ? 'is-visible' : ''
@@ -120,7 +120,7 @@ export default function Introduction() {
         </div>
 
         <div className="lookingfor-container">
-          <h3>
+          <h2>
             {normalizeSubtitle(
               t,
               'introduction.selfIntroduction.title',
@@ -128,7 +128,7 @@ export default function Introduction() {
                 ? 'introduction.lookingFor.mobileTitle'
                 : 'introduction.lookingFor.title',
             )}
-          </h3>
+          </h2>
           <div
             className={`lookingfor-description ${
               visibleMap.lookingfor ? 'is-visible' : ''
@@ -149,7 +149,7 @@ export default function Introduction() {
         </div>
 
         <div className="passion-container">
-          <h3>
+          <h2>
             {normalizeSubtitle(
               t,
               'introduction.selfIntroduction.title',
@@ -157,7 +157,7 @@ export default function Introduction() {
                 ? 'introduction.passion.mobileTitle'
                 : 'introduction.passion.title',
             )}
-          </h3>
+          </h2>
           <div
             className={`passion-description ${
               visibleMap.passion ? 'is-visible' : ''
@@ -178,7 +178,7 @@ export default function Introduction() {
         </div>
 
         <div className="mentions-container">
-          <h3>
+          <h2>
             {normalizeSubtitle(
               t,
               'introduction.selfIntroduction.title',
@@ -186,7 +186,7 @@ export default function Introduction() {
                 ? 'introduction.mentions.mobileTitle'
                 : 'introduction.mentions.title',
             )}
-          </h3>
+          </h2>
           <div
             className={`mentions-description ${
               visibleMap.passion ? 'is-visible' : ''

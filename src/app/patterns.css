@@ -37,6 +37,7 @@
 .watermark {
   position: absolute;
   inset: 0;
+  container-type: inline-size;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -45,12 +46,14 @@
   opacity: 0.05;
   pointer-events: none;
   user-select: none;
-  font-weight: 800;
+  font-family: var(--font-watermark);
+  font-weight: 700;
   line-height: 1;
 }
 
 .watermark::before {
   content: attr(data-glyph) / '';
-  font-size: clamp(8rem, 40vw, 24rem);
+  max-inline-size: 100%;
+  font-size: min(24rem, 30cqi);
   white-space: nowrap;
 }

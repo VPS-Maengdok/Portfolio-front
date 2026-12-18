@@ -1,0 +1,47 @@
+.locale-switcher ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.locale-switcher a {
+  display: flex;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.7rem;
+  border: 1px solid var(--border-strong);
+  margin-left: -1px;
+  color: var(--fg);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.locale-switcher li:first-child a {
+  margin-left: 0;
+  border-radius: var(--radius-pill) 0 0 var(--radius-pill);
+}
+
+.locale-switcher li:last-child a {
+  border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+}
+
+.locale-switcher a:hover {
+  background-color: var(--surface-raised);
+}
+
+.locale-switcher a[aria-current='true'] {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.locale-switcher a:focus-visible {
+  position: relative;
+  z-index: 1;
+}

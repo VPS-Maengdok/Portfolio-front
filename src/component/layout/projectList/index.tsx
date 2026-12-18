@@ -33,7 +33,7 @@ export default function ProjectList({ projects, hasError }: ProjectListProps) {
   if (hasError || !projects || projects.length === 0) {
     return (
       <div className={`${className}`}>
-        <h2>{normalizeTitle(t, 'projects.title')}</h2>
+        <h1>{normalizeTitle(t, 'projects.title')}</h1>
         <div className={`${className}-container is-loading`}>
           <p role={hasError ? 'alert' : undefined}>
             {t(hasError ? 'projects.error' : 'projects.empty')}
@@ -45,7 +45,7 @@ export default function ProjectList({ projects, hasError }: ProjectListProps) {
 
   return (
     <div className={`${className}`}>
-      <h2>{normalizeTitle(t, 'projects.title')}</h2>
+      <h1>{normalizeTitle(t, 'projects.title')}</h1>
       <div className={`${className}-container`} ref={projectContainerRef}>
         {projects.map((project: Project) => (
           <Card
@@ -57,6 +57,7 @@ export default function ProjectList({ projects, hasError }: ProjectListProps) {
               `${className}-project`,
               true,
               isMobileScreen,
+              'h2',
             )}
             visible={visibleProjectIds}
             visibleId={project.id}

@@ -5,7 +5,7 @@ const css = fs.readFileSync('src/app/tokens.css', 'utf8');
 const blocks = {
   dark: /:root,\s*:root\[data-theme='dark'\]\s*\{([^}]*)\}/,
   light: /:root\[data-theme='light'\]\s*\{([^}]*)\}/,
-  system: /:root:not\(\[data-theme\]\)\s*\{([^}]*)\}/,
+  system: /:root\[data-theme='system'\]\s*\{([^}]*)\}/,
 };
 
 const parse = (re) => {
@@ -66,6 +66,14 @@ const errors = [];
 
 if (JSON.stringify(system) !== JSON.stringify(themes.light)) {
   errors.push('system light block differs from the light theme block');
+}
+
+const themeSource = fs.readFileSync('src/lib/theme.ts', 'utf8');
+for (const name of Object.keys(themes)) {
+  const declared = themeSource.match(new RegExp(`${name}:\\s*'(#[0-9a-fA-F]{6})'`));
+  if (!declared || declared[1].toLowerCase() !== themes[name].canvas) {
+    errors.push(`${name}: THEME_COLORS in src/lib/theme.ts differs from --canvas in tokens.css`);
+  }
 }
 
 for (const [name, tokens] of Object.entries(themes)) {

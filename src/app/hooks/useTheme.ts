@@ -2,7 +2,8 @@
 
 import { useCallback, useSyncExternalStore } from 'react';
 import {
-  parseTheme,
+  DEFAULT_THEME_PREFERENCE,
+  parseThemePreference,
   THEME_COOKIE,
   THEME_MAX_AGE,
   type Theme,
@@ -27,7 +28,7 @@ const subscribe = (notify: () => void) => {
 };
 
 const readPreference = (): ThemePreference =>
-  parseTheme(document.documentElement.dataset.theme) ?? 'system';
+  parseThemePreference(document.documentElement.dataset.theme);
 
 const getResolved = (): Theme => {
   const preference = readPreference();
@@ -39,18 +40,13 @@ export function useTheme() {
   const preference = useSyncExternalStore<ThemePreference>(
     subscribe,
     readPreference,
-    () => 'system',
+    () => DEFAULT_THEME_PREFERENCE,
   );
   const theme = useSyncExternalStore<Theme>(subscribe, getResolved, () => 'dark');
 
   const setTheme = useCallback((next: ThemePreference) => {
     const root = document.documentElement;
     const secure = window.location.protocol === 'https:' ? '; Secure' : '';
-    if (next === 'system') {
-      delete root.dataset.theme;
-      document.cookie = `${THEME_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax${secure}`;
-      return;
-    }
     root.dataset.theme = next;
     document.cookie = `${THEME_COOKIE}=${next}; Path=/; Max-Age=${THEME_MAX_AGE}; SameSite=Lax${secure}`;
   }, []);

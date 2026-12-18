@@ -4,7 +4,7 @@ import { useTheme } from '@/app/hooks/useTheme';
 import { useI18n } from '@/i18n/i18nContext';
 import type { ThemePreference } from '@/lib/theme';
 
-const OPTIONS: ThemePreference[] = ['system', 'dark', 'light'];
+const OPTIONS: ThemePreference[] = ['dark', 'light', 'system'];
 
 export default function ThemeToggle() {
   const { preference, setTheme } = useTheme();

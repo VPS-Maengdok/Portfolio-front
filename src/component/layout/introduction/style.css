@@ -1,14 +1,13 @@
 .introduction {
   display: grid;
   margin: 2.5em;
-  overflow: hidden;
   row-gap: 2em;
-  height: calc(100vh - 5em);
   grid-template-rows: auto 1fr;
   min-height: 0;
 }
 
-.introduction > h2 {
+.introduction > h1 {
+  font-size: var(--text-heading-2);
   font-weight: bold;
 }
 
@@ -17,18 +16,18 @@
   color: var(--highlight);
 }
 
-.introduction h3 {
+.introduction h2 {
+  font-size: var(--text-heading-3);
   font-weight: bold;
   margin-bottom: 12px;
 }
 
-.introduction h3 > span {
+.introduction h2 > span {
   color: var(--highlight);
 }
 
 .introduction .container {
   display: grid;
-  overflow-y: auto;
   -ms-overflow-style: none;
   scrollbar-width: none;
   min-height: 0;
@@ -76,7 +75,6 @@
 @media (max-width: 1130px) {
   .introduction {
     margin: 1.5rem;
-    height: calc(100vh - 4rem);
   }
 
   .introduction-description,
@@ -93,7 +91,7 @@
     -webkit-overflow-scrolling: touch;
   }
 
-  .introduction h3 {
+  .introduction h2 {
     font-size: 1.1rem;
   }
 }

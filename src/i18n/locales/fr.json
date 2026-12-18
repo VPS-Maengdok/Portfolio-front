@@ -6,14 +6,6 @@
       "Développeur Back End"
     ]
   },
-  "menu": {
-    "whoAmI": "Qui suis-je ?",
-    "whoAmISelected": "quiSuisJe",
-    "projects": "Projets",
-    "projectsSelected": "projets",
-    "resume": "Curriculum",
-    "resumeSelected": "curriculum"
-  },
   "misc": {
     "projectType": {
       "workProject": "Projet d'entreprise",
@@ -133,11 +125,9 @@
   },
   "a11y": {
     "skipToContent": "Aller au contenu",
-    "mainMenu": "Menu principal",
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
-    "back": "Retour à la liste des projets",
-    "languages": "Langues"
+    "back": "Retour à la liste des projets"
   },
   "meta": {
     "title": "Axel Baldocchi | Développeur full stack (Symfony, NestJS, React) · Paris",
@@ -213,7 +203,7 @@
       "interactive": "Carte interactive"
     },
     "illustrations": {
-      "glyph": "韓"
+      "glyph": "맹독"
     },
     "form": {
       "name": "Nom",
@@ -229,6 +219,41 @@
       "errorEmail": "Saisissez une adresse e-mail valide.",
       "notice": "Les informations saisies servent uniquement à répondre à votre demande.",
       "sent": "Formulaire valide, aucune donnée n’est envoyée dans ce guide."
+    }
+  },
+  "shell": {
+    "brand": {
+      "label": "Axel Baldocchi, accueil",
+      "name": "Axel Baldocchi"
+    },
+    "nav": {
+      "label": "Navigation principale",
+      "menu": "Menu",
+      "home": "Accueil",
+      "projects": "Projets",
+      "resume": "CV"
+    },
+    "locale": {
+      "label": "Langue",
+      "labels": {
+        "fr": "FR, Français",
+        "en": "EN, English",
+        "ko": "KO, 한국어"
+      }
+    },
+    "availability": {
+      "label": "CDI en télétravail, ouvert au freelance"
+    },
+    "footer": {
+      "socialLabel": "Réseaux",
+      "copyright": "© {year} Axel Baldocchi"
+    }
+  },
+  "errors": {
+    "notFound": {
+      "title": "Page introuvable",
+      "text": "La page demandée n'existe pas ou a été déplacée.",
+      "goHome": "Retour à l'accueil"
     }
   }
 }

@@ -1,19 +1,18 @@
 .resume {
   display: grid;
   margin: 2.5em;
-  overflow: hidden;
   row-gap: 2em;
-  height: calc(100vh - 5em);
   grid-template-rows: auto 1fr;
   min-height: 0;
 }
 
-.resume > h2 {
+.resume > h1 {
   font-weight: bold;
   font-size: 2rem;
 }
 
-.resume h6 {
+.resume .card-subtitle {
+  line-height: inherit;
   font-weight: bold;
   font-size: 1.1rem;
   color: var(--highlight);
@@ -28,7 +27,6 @@
   display: flex;
   flex-direction: column;
   min-height: 0;
-  overflow-y: auto;
   -ms-overflow-style: none;
   scrollbar-width: none;
   margin-bottom: 40px;
@@ -38,18 +36,20 @@
 
 .resume-container.is-loading {
   display: grid;
-  height: 100vh;
+  min-height: 40vh;
   text-align: center;
 }
 
-.resume-header h3 {
+.resume-header h2 {
+  line-height: var(--text-heading-3--line-height);
   font-size: 1.8rem;
   text-align: center;
   font-weight: bold;
   color: var(--highlight);
 }
 
-.resume h4 {
+.resume .resume-section-title {
+  line-height: inherit;
   font-size: 1.5rem;
   margin-bottom: 20px;
   font-weight: bold;
@@ -63,7 +63,6 @@
 @media (max-width: 1130px) {
   .resume {
     margin: 1.5em;
-    height: calc(100vh - 4rem);
   }
 
   .resume-container {
