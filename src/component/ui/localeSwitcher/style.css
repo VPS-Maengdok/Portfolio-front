@@ -1,5 +1,6 @@
 .locale-switcher ul {
   display: flex;
+  gap: 2px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -7,23 +8,24 @@
 
 .locale-switcher a {
   display: flex;
-  min-width: 2.75rem;
   min-height: 2.75rem;
   align-items: center;
   justify-content: center;
-  padding: 0 0.7rem;
-  border: 1px solid var(--border-strong);
-  margin-left: -1px;
-  color: var(--fg);
-  font-size: var(--text-caption);
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--fg-muted);
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  line-height: 1.5;
   text-decoration: none;
-  transition: background-color var(--duration-fast) var(--ease-standard);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
 }
 
 .locale-switcher li:first-child a {
-  margin-left: 0;
   border-radius: var(--radius-pill) 0 0 var(--radius-pill);
 }
 
@@ -32,16 +34,22 @@
 }
 
 .locale-switcher a:hover {
-  background-color: var(--surface-raised);
+  color: var(--fg);
 }
 
 .locale-switcher a[aria-current='true'] {
-  background-color: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
+  background-color: var(--highlight);
+  border-color: var(--highlight);
+  color: var(--canvas);
 }
 
 .locale-switcher a:focus-visible {
-  position: relative;
-  z-index: 1;
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (min-width: 64rem) {
+  .locale-switcher a {
+    min-height: 0;
+  }
 }
