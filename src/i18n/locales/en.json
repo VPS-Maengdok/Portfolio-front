@@ -195,8 +195,9 @@
       "body": "Body text that reads well on mobile and on large screens.",
       "caption": "Caption and secondary information",
       "fontsLabel": "Families",
-      "koText": "한국어 text in Noto Serif KR",
-      "koSample": "맹독의 포트폴리오, 아시아와 신화, 게임과 코드"
+      "koText": "한국어 텍스트",
+      "koSample": "맹독의 포트폴리오, 아시아와 신화, 게임과 코드",
+      "koIntro": "Korean text in Noto Serif KR:"
     },
     "buttons": {
       "primary": "Primary",
@@ -267,7 +268,8 @@
       "features": "Features",
       "deadline": "Deadline",
       "estimate": "Estimate",
-      "send": "Send"
+      "send": "Send",
+      "done": "completed"
     },
     "faq": {
       "q1": "How long does a project take?",

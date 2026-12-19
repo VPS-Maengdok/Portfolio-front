@@ -9,7 +9,7 @@ type ProcessStep = {
 
 export default function ProcessSteps({ steps }: { steps: ProcessStep[] }) {
   return (
-    <ol className="process-steps">
+    <ol className="process-steps" role="list">
       {steps.map(({ id, title, text }) => (
         <li key={id}>
           <b>{title}</b>

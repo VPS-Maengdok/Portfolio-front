@@ -195,8 +195,9 @@
       "body": "Texte courant lisible sur mobile comme sur grand écran.",
       "caption": "Légende et information secondaire",
       "fontsLabel": "Familles",
-      "koText": "한국어 텍스트 en Noto Serif KR",
-      "koSample": "맹독의 포트폴리오, 아시아와 신화, 게임과 코드"
+      "koText": "한국어 텍스트",
+      "koSample": "맹독의 포트폴리오, 아시아와 신화, 게임과 코드",
+      "koIntro": "Texte coréen en Noto Serif KR :"
     },
     "buttons": {
       "primary": "Principal",
@@ -267,7 +268,8 @@
       "features": "Fonctions",
       "deadline": "Délai",
       "estimate": "Estimation",
-      "send": "Envoi"
+      "send": "Envoi",
+      "done": "terminé"
     },
     "faq": {
       "q1": "Combien de temps dure un projet ?",

@@ -89,8 +89,8 @@ export default async function Styleguide({ locale }: { locale: string }) {
           <p lang="ko" className="font-display text-heading-2 font-bold">
             {t('type.koSample')}
           </p>
-          <p lang="ko" className="text-body">
-            {t('type.koText')}
+          <p className="text-body">
+            {t('type.koIntro')} <span lang="ko">{t('type.koText')}</span>
           </p>
         </div>
       </Block>
@@ -148,6 +148,7 @@ export default async function Styleguide({ locale }: { locale: string }) {
       <Block id="sg-wizard" title={t('sections.wizard')}>
         <WizardSteps
           label={t('wizard.label')}
+          doneLabel={t('wizard.done')}
           current={2}
           steps={WIZARD_KEYS.map((key) => ({ id: key, label: t(`wizard.${key}`) }))}
         />

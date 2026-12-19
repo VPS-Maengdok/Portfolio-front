@@ -195,8 +195,9 @@
       "body": "모바일과 큰 화면에서 모두 읽기 편한 본문입니다.",
       "caption": "캡션과 보조 정보",
       "fontsLabel": "글꼴",
-      "koText": "한국어 텍스트 (Noto Serif KR)",
-      "koSample": "맹독의 포트폴리오, 아시아와 신화, 게임과 코드"
+      "koText": "한국어 텍스트",
+      "koSample": "맹독의 포트폴리오, 아시아와 신화, 게임과 코드",
+      "koIntro": "Noto Serif KR로 표시한 한국어 텍스트:"
     },
     "buttons": {
       "primary": "기본",
@@ -267,7 +268,8 @@
       "features": "기능",
       "deadline": "기한",
       "estimate": "예상 금액",
-      "send": "전송"
+      "send": "전송",
+      "done": "완료"
     },
     "faq": {
       "q1": "프로젝트는 얼마나 걸리나요?",
