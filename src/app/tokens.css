@@ -120,6 +120,10 @@
 
 @theme static {
   --spacing: 0.25rem;
+  --spacing-badge-x: 0.8rem;
+  --spacing-badge-y: 0.15rem;
+  --spacing-control-y: 0.8rem;
+  --spacing-answer-top: 0.6rem;
 
   --stroke-thin: 1px;
   --stroke-bold: 2px;
