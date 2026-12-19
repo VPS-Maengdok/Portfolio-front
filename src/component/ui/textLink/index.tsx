@@ -9,7 +9,7 @@ type TextLinkProps = {
 } & Omit<ComponentProps<'a'>, 'href' | 'className' | 'children'>;
 
 const classes =
-  'text-highlight underline underline-offset-4 decoration-1 transition-colors duration-fast ease-standard hover:text-accent';
+  'text-fg underline decoration-highlight decoration-1 underline-offset-4 transition-colors duration-fast ease-standard hover:text-accent';
 
 export default function TextLink({
   href,

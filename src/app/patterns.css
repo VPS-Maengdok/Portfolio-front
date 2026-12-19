@@ -71,6 +71,9 @@
     var(--support) 60% 80%,
     var(--fg-muted) 80%
   );
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: center;
   opacity: 0.55;
 }
 
