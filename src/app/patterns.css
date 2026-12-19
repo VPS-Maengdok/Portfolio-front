@@ -95,6 +95,11 @@
   content: attr(data-glyph) / '';
 }
 
+.watermark:lang(ko),
+.watermark-corner:lang(ko) {
+  font-family: var(--font-watermark);
+}
+
 @media print {
   .rule-dancheong,
   .watermark,
