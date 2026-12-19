@@ -219,9 +219,6 @@
       "raised": "Carte surélevée",
       "interactive": "Carte interactive"
     },
-    "illustrations": {
-      "glyph": "맹독"
-    },
     "form": {
       "name": "Nom",
       "nameHint": "Votre nom complet.",

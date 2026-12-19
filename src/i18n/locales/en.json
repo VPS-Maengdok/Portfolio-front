@@ -219,9 +219,6 @@
       "raised": "Raised card",
       "interactive": "Interactive card"
     },
-    "illustrations": {
-      "glyph": "맹독"
-    },
     "form": {
       "name": "Name",
       "nameHint": "Your full name.",

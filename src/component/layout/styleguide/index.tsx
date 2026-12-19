@@ -188,7 +188,7 @@ export default async function Styleguide({ locale }: { locale: string }) {
         <ul className="grid grid-cols-2 gap-4 md:grid-cols-3">
           {ILLUSTRATIONS.map((name) => (
             <li key={name}>
-              <IllustrationFrame name={name} glyph={t('illustrations.glyph')} />
+              <IllustrationFrame name={name} />
             </li>
           ))}
         </ul>
@@ -204,7 +204,7 @@ export default async function Styleguide({ locale }: { locale: string }) {
       </Block>
 
       <Block id="sg-watermark" title={t('sections.watermark')}>
-        <div className="relative min-h-48 overflow-hidden rounded-md border border-border bg-surface">
+        <div className="relative min-h-[calc(var(--watermark-size-corner)+var(--spacing)*4)] overflow-hidden rounded-md border border-border bg-surface">
           <Watermark glyph={t('watermark.glyph')} />
         </div>
         <p className="text-caption text-fg-muted">{t('watermark.caption')}</p>
