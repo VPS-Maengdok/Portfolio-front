@@ -37,7 +37,8 @@ npm run lint                # ESLint, including the comment and hard-coded text 
 npm run check:i18n          # fr, en and ko must have identical key sets
 npm run check:conventions   # comments in CSS, shell, YAML, Docker and env files; em dash everywhere
 npm run check:contrast      # WCAG AA contrast of the token pairs in both themes
-npm run check               # lint, check:i18n, check:conventions, then check:contrast
+npm run check:fonts         # every Hangul syllable of the messages is covered by the self-hosted Noto faces
+npm run check               # lint, check:i18n, check:conventions, check:contrast, then check:fonts
 npm run build               # production build, must pass before any pull request
 docker compose up -d        # dev in Docker, exposed on ${PORT:-3998}; needs the external `portfolio` network
 ```
