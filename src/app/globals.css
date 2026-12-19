@@ -40,6 +40,10 @@
     font-weight: 600;
   }
 
+  :lang(ko) :is(em, i, cite, address, figcaption) {
+    font-style: normal;
+  }
+
   h1,
   h2,
   h3,
