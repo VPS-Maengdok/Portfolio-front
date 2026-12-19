@@ -3,7 +3,7 @@ import {
   THEME_TOKENS,
   contrastRatio,
   type ThemeName,
-} from '@/lib/contrast';
+} from '@/lib/contrast.mjs';
 
 type ContrastTableProps = {
   caption: string;
