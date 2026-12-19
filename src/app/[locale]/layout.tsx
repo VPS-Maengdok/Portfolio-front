@@ -6,6 +6,7 @@ import { getTranslations } from 'next-intl/server';
 import { openGraphLocale, SITE_URL } from '@/lib/seo';
 import { searchLink } from '@/service/api/link.api';
 import Shell from '@/component/layout/shell';
+import CreatureSprite from '@/component/ui/creatureSprite';
 
 export const dynamic = 'force-dynamic';
 
@@ -103,6 +104,7 @@ export default async function LocaleLayout({
           __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c'),
         }}
       />
+      <CreatureSprite />
       <NextIntlClientProvider>
         <Shell links={{ github: github.data, linkedin: linkedin.data }}>
           {children}

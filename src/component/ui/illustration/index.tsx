@@ -1,6 +1,5 @@
 import {
   ILLUSTRATION_SLOTS,
-  ILLUSTRATION_SPRITE,
   type IllustrationName,
   type IllustrationSlot,
 } from '@/lib/illustration';
@@ -35,7 +34,7 @@ export default function Illustration({
       focusable="false"
       className={className}
     >
-      <use href={`${ILLUSTRATION_SPRITE}#${resolved}`} />
+      <use href={`#${resolved}`} />
     </svg>
   );
 }
