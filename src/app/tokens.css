@@ -103,11 +103,38 @@
   --text-heading-1--line-height: 1.1;
   --text-display: clamp(2.5rem, 1.6rem + 4.4vw, 5rem);
   --text-display--line-height: 1.05;
+  --text-eyebrow: 0.78rem;
+  --text-control: 0.95rem;
+  --text-control-small: 0.75rem;
+  --text-question: 1.2rem;
+  --text-step-title: 1.4rem;
+  --text-step-label: 0.8rem;
+  --text-step-index: 1rem;
+  --text-step-index-large: 1.1rem;
+
+  --breakpoint-steps-two: 37.5rem;
+  --breakpoint-steps-five: 56.3125rem;
 
   --tracking-label: 0.22em;
 }
 
 @theme static {
+  --spacing: 0.25rem;
+
+  --stroke-thin: 1px;
+  --stroke-bold: 2px;
+  --rule-thickness: 3px;
+
+  --pattern-band-width: 24px;
+  --pattern-band-height: 6px;
+  --pattern-lattice-size: 48px;
+  --pattern-wave-width: 64px;
+  --pattern-wave-height: 20px;
+
+  --watermark-size-frame: min(24rem, 30cqi);
+  --watermark-size-corner: clamp(9rem, 26vw, 22rem);
+  --watermark-inset-inline: 2vw;
+
   --radius-sm: 2px;
   --radius-md: 4px;
   --radius-pill: 999px;

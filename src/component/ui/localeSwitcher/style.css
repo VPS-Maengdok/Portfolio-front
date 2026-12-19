@@ -1,6 +1,8 @@
+@reference '../../../app/globals.css';
+
 .locale-switcher ul {
   display: flex;
-  gap: 2px;
+  gap: var(--stroke-bold);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -8,14 +10,14 @@
 
 .locale-switcher a {
   display: flex;
-  min-height: 2.75rem;
+  min-height: calc(var(--spacing) * 11);
   align-items: center;
   justify-content: center;
-  padding: 0.3rem 0.55rem;
-  border: 1px solid var(--border);
+  padding: calc(var(--spacing) * 1.2) calc(var(--spacing) * 2.2);
+  border: var(--stroke-thin) solid var(--border);
   background: none;
   color: var(--fg-muted);
-  font-size: 0.75rem;
+  font-size: var(--text-control-small);
   font-weight: 600;
   line-height: 1.5;
   text-decoration: none;
@@ -44,11 +46,11 @@
 }
 
 .locale-switcher a:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
+  outline: var(--stroke-bold) solid var(--focus);
+  outline-offset: var(--stroke-bold);
 }
 
-@media (min-width: 64rem) {
+@media (width >= theme(--breakpoint-lg)) {
   .locale-switcher a {
     min-height: 0;
   }
