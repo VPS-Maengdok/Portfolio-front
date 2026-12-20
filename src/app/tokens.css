@@ -128,6 +128,13 @@
   --stroke-thin: 1px;
   --stroke-bold: 2px;
   --rule-thickness: 3px;
+  --rule-line-thickness: 1px;
+  --rule-opacity: 0.55;
+  --rule-band-accent: var(--accent);
+  --rule-band-highlight: var(--highlight);
+  --rule-band-ink: var(--fg);
+  --rule-band-support: var(--support);
+  --rule-band-muted: var(--fg-muted);
 
   --pattern-band-width: 24px;
   --pattern-band-height: 6px;
