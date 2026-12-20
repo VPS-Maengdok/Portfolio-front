@@ -15,7 +15,7 @@
   align-items: center;
   justify-content: center;
   padding: calc(var(--spacing) * 1.2) calc(var(--spacing) * 2.2);
-  border: var(--stroke-thin) solid var(--border);
+  border: var(--stroke-thin) solid var(--border-strong);
   background: none;
   color: var(--fg-muted);
   font-size: var(--text-control-small);
