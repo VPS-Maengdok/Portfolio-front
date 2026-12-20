@@ -18,9 +18,7 @@
   border: var(--stroke-thin) solid var(--border-strong);
   background: none;
   color: var(--fg-muted);
-  font-size: var(--text-control-small);
-  font-weight: 600;
-  line-height: 1.5;
+  font: 600 var(--text-control-small) var(--font-sans);
   text-decoration: none;
   cursor: pointer;
   transition:
