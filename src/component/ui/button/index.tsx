@@ -18,14 +18,14 @@ type ButtonAsLink = CommonProps &
   };
 
 const base =
-  'inline-flex min-h-11 items-center justify-center gap-2 rounded-md border px-5 py-2 text-body font-semibold no-underline transition-colors duration-fast ease-standard disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:cursor-not-allowed aria-disabled:opacity-60';
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border px-6 py-control-y text-control font-medium leading-normal no-underline transition duration-fast ease-standard disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:cursor-not-allowed aria-disabled:opacity-60 hover:-translate-y-px disabled:hover:translate-y-0 aria-disabled:hover:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0';
 
 const variants: Record<Variant, string> = {
   primary:
-    'border-accent bg-accent text-on-accent hover:bg-transparent hover:text-accent',
+    'border-accent bg-accent text-on-accent hover:brightness-110',
   secondary:
-    'border-border-strong bg-transparent text-fg hover:bg-surface-raised',
-  ghost: 'border-transparent bg-transparent text-fg hover:bg-surface-raised',
+    'border-border bg-transparent text-fg hover:border-highlight',
+  ghost: 'border-transparent bg-transparent text-fg hover:border-highlight',
 };
 
 export default function Button(props: ButtonAsButton | ButtonAsLink) {

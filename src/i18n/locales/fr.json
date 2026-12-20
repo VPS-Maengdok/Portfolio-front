@@ -163,7 +163,15 @@
       "badges": "Badges",
       "cards": "Cartes",
       "illustrations": "Illustrations et motifs",
-      "forms": "Formulaire"
+      "forms": "Formulaire",
+      "locale": "Sélecteur de langue",
+      "rule": "Filet dancheong",
+      "watermark": "Filigrane",
+      "pills": "Pastilles",
+      "steps": "Étapes du processus",
+      "wizard": "Étapes du configurateur",
+      "faq": "Questions fréquentes",
+      "contrast": "Contrastes"
     },
     "tokens": {
       "canvas": "Fond",
@@ -171,7 +179,12 @@
       "raised": "Surface élevée",
       "accent": "Cinabre",
       "support": "Céladon",
-      "highlight": "Or"
+      "highlight": "Or",
+      "fg": "Texte",
+      "fgMuted": "Texte discret",
+      "border": "Bordure",
+      "borderStrong": "Bordure forte",
+      "onAccent": "Texte sur cinabre"
     },
     "type": {
       "display": "Affichage",
@@ -180,7 +193,11 @@
       "h3": "Titre de niveau 3",
       "lead": "Texte d’introduction pour présenter une section.",
       "body": "Texte courant lisible sur mobile comme sur grand écran.",
-      "caption": "Légende et information secondaire"
+      "caption": "Légende et information secondaire",
+      "fontsLabel": "Familles",
+      "koText": "한국어 텍스트",
+      "koSample": "맹독의 포트폴리오, 아시아와 신화, 게임과 코드",
+      "koIntro": "Texte coréen en Noto Serif KR :"
     },
     "buttons": {
       "primary": "Principal",
@@ -202,9 +219,6 @@
       "raised": "Carte surélevée",
       "interactive": "Carte interactive"
     },
-    "illustrations": {
-      "glyph": "맹독"
-    },
     "form": {
       "name": "Nom",
       "nameHint": "Votre nom complet.",
@@ -219,6 +233,56 @@
       "errorEmail": "Saisissez une adresse e-mail valide.",
       "notice": "Les informations saisies servent uniquement à répondre à votre demande.",
       "sent": "Formulaire valide, aucune donnée n’est envoyée dans ce guide."
+    },
+    "rule": {
+      "caption": "Cinq bandes à arrêts nets, 3 px, opacité réduite, masquées à l’impression."
+    },
+    "watermark": {
+      "caption": "Hangul décoratif en haut à droite, rendu par un pseudo-élément à partir de l’attribut data-glyph, en Noto Sans KR.",
+      "glyph": "소개"
+    },
+    "pills": {
+      "tech": "PHP",
+      "techIcon": "Avec icône",
+      "noIcon": "Sans icône",
+      "caption": "Texte et icône centrés, l’icône disparaît à l’impression et le texte reste centré."
+    },
+    "steps": {
+      "one": "Cadrage",
+      "oneText": "Échange sur votre besoin.",
+      "two": "Proposition",
+      "twoText": "Devis détaillé.",
+      "three": "Conception",
+      "threeText": "Maquettes validées avec vous.",
+      "four": "Développement",
+      "fourText": "Livraisons par étapes.",
+      "five": "Mise en ligne",
+      "fiveText": "Déploiement et suivi."
+    },
+    "wizard": {
+      "label": "Progression du devis",
+      "project": "Projet",
+      "features": "Fonctions",
+      "deadline": "Délai",
+      "estimate": "Estimation",
+      "send": "Envoi",
+      "done": "terminé"
+    },
+    "faq": {
+      "q1": "Combien de temps dure un projet ?",
+      "a1": "De quelques semaines à quelques mois selon le périmètre.",
+      "q2": "Le devis est-il définitif ?",
+      "a2": "Non, l’estimation est indicative et le devis final peut différer."
+    },
+    "contrast": {
+      "caption": "Rapports de contraste WCAG calculés pour chaque paire, dans les deux thèmes.",
+      "pair": "Paire",
+      "minimum": "Minimum",
+      "dark": "Sombre",
+      "light": "Clair",
+      "status": "Résultat",
+      "pass": "Conforme",
+      "fail": "Insuffisant"
     }
   },
   "shell": {

@@ -1,0 +1,46 @@
+@reference '../../../app/globals.css';
+
+.process-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: calc(var(--spacing) * 6);
+  margin: calc(var(--spacing) * 12) 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: process-step;
+}
+
+.process-steps li {
+  padding-top: calc(var(--spacing) * 4);
+  border-top: var(--stroke-bold) solid var(--highlight);
+  color: var(--fg-muted);
+  font-size: var(--text-control);
+  counter-increment: process-step;
+}
+
+.process-steps b {
+  display: block;
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-size: var(--text-step-title);
+  font-weight: 500;
+}
+
+.process-steps b::before {
+  content: '0' counter(process-step);
+  margin-right: calc(var(--spacing) * 2);
+  color: var(--accent);
+  font-size: var(--text-step-index);
+}
+
+@media (width >= theme(--breakpoint-steps-two)) {
+  .process-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (width >= theme(--breakpoint-steps-five)) {
+  .process-steps {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}

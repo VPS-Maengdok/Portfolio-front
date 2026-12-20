@@ -12,24 +12,24 @@
 
 .pattern-band {
   --pattern-image: url('/pattern/band.svg');
-  --pattern-size: 24px 6px;
+  --pattern-size: var(--pattern-band-width) var(--pattern-band-height);
   --pattern-color: var(--highlight);
-  height: 6px;
+  height: var(--pattern-band-height);
   mask-repeat: repeat-x;
   -webkit-mask-repeat: repeat-x;
 }
 
 .pattern-lattice {
   --pattern-image: url('/pattern/lattice.svg');
-  --pattern-size: 48px 48px;
+  --pattern-size: var(--pattern-lattice-size) var(--pattern-lattice-size);
   opacity: 0.12;
 }
 
 .pattern-wave {
   --pattern-image: url('/pattern/wave.svg');
-  --pattern-size: 64px 20px;
+  --pattern-size: var(--pattern-wave-width) var(--pattern-wave-height);
   --pattern-color: var(--support);
-  height: 20px;
+  height: var(--pattern-wave-height);
   mask-repeat: repeat-x;
   -webkit-mask-repeat: repeat-x;
 }
@@ -54,6 +54,56 @@
 .watermark::before {
   content: attr(data-glyph) / '';
   max-inline-size: 100%;
-  font-size: min(24rem, 30cqi);
+  font-size: var(--watermark-size-frame);
   white-space: nowrap;
+}
+
+.rule-dancheong {
+  display: block;
+  height: var(--rule-thickness);
+  margin: 0;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    var(--rule-band-accent) 0 20%,
+    var(--rule-band-highlight) 20% 40%,
+    var(--rule-band-ink) 40% 60%,
+    var(--rule-band-support) 60% 80%,
+    var(--rule-band-muted) 80%
+  );
+  background-size: 100% var(--rule-line-thickness);
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: var(--rule-opacity);
+}
+
+.watermark-corner {
+  position: absolute;
+  top: calc(var(--spacing) * 2);
+  right: var(--watermark-inset-inline);
+  color: var(--fg);
+  opacity: 0.045;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-watermark);
+  font-size: var(--watermark-size-corner);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.watermark-corner::before {
+  content: attr(data-glyph) / '';
+}
+
+.watermark:lang(ko),
+.watermark-corner:lang(ko) {
+  font-family: var(--font-watermark);
+}
+
+@media print {
+  .rule-dancheong,
+  .watermark,
+  .watermark-corner {
+    display: none !important;
+  }
 }

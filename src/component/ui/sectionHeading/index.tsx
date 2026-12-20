@@ -28,7 +28,7 @@ export default function SectionHeading({
   return (
     <header className={`flex flex-col gap-3 ${className}`}>
       {eyebrow ? (
-        <p className="text-caption font-semibold uppercase tracking-label text-highlight">
+        <p className="text-eyebrow font-medium uppercase tracking-label text-highlight">
           {eyebrow}
         </p>
       ) : null}

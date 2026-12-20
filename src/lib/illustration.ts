@@ -1,5 +1,3 @@
-export const ILLUSTRATION_SPRITE = '/illustration/creatures.svg';
-
 export const ILLUSTRATIONS = [
   'nine-tailed-fox',
   'goblin',

@@ -163,7 +163,15 @@
       "badges": "Badges",
       "cards": "Cards",
       "illustrations": "Illustrations and patterns",
-      "forms": "Form"
+      "forms": "Form",
+      "locale": "Language switcher",
+      "rule": "Dancheong rule",
+      "watermark": "Watermark",
+      "pills": "Pills",
+      "steps": "Process steps",
+      "wizard": "Quote wizard steps",
+      "faq": "Frequently asked questions",
+      "contrast": "Contrast"
     },
     "tokens": {
       "canvas": "Canvas",
@@ -171,7 +179,12 @@
       "raised": "Raised surface",
       "accent": "Vermilion",
       "support": "Celadon",
-      "highlight": "Gold"
+      "highlight": "Gold",
+      "fg": "Text",
+      "fgMuted": "Muted text",
+      "border": "Border",
+      "borderStrong": "Strong border",
+      "onAccent": "Text on vermilion"
     },
     "type": {
       "display": "Display",
@@ -180,7 +193,11 @@
       "h3": "Level 3 heading",
       "lead": "Introductory text to present a section.",
       "body": "Body text that reads well on mobile and on large screens.",
-      "caption": "Caption and secondary information"
+      "caption": "Caption and secondary information",
+      "fontsLabel": "Families",
+      "koText": "한국어 텍스트",
+      "koSample": "맹독의 포트폴리오, 아시아와 신화, 게임과 코드",
+      "koIntro": "Korean text in Noto Serif KR:"
     },
     "buttons": {
       "primary": "Primary",
@@ -202,9 +219,6 @@
       "raised": "Raised card",
       "interactive": "Interactive card"
     },
-    "illustrations": {
-      "glyph": "맹독"
-    },
     "form": {
       "name": "Name",
       "nameHint": "Your full name.",
@@ -219,6 +233,56 @@
       "errorEmail": "Enter a valid email address.",
       "notice": "The information entered is only used to answer your request.",
       "sent": "Form is valid, no data is sent from this guide."
+    },
+    "rule": {
+      "caption": "Five hard-stop bands, 3 px, reduced opacity, hidden when printing."
+    },
+    "watermark": {
+      "caption": "Decorative Hangul at the top right, rendered by a pseudo-element from the data-glyph attribute, in Noto Sans KR.",
+      "glyph": "소개"
+    },
+    "pills": {
+      "tech": "PHP",
+      "techIcon": "With icon",
+      "noIcon": "Without icon",
+      "caption": "Text and icon are centered; the icon disappears when printing and the text stays centered."
+    },
+    "steps": {
+      "one": "Scoping",
+      "oneText": "A conversation about your need.",
+      "two": "Proposal",
+      "twoText": "A detailed quote.",
+      "three": "Design",
+      "threeText": "Mockups approved with you.",
+      "four": "Development",
+      "fourText": "Delivered in stages.",
+      "five": "Launch",
+      "fiveText": "Deployment and follow-up."
+    },
+    "wizard": {
+      "label": "Quote progress",
+      "project": "Project",
+      "features": "Features",
+      "deadline": "Deadline",
+      "estimate": "Estimate",
+      "send": "Send",
+      "done": "completed"
+    },
+    "faq": {
+      "q1": "How long does a project take?",
+      "a1": "From a few weeks to a few months depending on the scope.",
+      "q2": "Is the quote final?",
+      "a2": "No, the estimate is indicative and the final quote may differ."
+    },
+    "contrast": {
+      "caption": "WCAG contrast ratios computed for each pair, in both themes.",
+      "pair": "Pair",
+      "minimum": "Minimum",
+      "dark": "Dark",
+      "light": "Light",
+      "status": "Result",
+      "pass": "Pass",
+      "fail": "Fail"
     }
   },
   "shell": {
