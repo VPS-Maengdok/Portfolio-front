@@ -28,14 +28,14 @@ npm run build
 
 ## CI
 
-Every pull request, and every push to `main` and `develop`, runs `.github/workflows/ci.yml`:
+Every pull request, and every push to `main`, runs `.github/workflows/ci.yml`:
 
 - `npm ci`, `npm run lint`, the i18n, conventions and contrast checks, and `npm run build`;
 - `npm audit --omit=dev --audit-level=high`: fails on a high or critical vulnerability in a production dependency;
 - a build of the production image (`docker/prod.Dockerfile`), not pushed;
 - a gitleaks secret scan of the new commits.
 
-Each push to `main` publishes the production image to GitHub Container Registry, tagged `sha-<commit>` (`release.yml`). Deploys are manual and need an approval (`deploy.yml`). Dependabot opens weekly update pull requests against `develop`.
+Each push to `main` publishes the production image to GitHub Container Registry, tagged `sha-<commit>` (`release.yml`). Deploys are manual and need an approval (`deploy.yml`). Dependabot opens weekly update pull requests against `main`.
 
 ## Operations
 
