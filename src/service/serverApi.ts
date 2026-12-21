@@ -21,6 +21,7 @@ type ServerGetOptions = {
   tags?: string[];
   revalidate?: number;
   timeoutMs?: number;
+  expectNotFound?: boolean;
 };
 
 type ApiEnvelope = {
@@ -157,8 +158,20 @@ const classify = (error: unknown): ApiFailure => {
   });
 };
 
-const logFailure = (failure: ApiFailure, path: string, locale?: string) => {
-  console.error(
+const NOT_FOUND_KEY = 'error.not_found';
+
+const isExpectedNotFound = (failure: ApiFailure): boolean =>
+  failure.kind === 'http' &&
+  failure.status === 404 &&
+  failure.key === NOT_FOUND_KEY;
+
+const logFailure = (
+  failure: ApiFailure,
+  path: string,
+  locale: string | undefined,
+  level: 'error' | 'warn',
+) => {
+  console[level](
     JSON.stringify({
       kind: failure.kind,
       path,
@@ -179,6 +192,7 @@ export async function serverGet<T>(
     tags,
     revalidate = 300,
     timeoutMs = 8000,
+    expectNotFound = false,
   }: ServerGetOptions,
 ): Promise<ApiResult<T>> {
   const locale =
@@ -202,7 +216,12 @@ export async function serverGet<T>(
     return { data, error: null };
   } catch (error) {
     const failure = classify(error);
-    logFailure(failure, path, locale);
+    logFailure(
+      failure,
+      path,
+      locale,
+      expectNotFound && isExpectedNotFound(failure) ? 'warn' : 'error',
+    );
     return { data: null, error: failure.message };
   }
 }

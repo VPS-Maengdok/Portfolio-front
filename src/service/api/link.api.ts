@@ -9,5 +9,6 @@ export function searchLink(
     expect: 'object',
     query: { label, locale },
     tags: ['links'],
+    expectNotFound: true,
   });
 }
