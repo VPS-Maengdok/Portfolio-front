@@ -32,12 +32,16 @@
     font-weight: 400;
   }
 
-  :lang(ko) :is(h1, h2, h3) {
+  :is(h1, h2, h3):lang(ko) {
     line-height: 1.3;
   }
 
-  :lang(ko) :is(b, strong, dt, summary) {
+  :is(b, strong, dt, summary):lang(ko) {
     font-weight: 600;
+  }
+
+  :is(em, i, cite, address, figcaption):lang(ko) {
+    font-style: normal;
   }
 
   h1,

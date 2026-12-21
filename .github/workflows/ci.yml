@@ -49,6 +49,9 @@ jobs:
       - name: Contrast
         run: npm run check:contrast
 
+      - name: Hangul font coverage
+        run: npm run check:fonts
+
       - name: Build
         run: npm run build
 
