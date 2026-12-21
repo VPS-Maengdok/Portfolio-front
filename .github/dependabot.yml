@@ -3,7 +3,6 @@ version: 2
 updates:
   - package-ecosystem: npm
     directory: /
-    target-branch: develop
     schedule:
       interval: weekly
       day: monday
@@ -12,6 +11,10 @@ updates:
     commit-message:
       prefix: chore(deps)
     groups:
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - '*'
       npm-minor-patch:
         update-types:
           - minor
@@ -19,7 +22,6 @@ updates:
 
   - package-ecosystem: docker
     directory: /docker
-    target-branch: develop
     schedule:
       interval: weekly
       day: monday
@@ -28,14 +30,21 @@ updates:
     commit-message:
       prefix: chore(docker)
     groups:
+      docker-security:
+        applies-to: security-updates
+        patterns:
+          - '*'
       docker-minor-patch:
         update-types:
           - minor
           - patch
+    ignore:
+      - dependency-name: node
+        update-types:
+          - version-update:semver-major
 
   - package-ecosystem: docker-compose
     directory: /
-    target-branch: develop
     schedule:
       interval: weekly
       day: monday
@@ -44,6 +53,10 @@ updates:
     commit-message:
       prefix: chore(docker)
     groups:
+      compose-security:
+        applies-to: security-updates
+        patterns:
+          - '*'
       compose-minor-patch:
         update-types:
           - minor
@@ -51,7 +64,6 @@ updates:
 
   - package-ecosystem: github-actions
     directory: /
-    target-branch: develop
     schedule:
       interval: weekly
       day: monday
@@ -60,6 +72,10 @@ updates:
     commit-message:
       prefix: chore(ci)
     groups:
+      actions-security:
+        applies-to: security-updates
+        patterns:
+          - '*'
       actions-minor-patch:
         update-types:
           - minor
