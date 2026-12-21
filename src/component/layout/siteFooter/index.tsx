@@ -35,6 +35,7 @@ export default function SiteFooter({
   inert?: boolean;
 }) {
   const t = useTranslations('shell');
+  const hasSocialLinks = Boolean(links.github?.url || links.linkedin?.url);
 
   return (
     <footer className="site-footer" inert={inert}>
@@ -44,12 +45,14 @@ export default function SiteFooter({
           <span className="site-footer-dot" aria-hidden="true" />
           {t('availability.label')}
         </Badge>
-        <nav aria-label={t('footer.socialLabel')}>
-          <ul className="site-footer-social">
-            <SocialLink link={links.github} />
-            <SocialLink link={links.linkedin} />
-          </ul>
-        </nav>
+        {hasSocialLinks ? (
+          <nav aria-label={t('footer.socialLabel')}>
+            <ul className="site-footer-social">
+              <SocialLink link={links.github} />
+              <SocialLink link={links.linkedin} />
+            </ul>
+          </nav>
+        ) : null}
       </Container>
     </footer>
   );
