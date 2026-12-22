@@ -1,0 +1,101 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {
+  CSP_ORIGINS,
+  buildContentSecurityPolicy,
+  parseOrigins,
+  securityHeaders,
+} from '../src/lib/security.mjs';
+
+const errors = [];
+const check = (condition, message) => {
+  if (!condition) errors.push(message);
+};
+
+const allowedInnerHtml = new Map([
+  ['src/app/[locale]/layout.tsx', 1],
+  ['src/component/ui/creatureSprite/index.tsx', 1],
+]);
+
+const walk = (dir) =>
+  fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(dir, entry.name);
+    return entry.isDirectory() ? walk(full) : [full];
+  });
+
+const sources = walk('src').filter((file) => /\.(tsx?|jsx?|mjs)$/.test(file));
+const counts = new Map();
+
+for (const file of sources) {
+  const text = fs.readFileSync(file, 'utf8');
+  const innerHtml = (text.match(/dangerouslySetInnerHTML/g) || []).length;
+  if (innerHtml) counts.set(file, innerHtml);
+  check(!/\son[A-Z][A-Za-z]*=["']/.test(text), `${file}: inline event handler string`);
+  check(!/unsafe-eval|unsafe-inline/.test(text) || file.endsWith('security.mjs'), `${file}: unsafe CSP keyword outside security.mjs`);
+}
+
+for (const [file, count] of counts) {
+  check(allowedInnerHtml.get(file) === count, `${file}: ${count} dangerouslySetInnerHTML not in the allowlist`);
+}
+for (const [file, count] of allowedInnerHtml) {
+  check(counts.get(file) === count, `${file}: expected ${count} allowlisted dangerouslySetInnerHTML`);
+}
+
+const nonce = 'TESTNONCE';
+const production = buildContentSecurityPolicy({ nonce, isProduction: true });
+const development = buildContentSecurityPolicy({ nonce, isProduction: false });
+const directive = (policy, name) =>
+  (policy.split('; ').find((part) => part.startsWith(`${name} `)) || '').split(' ').slice(1);
+
+check(!/unsafe-eval/.test(production), 'production CSP allows unsafe-eval');
+check(!directive(production, 'script-src').includes("'unsafe-inline'"), 'production script-src allows unsafe-inline');
+check(!directive(production, 'style-src-elem').includes("'unsafe-inline'"), 'production style-src-elem allows unsafe-inline');
+check(directive(production, 'script-src').includes(`'nonce-${nonce}'`), 'production script-src lacks the nonce');
+check(directive(production, 'frame-ancestors').join() === "'none'", 'frame-ancestors is not none');
+check(directive(production, 'object-src').join() === "'none'", 'object-src is not none');
+check(directive(production, 'base-uri').join() === "'self'", 'base-uri is not self');
+check(directive(production, 'default-src').join() === "'self'", 'default-src is not self');
+check(production.includes('upgrade-insecure-requests'), 'production CSP lacks upgrade-insecure-requests');
+check(!development.includes('upgrade-insecure-requests'), 'development CSP forces https');
+check(directive(production, 'connect-src').includes('https://back.maengdok.fr'), 'connect-src lacks the back-end origin');
+check(!/umami/.test(JSON.stringify(CSP_ORIGINS)), 'analytics origin must not be allowed yet');
+check(!/\*/.test(production.replace(/'strict-dynamic'/g, '')), 'CSP contains a wildcard');
+check(parseOrigins('http://localhost:8000, javascript:alert(1), ws://x;y').join() === 'http://localhost:8000', 'parseOrigins accepts an invalid origin');
+
+const names = (list) => list.map((header) => header.key.toLowerCase());
+for (const key of ['x-content-type-options', 'referrer-policy', 'permissions-policy', 'x-frame-options']) {
+  check(names(securityHeaders(false)).includes(key), `missing header ${key}`);
+}
+check(!names(securityHeaders(false)).includes('strict-transport-security'), 'HSTS sent outside production');
+check(names(securityHeaders(true)).includes('strict-transport-security'), 'HSTS missing in production');
+
+const proxy = fs.readFileSync('src/proxy.ts', 'utf8');
+check(proxy.includes('Content-Security-Policy') && proxy.includes('x-nonce'), 'proxy does not set the CSP and the nonce');
+
+const urlIndex = process.argv.indexOf('--url');
+if (urlIndex !== -1) {
+  const base = process.argv[urlIndex + 1];
+  for (const locale of ['fr', 'en', 'ko']) {
+    const response = await fetch(`${base}/${locale}`, { signal: AbortSignal.timeout(90000) });
+    const html = await response.text();
+    const csp = response.headers.get('content-security-policy') || '';
+    const live = (csp.match(/'nonce-([^']+)'/) || [])[1];
+    check(response.status === 200, `${locale}: status ${response.status}`);
+    check(Boolean(live), `${locale}: no nonce in the CSP header`);
+    check(response.headers.get('x-content-type-options') === 'nosniff', `${locale}: nosniff missing`);
+    check(Boolean(response.headers.get('referrer-policy')), `${locale}: referrer-policy missing`);
+    check(Boolean(response.headers.get('permissions-policy')), `${locale}: permissions-policy missing`);
+    const scripts = [...html.matchAll(/<script\b[^>]*>/g)].map((match) => match[0]);
+    const unsafe = scripts.filter((tag) => !tag.includes(`nonce="${live}"`) && !tag.includes('application/ld+json'));
+    check(unsafe.length === 0, `${locale}: ${unsafe.length} script without the request nonce`);
+    const styles = [...html.matchAll(/<style\b[^>]*>/g)].map((match) => match[0]);
+    check(styles.every((tag) => tag.includes(`nonce="${live}"`)), `${locale}: style element without the request nonce`);
+    check(!/\son[a-z]+=["']/.test(html), `${locale}: inline event handler in the HTML`);
+  }
+}
+
+if (errors.length) {
+  console.error(errors.map((message) => `- ${message}`).join('\n'));
+  process.exit(1);
+}
+console.log('security checks passed');

@@ -38,7 +38,8 @@ npm run check:i18n          # fr, en and ko must have identical key sets
 npm run check:conventions   # comments in CSS, shell, YAML, Docker and env files; em dash everywhere
 npm run check:contrast      # WCAG AA contrast of the token pairs in both themes
 npm run check:fonts         # every Hangul syllable of the messages is covered by the self-hosted Noto faces
-npm run check               # lint, check:i18n, check:conventions, check:contrast, then check:fonts
+npm run check:security      # CSP builder, security headers, dangerouslySetInnerHTML allowlist; add `-- --url http://localhost:3000` against a running server for live headers and nonces
+npm run check               # lint, check:i18n, check:conventions, check:contrast, check:fonts, then check:security
 npm run build               # production build, must pass before any pull request
 docker compose up -d        # dev in Docker, exposed on ${PORT:-3998}; needs the external `portfolio` network
 ```
@@ -115,6 +116,8 @@ Direction A, "editorial and restrained", is the retained direction. Design syste
 - Fonts are self-hosted; never load Google Fonts or any third-party font or CDN at runtime.
 - No third-party script, iframe or embed without an explicit task (and consent handling when it sets cookies).
 - Never add inline `<script>` or inline event handlers that would require `unsafe-inline` in a Content-Security-Policy.
+- Displayed texts from the API (descriptions and case study fields) are plain text rendered as React text nodes: no HTML, no sanitizer library, no `dangerouslySetInnerHTML`. Static HTML in our own messages goes through `tRich` (next-intl rich text). The only allowed `dangerouslySetInnerHTML` are the JSON-LD block in `src/app/[locale]/layout.tsx` and the trusted SVG sprite in `creatureSprite`, listed in `scripts/check-security.mjs`.
+- The CSP is built per request in `src/proxy.ts` from `src/lib/security.mjs` (nonce, `strict-dynamic`, no `unsafe-eval` or `unsafe-inline` for scripts in production). To allow a new origin (for example the Umami audience), add it to the matching list of `CSP_ORIGINS` in `src/lib/security.mjs` in the task that needs it. Static headers (nosniff, Referrer-Policy, Permissions-Policy, X-Frame-Options, COOP, HSTS in production only) are set in `next.config.ts`.
 - Forms that collect personal data show a short information notice next to the submit button and collect the minimum.
 - No personal data in logs, URLs or analytics events.
 - The only cookie is `theme` (`dark`, `light` or `system`): set client-side only when the visitor clicks a theme button, Path `/`, SameSite Lax, Secure over https, 6 months, no personal data. The next-intl locale cookie is disabled (`localeCookie: false`); do not add another cookie or any browser storage without an explicit task.
@@ -122,6 +125,7 @@ Direction A, "editorial and restrained", is the retained direction. Design syste
 ## Environment
 
 - `BACKEND_INTERNAL_URL` (server side) with `NEXT_PUBLIC_BACK_END_URL` as a fallback: see `src/lib/env.ts`.
+- `CSP_CONNECT_ORIGINS` (server side, optional): comma-separated extra `connect-src` origins, for example a local back-end in development. Invalid values are ignored.
 - `STYLEGUIDE_ENABLED` (server side): `true` serves `/[locale]/styleguide`; absent or any other value makes it return a real 404. Enabled in `.env.example` for local development, never set in production (compose, Dockerfile, deploy). The page stays out of the sitemap and noindex even when enabled.
 - Never commit `.env`; keep `.env.example` up to date.
 
