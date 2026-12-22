@@ -54,6 +54,9 @@ jobs:
       - name: Security headers and HTML sinks
         run: npm run check:security
 
+      - name: API error log
+        run: npm run check:api-log
+
       - name: Build
         run: npm run build
 
