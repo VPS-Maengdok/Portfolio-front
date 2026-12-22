@@ -7,10 +7,17 @@ const intlMiddleware = createMiddleware(routing);
 
 export default function proxy(request: NextRequest) {
   const nonce = btoa(crypto.randomUUID());
+  const isProduction = process.env.NODE_ENV === 'production';
+  const host = request.headers.get('host');
+  const devSocketOrigins =
+    !isProduction && host ? [`ws://${host}`, `wss://${host}`] : [];
   const policy = buildContentSecurityPolicy({
     nonce,
-    isProduction: process.env.NODE_ENV === 'production',
-    extraConnect: parseOrigins(process.env.CSP_CONNECT_ORIGINS),
+    isProduction,
+    extraConnect: [
+      ...parseOrigins(process.env.CSP_CONNECT_ORIGINS),
+      ...parseOrigins(devSocketOrigins.join(',')),
+    ],
   });
 
   const headers = new Headers(request.headers);

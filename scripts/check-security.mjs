@@ -78,6 +78,21 @@ const directive = (policy, name) =>
   (policy.split('; ').find((part) => part.startsWith(`${name} `)) || '').split(' ').slice(1);
 
 check(!/unsafe-eval/.test(production), 'production CSP allows unsafe-eval');
+check(directive(production, 'style-src-elem').includes(`'nonce-${nonce}'`), 'production style-src-elem lacks the nonce');
+check(directive(production, 'script-src').includes("'strict-dynamic'"), 'production script-src lacks strict-dynamic');
+const unsafeInlineIn = (policy) =>
+  policy.split('; ').filter((part) => part.includes("'unsafe-inline'")).map((part) => part.split(' ')[0]);
+check(unsafeInlineIn(production).join() === 'style-src-attr', `production unsafe-inline outside style-src-attr: ${unsafeInlineIn(production)}`);
+check(directive(development, 'script-src').includes("'unsafe-eval'"), 'development script-src lacks unsafe-eval');
+check(directive(development, 'style-src-elem').includes("'unsafe-inline'"), 'development style-src-elem lacks unsafe-inline');
+check(!directive(development, 'style-src-elem').some((value) => value.startsWith("'nonce-")), 'development style-src-elem keeps a nonce, which disables unsafe-inline');
+check(!directive(development, 'script-src').includes("'unsafe-inline'"), 'development script-src allows unsafe-inline');
+const productionTokens = new Set(production.split(/[\s;]+/));
+const developmentOnly = development.split(/[\s;]+/).filter((token) => token && !productionTokens.has(token) && !token.startsWith("'nonce-"));
+const allowedDevelopmentOnly = new Set(["'unsafe-eval'", "'unsafe-inline'"]);
+check(developmentOnly.every((token) => allowedDevelopmentOnly.has(token)), `unexpected development-only CSP tokens: ${developmentOnly}`);
+const proxySource = fs.readFileSync('src/proxy.ts', 'utf8');
+check(/!isProduction\s*&&\s*host/.test(proxySource), 'development socket origins are not guarded by !isProduction');
 check(!directive(production, 'script-src').includes("'unsafe-inline'"), 'production script-src allows unsafe-inline');
 check(!directive(production, 'style-src-elem').includes("'unsafe-inline'"), 'production style-src-elem allows unsafe-inline');
 check(directive(production, 'script-src').includes(`'nonce-${nonce}'`), 'production script-src lacks the nonce');

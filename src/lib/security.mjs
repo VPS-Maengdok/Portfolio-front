@@ -44,7 +44,9 @@ export function buildContentSecurityPolicy({
   origins = CSP_ORIGINS,
 }) {
   const scriptDev = isProduction ? [] : ["'unsafe-eval'"];
-  const styleElemDev = isProduction ? [] : ["'unsafe-inline'"];
+  const styleElem = isProduction
+    ? ["'self'", `'nonce-${nonce}'`, ...origins.style]
+    : ["'self'", "'unsafe-inline'", ...origins.style];
   const directives = {
     'default-src': ["'self'"],
     'script-src': [
@@ -55,12 +57,7 @@ export function buildContentSecurityPolicy({
       ...origins.script,
     ],
     'style-src': ["'self'", ...origins.style],
-    'style-src-elem': [
-      "'self'",
-      `'nonce-${nonce}'`,
-      ...styleElemDev,
-      ...origins.style,
-    ],
+    'style-src-elem': styleElem,
     'style-src-attr': ["'unsafe-inline'"],
     'img-src': ["'self'", 'data:', 'blob:', ...origins.img],
     'font-src': ["'self'", ...origins.font],
