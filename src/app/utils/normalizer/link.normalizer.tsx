@@ -1,3 +1,4 @@
+import { safeHref } from '@/app/utils/url/safeHref.mjs';
 import Icon, { IconName } from '@/component/ui/icon';
 import { Link, LinkI18n } from '@/types/api/link.type';
 import { normalizeTranslations } from './translation.normalizer';
@@ -12,7 +13,7 @@ export const normalizeLinks = (links: Link[], className: string) => {
       {links?.map((link: Link) => (
         <div key={`${className}-${link.id}`} className={`${className}-content`}>
           <a
-            href={link?.url ?? link?.repositoryUrl ?? undefined}
+            href={safeHref(link?.url) ?? safeHref(link?.repositoryUrl)}
             target="_blank" rel="noopener noreferrer"
           >
             <Icon
@@ -30,8 +31,10 @@ export const normalizeLinks = (links: Link[], className: string) => {
           </a>
 
           <span>{'|'}</span>
-          {link?.url && <p>{getPath(link.url)}</p>}
-          {link?.repositoryUrl && <p>{getPath(link.repositoryUrl)}</p>}
+          {safeHref(link?.url) && <p>{getPath(link.url as string)}</p>}
+          {safeHref(link?.repositoryUrl) && (
+            <p>{getPath(link.repositoryUrl as string)}</p>
+          )}
         </div>
       ))}
     </div>

@@ -6,6 +6,7 @@ import {
   parseOrigins,
   securityHeaders,
 } from '../src/lib/security.mjs';
+import { safeHref } from '../src/app/utils/url/safeHref.mjs';
 
 const errors = [];
 const check = (condition, message) => {
@@ -30,6 +31,12 @@ for (const file of sources) {
   const text = fs.readFileSync(file, 'utf8');
   const innerHtml = (text.match(/dangerouslySetInnerHTML/g) || []).length;
   if (innerHtml) counts.set(file, innerHtml);
+  const tsx = file.endsWith('.tsx') ? text : '';
+  for (const tag of tsx.match(/<(?:a|Link|TextLink)\b[^>]*>/gs) || []) {
+    if (/target=(?:"_blank"|\{'_blank'\})/.test(tag)) {
+      check(/rel=(?:"[^"]*noopener[^"]*"|\{'[^']*noopener[^']*'\})/.test(tag) && /rel=(?:"[^"]*noreferrer[^"]*"|\{'[^']*noreferrer[^']*'\})/.test(tag), `${file}: target="_blank" without rel="noopener noreferrer"`);
+    }
+  }
   check(!/\son[A-Z][A-Za-z]*=["']/.test(text), `${file}: inline event handler string`);
   check(!/unsafe-eval|unsafe-inline/.test(text) || file.endsWith('security.mjs'), `${file}: unsafe CSP keyword outside security.mjs`);
 }
@@ -39,6 +46,29 @@ for (const [file, count] of counts) {
 }
 for (const [file, count] of allowedInnerHtml) {
   check(counts.get(file) === count, `${file}: expected ${count} allowlisted dangerouslySetInnerHTML`);
+}
+
+const hrefCases = [
+  ['https://example.com/a?b=1', 'https://example.com/a?b=1'],
+  ['http://example.com', 'http://example.com/'],
+  ['  https://example.com  ', 'https://example.com/'],
+  ['HTTPS://EXAMPLE.COM', 'https://example.com/'],
+  ['javascript:alert(1)', undefined],
+  ['JaVaScRiPt:alert(1)', undefined],
+  [' javascript:alert(1)', undefined],
+  ['data:text/html,x', undefined],
+  ['vbscript:x', undefined],
+  ['//example.com', undefined],
+  ['/relative', undefined],
+  ['example.com', undefined],
+  ['https://', undefined],
+  ['', undefined],
+  [null, undefined],
+  [undefined, undefined],
+  [42, undefined],
+];
+for (const [input, expected] of hrefCases) {
+  check(safeHref(input) === expected, `safeHref(${JSON.stringify(input)}) should be ${expected}`);
 }
 
 const nonce = 'TESTNONCE';

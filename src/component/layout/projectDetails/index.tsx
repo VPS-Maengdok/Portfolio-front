@@ -1,5 +1,6 @@
 'use client';
 
+import { safeHref } from '@/app/utils/url/safeHref.mjs';
 import { normalizeTitle } from '@/app/utils/normalizer/title.normalizer';
 import { normalizeTranslations } from '@/app/utils/normalizer/translation.normalizer';
 import Icon, { IconName } from '@/component/ui/icon';
@@ -100,15 +101,7 @@ export default function ProjectDetails({
     : t('misc.projectType.sideProject');
 
   const getLinkHref = (link: UrlHolder): string | undefined => {
-    if (link.url != null && link.url !== '') {
-      return link.url;
-    }
-
-    if (link.repositoryUrl != null && link.repositoryUrl !== '') {
-      return link.repositoryUrl;
-    }
-
-    return undefined;
+    return safeHref(link.url) ?? safeHref(link.repositoryUrl);
   };
 
   const flatSkill =
@@ -183,9 +176,17 @@ export default function ProjectDetails({
                 {data.company && (
                   <p>
                     <span>@</span>
-                    <a href={getLinkHref(data.company)} target="_blank" rel="noopener noreferrer">
-                      {data.company.label}
-                    </a>
+                    {getLinkHref(data.company) ? (
+                      <a
+                        href={getLinkHref(data.company)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {data.company.label}
+                      </a>
+                    ) : (
+                      data.company.label
+                    )}
                     <span> | </span>
                     {data.company.city}, {getCountryLabel(data.company.country)}
                   </p>
@@ -233,7 +234,8 @@ export default function ProjectDetails({
                   key={`${link.id}-${linkI18n.locale.id}`}
                   className="project-link"
                   href={getLinkHref(link)}
-                  target="_blank" rel="noopener noreferrer"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   <Icon
                     name={link.icon as IconName}

@@ -1,3 +1,4 @@
+import { safeHref } from '@/app/utils/url/safeHref.mjs';
 import { LocaleType } from '@/types/i18n/locale.type';
 import { Experience, ExperienceI18n } from '@/types/api/experience.type';
 import { TranslateFn } from '@/types/i18n/translate.type';
@@ -35,8 +36,12 @@ export const normalizeExperience = (
             <div className={`${className}-company`}>
               <p>
                 <span>@</span>
-                {experience.company.url ? (
-                  <a href={experience.company.url} target="_blank">
+                {safeHref(experience.company.url) ? (
+                  <a
+                    href={safeHref(experience.company.url)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     {experience.company.label}
                   </a>
                 ) : (
