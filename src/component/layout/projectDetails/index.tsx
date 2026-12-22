@@ -203,10 +203,9 @@ export default function ProjectDetails({
           </div>
 
           <div className="project-description-container">
-            <div
-              className="project-description"
-              dangerouslySetInnerHTML={{ __html: projectI18n.description }}
-            />
+            <div className="project-description whitespace-pre-line">
+              {projectI18n.description}
+            </div>
           </div>
           <div className="project-skills-container">
             <h2>{t('common.skills')}</h2>

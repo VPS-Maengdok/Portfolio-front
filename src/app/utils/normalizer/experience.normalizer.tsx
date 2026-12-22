@@ -70,12 +70,9 @@ export const normalizeExperience = (
           )}
 
           {i18n.description && (
-            <div
-              className={`${className}-description`}
-              dangerouslySetInnerHTML={{
-                __html: i18n.description,
-              }}
-            />
+            <div className={`${className}-description whitespace-pre-line`}>
+              {i18n.description}
+            </div>
           )}
 
           {!i18n.description && <div className={`${className}-description`} />}
