@@ -10,7 +10,7 @@ import { useEffect, useState } from 'react';
 import './style.css';
 
 export default function Introduction() {
-  const { t, tList } = useI18n();
+  const { t, tList, tRich } = useI18n();
   const [visibleMap, setVisibleMap] = useState<Record<string, boolean>>({});
   const isMobileScreen = useIsMobileScreen();
 
@@ -48,16 +48,9 @@ export default function Introduction() {
             }`}
             data-reveal-id="introduction"
           >
-            {tList('introduction.selfIntroduction.description').map(
-              (paragraph: string, index: number) => (
-                <div
-                  key={index}
-                  dangerouslySetInnerHTML={{
-                    __html: paragraph,
-                  }}
-                />
-              ),
-            )}
+            {tList('introduction.selfIntroduction.description').map((_, index: number) => (
+              <div key={index}>{tRich(`introduction.selfIntroduction.description.${index}`)}</div>
+            ))}
           </div>
         </div>
 
@@ -77,16 +70,9 @@ export default function Introduction() {
             }`}
             data-reveal-id="journey"
           >
-            {tList('introduction.journey.description').map(
-              (paragraph: string, index: number) => (
-                <div
-                  key={index}
-                  dangerouslySetInnerHTML={{
-                    __html: paragraph,
-                  }}
-                />
-              ),
-            )}
+            {tList('introduction.journey.description').map((_, index: number) => (
+              <div key={index}>{tRich(`introduction.journey.description.${index}`)}</div>
+            ))}
           </div>
         </div>
 
@@ -106,16 +92,9 @@ export default function Introduction() {
             }`}
             data-reveal-id="motivation"
           >
-            {tList('introduction.motivation.description').map(
-              (paragraph: string, index: number) => (
-                <div
-                  key={index}
-                  dangerouslySetInnerHTML={{
-                    __html: paragraph,
-                  }}
-                />
-              ),
-            )}
+            {tList('introduction.motivation.description').map((_, index: number) => (
+              <div key={index}>{tRich(`introduction.motivation.description.${index}`)}</div>
+            ))}
           </div>
         </div>
 
@@ -135,16 +114,9 @@ export default function Introduction() {
             }`}
             data-reveal-id="lookingfor"
           >
-            {tList('introduction.lookingFor.description').map(
-              (paragraph: string, index: number) => (
-                <div
-                  key={index}
-                  dangerouslySetInnerHTML={{
-                    __html: paragraph,
-                  }}
-                />
-              ),
-            )}
+            {tList('introduction.lookingFor.description').map((_, index: number) => (
+              <div key={index}>{tRich(`introduction.lookingFor.description.${index}`)}</div>
+            ))}
           </div>
         </div>
 
@@ -164,16 +136,9 @@ export default function Introduction() {
             }`}
             data-reveal-id="passion"
           >
-            {tList('introduction.passion.description').map(
-              (paragraph: string, index: number) => (
-                <div
-                  key={index}
-                  dangerouslySetInnerHTML={{
-                    __html: paragraph,
-                  }}
-                />
-              ),
-            )}
+            {tList('introduction.passion.description').map((_, index: number) => (
+              <div key={index}>{tRich(`introduction.passion.description.${index}`)}</div>
+            ))}
           </div>
         </div>
 
@@ -193,16 +158,9 @@ export default function Introduction() {
             }`}
             data-reveal-id="mentions"
           >
-            {tList('introduction.mentions.description').map(
-              (paragraph: string, index: number) => (
-                <div
-                  key={index}
-                  dangerouslySetInnerHTML={{
-                    __html: paragraph,
-                  }}
-                />
-              ),
-            )}
+            {tList('introduction.mentions.description').map((_, index: number) => (
+              <div key={index}>{tRich(`introduction.mentions.description.${index}`)}</div>
+            ))}
           </div>
         </div>
       </div>
