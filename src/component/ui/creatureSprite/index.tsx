@@ -16,6 +16,7 @@ export default async function CreatureSprite() {
   return (
     <div
       aria-hidden="true"
+      suppressHydrationWarning
       className="absolute h-0 w-0 overflow-hidden"
       dangerouslySetInnerHTML={{ __html: html }}
     />
