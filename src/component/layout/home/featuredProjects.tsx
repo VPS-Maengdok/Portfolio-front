@@ -27,7 +27,11 @@ export default async function FeaturedProjects({
     namespace: 'home.unavailable',
   });
 
-  const featured = (projects ?? []).slice(0, FEATURED_COUNT);
+  const featured = [...(projects ?? [])]
+    .sort((a, b) =>
+      (b.creationDate ?? '').localeCompare(a.creationDate ?? ''),
+    )
+    .slice(0, FEATURED_COUNT);
 
   return (
     <section
