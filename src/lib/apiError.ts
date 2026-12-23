@@ -38,16 +38,34 @@ export type ApiFailureKind =
   | 'timeout'
   | 'network';
 
+const STATUS_MESSAGE_KEYS: Record<number, ApiErrorMessageKey> = {
+  400: 'badRequest',
+  401: 'unauthorized',
+  403: 'forbidden',
+  404: 'notFound',
+  405: 'methodNotAllowed',
+  409: 'conflict',
+  422: 'validationFailed',
+  429: 'tooManyRequests',
+};
+
+const messageKeyOfStatus = (status: number): ApiErrorMessageKey | undefined => {
+  if (status >= 500 && status < 600) return 'internal';
+  return STATUS_MESSAGE_KEYS[status];
+};
+
 export function apiErrorMessageKey(
   kind: ApiFailureKind,
   key: string | undefined,
+  status?: number,
 ): ApiErrorMessageKey {
   if (isApiErrorKey(key)) return API_ERROR_MESSAGE_KEYS[key];
+  if (kind === 'http' || kind === 'envelope' || kind === 'parse') {
+    const fromStatus = status === undefined ? undefined : messageKeyOfStatus(status);
+    if (fromStatus) return fromStatus;
+  }
   if (kind === 'timeout') return 'timeout';
   if (kind === 'network') return 'network';
   if (kind === 'parse' || kind === 'shape') return 'invalidResponse';
   return 'unknown';
 }
-
-export const apiErrorMessagePath = (key: ApiErrorMessageKey): string =>
-  `apiErrors.${key}`;
