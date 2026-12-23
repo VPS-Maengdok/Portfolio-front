@@ -1,3 +1,4 @@
+import { debugMessageOf } from '@/lib/apiLog.mjs';
 import { getBackendUrl } from '@/lib/env';
 import { unstable_cache } from 'next/cache';
 
@@ -32,6 +33,7 @@ type ApiEnvelope = {
 type FailureDetails = {
   status?: number;
   key?: string;
+  detail?: string;
   code?: string;
   contentType?: string;
 };
@@ -42,6 +44,7 @@ const MIME_TYPE_PATTERN = /^[a-z0-9][a-z0-9.+-]{0,63}\/[a-z0-9][a-z0-9.+-]{0,63}
 class ApiFailure extends Error {
   readonly status?: number;
   readonly key?: string;
+  readonly detail?: string;
   readonly code?: string;
   readonly contentType?: string;
 
@@ -53,6 +56,7 @@ class ApiFailure extends Error {
     super(message);
     this.status = details.status;
     this.key = details.key;
+    this.detail = details.detail;
     this.code = details.code;
     this.contentType = details.contentType;
   }
@@ -62,6 +66,9 @@ const keyOf = (envelope: ApiEnvelope | null): string | undefined => {
   const key = envelope?.request?.key;
   return typeof key === 'string' ? key : undefined;
 };
+
+const detailOf = (envelope: ApiEnvelope | null): string | undefined =>
+  debugMessageOf(envelope, process.env.NODE_ENV === 'development');
 
 const isTimeout = (error: unknown): boolean =>
   error instanceof Error && error.name === 'TimeoutError';
@@ -126,6 +133,7 @@ async function fetchEnvelopeData(
     throw new ApiFailure('http', `HTTP ${response.status}`, {
       status: response.status,
       key: keyOf(failure),
+      detail: detailOf(failure),
     });
   }
 
@@ -136,6 +144,7 @@ async function fetchEnvelopeData(
     throw new ApiFailure('envelope', `API ${code ?? 'unknown'}`, {
       status: response.status,
       key: keyOf(envelope),
+      detail: detailOf(envelope),
     });
   }
 
@@ -178,6 +187,7 @@ const logFailure = (
       locale,
       status: failure.status,
       key: failure.key,
+      message: failure.detail,
       code: failure.code,
       contentType: failure.contentType,
     }),
