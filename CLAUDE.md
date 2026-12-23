@@ -66,7 +66,7 @@ src/
     ui/<name>/         reusable pieces: button, textLink, badge, sectionHeading, container, panel, field (Field, TextInput, TextArea, SelectInput, Checkbox), illustrationFrame, themeToggle, plus legacy card (Panel will progressively replace it), icon, illustration, locale
   i18n/                routing, navigation, request config, locales/{fr,en,ko}.json
   lib/                 env and SEO helpers
-  service/             server-side API access (serverApi.ts, api/*.api.ts)
+  service/             API access: apiClient.ts (envelope, real HTTP statuses, failure logging), serverApi.ts (server, BACKEND_INTERNAL_URL), browserApi.ts (browser, NEXT_PUBLIC_BACK_END_URL), api/*.api.ts
   types/               api/*.type.ts mirror the back-end responses
 eslint-rules/          local ESLint rules
 scripts/               CI guardrail scripts
@@ -107,7 +107,7 @@ Direction A, "editorial and restrained", is the retained direction. Design syste
 ## Other conventions
 
 - Components: function components in PascalCase, one folder per component with `index.tsx`.
-- Types for API responses live in `src/types/api/` and must match the back-end contract.
+- Types for API responses live in `src/types/api/`, are written by hand from `docs/openapi/public.yaml` of the back and carry text only, never HTML. Failures map to the `apiErrors.*` messages through `src/lib/apiError.ts`; `request.msg` is never shown to users.
 - Public content is fetched in Server Components through `src/service/serverApi.ts`. Do not add client-side fetching for public content.
 - Accessibility is required: semantic HTML, text alternatives from next-intl, visible focus, keyboard navigation.
 

@@ -1,12 +1,12 @@
 import { routing } from '@/i18n/routing';
 import { hasLocale } from 'next-intl';
-import { Project, ProjectI18n } from '@/types/api/project.type';
+import { ProjectList, ProjectListI18n } from '@/types/api/project.type';
 import { getProjects } from './api/project.api';
 
-const i18nOf = (project: Project): ProjectI18n[] =>
+const i18nOf = (project: ProjectList): ProjectListI18n[] =>
   Array.isArray(project.i18n) ? project.i18n : [project.i18n];
 
-export function slugOf(project: Project): string {
+export function slugOf(project: ProjectList): string {
   return i18nOf(project).find((i18n) => i18n?.slug)?.slug ?? String(project.id);
 }
 
@@ -18,12 +18,12 @@ export function decodeSlug(raw: string): string | null {
   }
 }
 
-const matches = (project: Project, slug: string) =>
+const matches = (project: ProjectList, slug: string) =>
   String(project.id) === slug ||
   i18nOf(project).some((i18n) => i18n?.slug === slug);
 
 export type ResolvedProject =
-  | { status: 'ok'; project: Project; canonicalSlug: string }
+  | { status: 'ok'; project: ProjectList; canonicalSlug: string }
   | { status: 'not-found' }
   | { status: 'error' };
 

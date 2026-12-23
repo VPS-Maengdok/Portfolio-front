@@ -19,7 +19,7 @@ export const normalizeEducation = (
     <div className={`${className}-container`}>
       {normalizeTranslations<EducationI18n>(education.i18n).map((i18n) => (
         <div
-          key={`${className}-${education.id}-${i18n.locale.id}`}
+          key={`${className}-${education.id}-${i18n.locale}`}
           className={`${className}-content`}
           data-education-id={education.id}
         >

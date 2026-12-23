@@ -3,6 +3,11 @@ import { FC } from 'react';
 
 export type IconName = keyof typeof icons;
 
+export const isIconName = (
+  name: string | null | undefined,
+): name is IconName =>
+  typeof name === 'string' && Object.hasOwn(icons, name);
+
 interface IconProps {
   name: IconName;
   size?: number;

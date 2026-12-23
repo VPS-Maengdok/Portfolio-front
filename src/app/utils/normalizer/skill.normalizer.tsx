@@ -7,7 +7,7 @@ export const normalizeSkills = (skills: Skill[], className: string) => {
       {skills?.map((skill: Skill, index: number) =>
         normalizeTranslations<SkillI18n>(skill.i18n).map((i18n) => (
           <div
-            key={`${className}-${skill.id}-${i18n.locale.id}`}
+            key={`${className}-${skill.id}-${i18n.locale}`}
             className={`${className}-content`}
             data-skill-id={skill.id}
           >

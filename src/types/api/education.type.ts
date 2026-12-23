@@ -1,45 +1,20 @@
-import { Curriculum } from './curriculum.type';
-import { Locale } from './locale.type';
+import { EmptyI18n, I18nSlug } from './i18n.type';
 import { School } from './school.type';
 import { Skill } from './skill.type';
 import { Technology } from './technology.type';
 
+export type EducationI18n = I18nSlug & {
+  diploma?: string | null;
+  description?: string | null;
+};
+
 export type Education = {
   id: number;
-  startingDate: string;
-  endingDate: string | null;
+  i18n: EducationI18n | EmptyI18n;
   school: School | null;
-  curriculum: Curriculum | null;
-  i18n: EducationI18n[];
   skill: Skill[];
   technology: Technology[];
-};
-
-export type EducationI18n = {
-  id: number;
-  label: string;
-  diploma: string;
-  description: string;
-  slug: string;
-  locale: Locale;
-};
-
-export type EducationForm = {
-  id?: number;
-  startingDate: string;
-  endingDate?: string;
-  school?: number;
-  curriculum?: number;
-  i18n: EducationI18nForm[];
-  skill: number[];
-  technology: number[];
-};
-
-export type EducationI18nForm = {
-  id?: number;
-  label: string;
-  diploma: string;
-  description: string;
-  slug: string;
-  locale: number;
+  startingDate: string | null;
+  endingDate: string | null;
+  curriculum: number | null;
 };

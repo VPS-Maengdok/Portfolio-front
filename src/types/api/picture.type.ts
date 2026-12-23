@@ -1,30 +1,12 @@
-import { Project } from './project.type';
-
 export type Picture = {
   id: number;
-  label: string;
-  slug: string;
-  path: string;
-  mimeType: MimeType;
-  bytesSize: number;
-  width: number;
-  height: number;
-  sha256: string;
-  project: Project | null;
+  label: string | null;
+  slug: string | null;
+  path: string | null;
+  mimeType: string | null;
+  bytesSize: number | null;
+  width: number | null;
+  height: number | null;
+  sha256: string | null;
+  createdAt: string;
 };
-
-export type PictureForm = {
-  id?: number;
-  file?: File;
-  label: string;
-  slug: string;
-  path?: string;
-  mimeType?: MimeType;
-  bytesSize?: number;
-  width: number;
-  height: number;
-  sha256?: string;
-  project?: number;
-};
-
-export type MimeType = 'png' | 'jpg' | 'jpeg' | 'webp' | 'svg';

@@ -1,26 +1,8 @@
-import { Locale } from './locale.type';
-import { Project } from './project.type';
+import { EmptyI18n, I18n } from './i18n.type';
 
 export type Tag = {
   id: number;
-  i18n: TagI18n[] | TagI18n;
-  project: Project[] | null;
+  i18n: I18n | EmptyI18n;
 };
 
-export type TagI18n = {
-  id: number;
-  label: string;
-  locale: Locale;
-};
-
-export type TagForm = {
-  id?: number;
-  i18n: TagI18n[];
-  project?: number[];
-};
-
-export type TagI18nForm = {
-  id?: number;
-  label: string;
-  locale: number;
-};
+export type TagI18n = I18n;

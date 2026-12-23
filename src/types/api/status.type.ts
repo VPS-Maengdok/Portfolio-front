@@ -1,26 +1,8 @@
-import { Locale } from './locale.type';
-import { Project } from './project.type';
+import { EmptyI18n, I18n } from './i18n.type';
 
 export type Status = {
   id: number;
-  i18n: StatusI18n[] | StatusI18n;
-  project: Project[] | null;
+  i18n: I18n | EmptyI18n;
 };
 
-export type StatusI18n = {
-  id: number;
-  label: string;
-  locale: Locale;
-};
-
-export type StatusForm = {
-  id?: number;
-  i18n: StatusI18nForm[];
-  project?: number[];
-};
-
-export type StatusI18nForm = {
-  id?: number;
-  label: string;
-  locale: number;
-};
+export type StatusI18n = I18n;

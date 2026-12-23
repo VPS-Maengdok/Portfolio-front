@@ -14,7 +14,7 @@ export const normalizeWorkTypes = (
         >
           {normalizeTranslations<WorkTypeI18n>(workType.i18n).map((i18n) => (
             <div
-              key={`${className}-${workType.id}-${i18n.locale.id}`}
+              key={`${className}-${workType.id}-${i18n.locale}`}
               className={`${className}-label`}
             >
               <p>{i18n.label}</p>

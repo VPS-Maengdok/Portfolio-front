@@ -1,35 +1,9 @@
-import { Curriculum } from './curriculum.type';
-import { Education } from './education.type';
-import { Experience } from './experience.type';
-import { Locale } from './locale.type';
-import { Project } from './project.type';
+import { EmptyI18n, I18n } from './i18n.type';
 
 export type Skill = {
   id: number;
-  i18n: SkillI18n[] | SkillI18n;
-  curriculum: Curriculum | null;
-  experience: Experience[] | null;
-  education: Education[] | null;
-  project: Project[] | null;
+  i18n: I18n | EmptyI18n;
+  curriculum: number | null;
 };
 
-export type SkillI18n = {
-  id: number;
-  label: string;
-  locale: Locale;
-};
-
-export type SkillForm = {
-  id?: number;
-  i18n: SkillI18nForm[];
-  curriculum?: number;
-  experience?: number[];
-  education?: number[];
-  project?: number[];
-};
-
-export type SkillI18nForm = {
-  id?: number;
-  label: string;
-  locale: number;
-};
+export type SkillI18n = I18n;
