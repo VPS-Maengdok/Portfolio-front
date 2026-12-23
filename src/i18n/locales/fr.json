@@ -304,8 +304,6 @@
     },
     "passions": {
       "title": "Passions",
-      "lead": "Ce qui nourrit mon travail.",
-      "watermark": "취미",
       "items": {
         "asia": {
           "label": "Asie et langues",

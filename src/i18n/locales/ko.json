@@ -304,8 +304,6 @@
     },
     "passions": {
       "title": "관심사",
-      "lead": "제 작업에 영감을 주는 것들.",
-      "watermark": "취미",
       "items": {
         "asia": {
           "label": "아시아와 언어",
