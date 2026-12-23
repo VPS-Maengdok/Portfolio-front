@@ -6,7 +6,9 @@ import { routing } from '@/i18n/routing';
 import { useEffect, useRef } from 'react';
 import './style.css';
 
-let pendingFocus: string | null = null;
+const FOCUS_INTENT_TTL_MS = 3000;
+
+let pendingFocus: { locale: string; armedAt: number } | null = null;
 
 export default function LocaleSwitcher({ label }: { label?: string }) {
   const { locale, t } = useI18n();
@@ -14,8 +16,15 @@ export default function LocaleSwitcher({ label }: { label?: string }) {
   const list = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
-    if (pendingFocus !== locale) return;
+    const intent = pendingFocus;
     pendingFocus = null;
+    if (
+      !intent ||
+      intent.locale !== locale ||
+      Date.now() - intent.armedAt > FOCUS_INTENT_TTL_MS
+    ) {
+      return;
+    }
     list.current
       ?.querySelector<HTMLElement>('[aria-current="true"]')
       ?.focus({ preventScroll: true });
@@ -34,8 +43,18 @@ export default function LocaleSwitcher({ label }: { label?: string }) {
               scroll={false}
               aria-label={t(`shell.locale.labels.${code}`)}
               aria-current={code === locale ? 'true' : undefined}
-              onClick={() => {
-                if (code !== locale) pendingFocus = code;
+              onClick={(event) => {
+                const isPlainClick =
+                  event.button === 0 &&
+                  !event.ctrlKey &&
+                  !event.metaKey &&
+                  !event.shiftKey &&
+                  !event.altKey &&
+                  !event.defaultPrevented;
+                pendingFocus =
+                  isPlainClick && code !== locale
+                    ? { locale: code, armedAt: Date.now() }
+                    : null;
               }}
             >
               <span aria-hidden="true">{code.toUpperCase()}</span>
