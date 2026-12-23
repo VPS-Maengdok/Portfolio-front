@@ -11,7 +11,8 @@
     "check:conventions": "node scripts/check-conventions.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:fonts": "node scripts/check-font-coverage.mjs",
-    "check": "npm run lint && npm run check:i18n && npm run check:conventions && npm run check:contrast && npm run check:fonts"
+    "check:security": "node scripts/check-security.mjs",
+    "check": "npm run lint && npm run check:i18n && npm run check:conventions && npm run check:contrast && npm run check:fonts && npm run check:security"
   },
   "dependencies": {
     "@tanstack/react-form": "^1.26.0",

@@ -51,6 +51,9 @@ jobs:
       - name: Hangul font coverage
         run: npm run check:fonts
 
+      - name: Security headers and HTML sinks
+        run: npm run check:security
+
       - name: Build
         run: npm run build
 

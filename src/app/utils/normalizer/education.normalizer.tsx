@@ -1,3 +1,4 @@
+import { safeHref } from '@/app/utils/url/safeHref.mjs';
 import { TranslateFn } from '@/types/i18n/translate.type';
 import { LocaleType } from '@/types/i18n/locale.type';
 import { Education, EducationI18n } from '@/types/api/education.type';
@@ -37,8 +38,12 @@ export const normalizeEducation = (
             <div className={`${className}-school`}>
               <p>
                 <span>@</span>
-                {education.school.url ? (
-                  <a href={education.school.url} target="_blank">
+                {safeHref(education.school.url) ? (
+                  <a
+                    href={safeHref(education.school.url)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     {education.school.label}
                   </a>
                 ) : (
@@ -69,12 +74,9 @@ export const normalizeEducation = (
           )}
 
           {i18n.description && (
-            <div
-              className={`${className}-description`}
-              dangerouslySetInnerHTML={{
-                __html: i18n.description,
-              }}
-            />
+            <div className={`${className}-description whitespace-pre-line`}>
+              {i18n.description}
+            </div>
           )}
 
           {!i18n.description && <div className={`${className}-description`} />}

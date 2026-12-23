@@ -1,5 +1,6 @@
 'use client';
 
+import { safeHref } from '@/app/utils/url/safeHref.mjs';
 import { normalizeTranslations } from '@/app/utils/normalizer/translation.normalizer';
 import Badge from '@/component/ui/badge';
 import Container from '@/component/ui/container';
@@ -14,12 +15,13 @@ export type SocialLinks = {
 };
 
 function SocialLink({ link }: { link: Link | null }) {
-  if (!link?.url) return null;
+  const href = safeHref(link?.url);
+  if (!link || !href) return null;
   const label = normalizeTranslations<LinkI18n>(link.i18n)[0]?.label;
 
   return (
     <li>
-      <a href={link.url} target="_blank" rel="noopener noreferrer">
+      <a href={href} target="_blank" rel="noopener noreferrer">
         <Icon name={link.icon} size={20} />
         <span>{label}</span>
       </a>
@@ -35,7 +37,7 @@ export default function SiteFooter({
   inert?: boolean;
 }) {
   const t = useTranslations('shell');
-  const hasSocialLinks = Boolean(links.github?.url || links.linkedin?.url);
+  const hasSocialLinks = Boolean(safeHref(links.github?.url) || safeHref(links.linkedin?.url));
 
   return (
     <footer className="site-footer" inert={inert}>

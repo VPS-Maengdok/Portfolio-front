@@ -65,17 +65,15 @@ export const normalizeProject = (
           </div>
 
           {i18n?.shortDescription && (
-            <div
-              className={`${className}-description`}
-              dangerouslySetInnerHTML={{ __html: i18n.shortDescription }}
-            />
+            <div className={`${className}-description whitespace-pre-line`}>
+              {i18n.shortDescription}
+            </div>
           )}
 
           {i18n?.cvDescription && (
-            <div
-              className={`${className}-description`}
-              dangerouslySetInnerHTML={{ __html: i18n.cvDescription }}
-            />
+            <div className={`${className}-description whitespace-pre-line`}>
+              {i18n.cvDescription}
+            </div>
           )}
 
           {!i18n.cvDescription && !i18n.shortDescription && (
