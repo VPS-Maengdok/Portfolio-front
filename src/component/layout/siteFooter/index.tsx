@@ -4,7 +4,7 @@ import { safeHref } from '@/app/utils/url/safeHref.mjs';
 import { normalizeTranslations } from '@/app/utils/normalizer/translation.normalizer';
 import Badge from '@/component/ui/badge';
 import Container from '@/component/ui/container';
-import Icon from '@/component/ui/icon';
+import Icon, { isIconName } from '@/component/ui/icon';
 import { useTranslations } from 'next-intl';
 import { Link, LinkI18n } from '@/types/api/link.type';
 import './style.css';
@@ -22,7 +22,7 @@ function SocialLink({ link }: { link: Link | null }) {
   return (
     <li>
       <a href={href} target="_blank" rel="noopener noreferrer">
-        <Icon name={link.icon} size={20} />
+        {isIconName(link.icon) && <Icon name={link.icon} size={20} />}
         <span>{label}</span>
       </a>
     </li>

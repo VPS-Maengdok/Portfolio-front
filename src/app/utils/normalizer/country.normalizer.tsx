@@ -30,10 +30,12 @@ export const normalizeCountries = (
 };
 
 export const normalizeCountry = (
-  country: Country,
+  country: Country | null,
   className: string,
   hasIcon: boolean = true,
 ) => {
+  if (!country) return null;
+
   return (
     <div className={`${className}-content`}>
       {hasIcon && (

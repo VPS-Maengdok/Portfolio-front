@@ -1,62 +1,69 @@
 import { Company } from './company.type';
-import { Curriculum } from './curriculum.type';
+import { EmptyI18n, I18nSlug } from './i18n.type';
 import { Link } from './link.type';
-import { Locale } from './locale.type';
 import { Picture } from './picture.type';
 import { School } from './school.type';
 import { Skill } from './skill.type';
 import { Status } from './status.type';
 import { Tag } from './tag.type';
 import { Technology } from './technology.type';
+import { LocaleType } from '../i18n/locale.type';
 
-export type Project = {
+export type CaseStudy = {
+  durationWeeks: number | null;
+  problem: string | null;
+  solution: string | null;
+  result: string | null;
+  role: string | null;
+};
+
+export type Alternate = {
+  locale: LocaleType;
+  slug: string;
+};
+
+export type ProjectBase = {
   id: number;
-  creationDate: string;
-  isHidden: boolean;
-  status: Status;
+  isHidden: boolean | null;
   company: Company | null;
   school: School | null;
-  curriculum: Curriculum | null;
-  i18n: ProjectI18n[] | ProjectI18n;
-  tag: Tag[] | null;
-  skill: Skill[] | null;
-  technology: Technology[] | null;
-  picture: Picture[] | null;
-  link: Link[] | null;
+  status: Status | null;
+  skill: Skill[];
+  technology: Technology[];
+  tag: Tag[];
+  picture: Picture[];
+  link: Link[];
+  creationDate: string | null;
+  curriculum: number | null;
 };
 
-export type ProjectI18n = {
-  id: number;
-  label: string;
-  description: string;
-  shortDescription: string;
-  cvDescription: string;
-  slug: string;
-  locale: Locale;
+export type ProjectListI18n = I18nSlug & {
+  shortDescription?: string | null;
 };
 
-export type ProjectForm = {
-  id?: number;
-  creationDate: string;
-  isHidden: boolean;
-  status: number;
-  company?: number;
-  school?: number;
-  curriculum?: number;
-  i18n: ProjectI18nForm[];
-  tag?: number[];
-  skill?: number[];
-  technology?: number[];
-  picture?: number[];
-  link?: number[];
+export type ProjectDetailsI18n = I18nSlug & {
+  description?: string | null;
 };
 
-export type ProjectI18nForm = {
-  id?: number;
-  label: string;
-  description: string;
-  shortDescription: string;
-  cvDescription: string;
-  slug: string;
-  locale: number;
+export type ProjectCvI18n = I18nSlug & {
+  cvDescription?: string | null;
 };
+
+export type ProjectList = ProjectBase & {
+  i18n: ProjectListI18n | EmptyI18n;
+  hasCaseStudy: boolean;
+};
+
+export type ProjectDetails = ProjectBase & {
+  i18n: ProjectDetailsI18n | EmptyI18n;
+  caseStudy: CaseStudy | null;
+  alternates: Alternate[];
+};
+
+export type ProjectCv = ProjectBase & {
+  i18n: ProjectCvI18n | EmptyI18n;
+};
+
+export type ProjectCardI18n = ProjectListI18n | ProjectCvI18n;
+
+export type ProjectCard = ProjectList | ProjectCv;

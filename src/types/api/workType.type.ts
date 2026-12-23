@@ -1,26 +1,9 @@
-import { Curriculum } from './curriculum.type';
-import { Locale } from './locale.type';
+import { EmptyI18n, I18n } from './i18n.type';
 
 export type WorkType = {
   id: number;
-  i18n: WorkTypeI18n[];
-  curriculum: Curriculum | null;
+  i18n: I18n | EmptyI18n;
+  curriculum: number | null;
 };
 
-export type WorkTypeI18n = {
-  id: number;
-  label: string;
-  locale: Locale;
-};
-
-export type WorkTypeForm = {
-  id?: number;
-  i18n: WorkTypeI18nForm[];
-  curriculum?: number;
-};
-
-export type WorkTypeI18nForm = {
-  id?: number;
-  label: string;
-  locale: number;
-};
+export type WorkTypeI18n = I18n;

@@ -17,7 +17,7 @@ import { useI18n } from '@/i18n/i18nContext';
 import { Curriculum } from '@/types/api/curriculum.type';
 import { Education } from '@/types/api/education.type';
 import { Experience } from '@/types/api/experience.type';
-import { Project } from '@/types/api/project.type';
+import { ProjectCv } from '@/types/api/project.type';
 import { useMemo, useRef, useState } from 'react';
 import './style.css';
 
@@ -206,7 +206,7 @@ export default function Resume({ curriculum: data, hasError }: ResumeProps) {
               )}
             </h2>
             {data.project &&
-              data.project.map((project: Project) => (
+              data.project.map((project: ProjectCv) => (
                 <Card
                   key={project.id}
                   className={`${className}-project clickable`}

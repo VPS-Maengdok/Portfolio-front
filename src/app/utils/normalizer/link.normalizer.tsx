@@ -22,7 +22,7 @@ export const normalizeLinks = (links: Link[], className: string) => {
             />
             {normalizeTranslations<LinkI18n>(link.i18n).map((i18n) => (
               <div
-                key={`${className}-${link.id}-${i18n.locale.id}`}
+                key={`${className}-${link.id}-${i18n.locale}`}
                 className={`${className}-link`}
               >
                 <p>{i18n.label}</p>

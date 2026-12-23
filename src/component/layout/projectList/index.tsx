@@ -6,12 +6,12 @@ import { normalizeTitle } from '@/app/utils/normalizer/title.normalizer';
 import { useVisibilityObserver } from '@/app/utils/observer/visibility.observer';
 import Card from '@/component/ui/card';
 import { useI18n } from '@/i18n/i18nContext';
-import { Project } from '@/types/api/project.type';
+import { ProjectList as ProjectListItem } from '@/types/api/project.type';
 import { useRef, useState } from 'react';
 import './style.css';
 
 type ProjectListProps = {
-  projects: Project[] | null;
+  projects: ProjectListItem[] | null;
   hasError?: boolean;
 };
 
@@ -47,7 +47,7 @@ export default function ProjectList({ projects, hasError }: ProjectListProps) {
     <div className={`${className}`}>
       <h1>{normalizeTitle(t, 'projects.title')}</h1>
       <div className={`${className}-container`} ref={projectContainerRef}>
-        {projects.map((project: Project) => (
+        {projects.map((project: ProjectListItem) => (
           <Card
             key={project.id}
             className={`${className}-project clickable`}

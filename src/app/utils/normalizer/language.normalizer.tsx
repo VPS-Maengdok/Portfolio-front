@@ -15,7 +15,7 @@ export const normalizeLanguages = (
         >
           {normalizeTranslations<LanguageI18n>(language.i18n).map((i18n) => (
             <div
-              key={`${className}-${language.id}-${i18n.locale.id}`}
+              key={`${className}-${language.id}-${i18n.locale}`}
               className={`${className}-label`}
             >
               <Icon

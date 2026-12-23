@@ -8,7 +8,7 @@ import { useI18n } from '@/i18n/i18nContext';
 import { Link as LocaleLink } from '@/i18n/navigation';
 import { Country } from '@/types/api/country.type';
 import { Link, LinkI18n } from '@/types/api/link.type';
-import { Project, ProjectI18n } from '@/types/api/project.type';
+import { ProjectDetails as ProjectDetailsData, ProjectDetailsI18n } from '@/types/api/project.type';
 import { Skill, SkillI18n } from '@/types/api/skill.type';
 import { StatusI18n } from '@/types/api/status.type';
 import { Tag, TagI18n } from '@/types/api/tag.type';
@@ -17,7 +17,7 @@ import { useEffect, useRef, useState } from 'react';
 import './style.css';
 
 type ProjectDetailsProps = {
-  project: Project | null;
+  project: ProjectDetailsData | null;
   hasError?: boolean;
 };
 
@@ -26,8 +26,8 @@ type UrlHolder = {
   repositoryUrl?: string | null;
 };
 
-const getCountryLabel = (country: Country): string =>
-  country.i18n[0]?.label ?? '';
+const getCountryLabel = (country: Country | null): string =>
+  normalizeTranslations(country?.i18n)[0]?.label ?? '';
 
 export default function ProjectDetails({
   project: data,
@@ -57,7 +57,7 @@ export default function ProjectDetails({
     return () => observer.disconnect();
   }, [data]);
 
-  const projectI18n: ProjectI18n | null = !data
+  const projectI18n: ProjectDetailsI18n | null = !data
     ? null
     : Array.isArray(data.i18n)
     ? data.i18n[0] ?? null
@@ -137,7 +137,7 @@ export default function ProjectDetails({
             {data.tag?.flatMap((tag: Tag) =>
               normalizeTranslations<TagI18n>(tag.i18n).map((tagI18n) => (
                 <div
-                  key={`${tag.id}-${tagI18n.locale.id}`}
+                  key={`${tag.id}-${tagI18n.locale}`}
                   className="project-tag"
                 >
                   <p>{tagI18n.label}</p>
@@ -162,7 +162,7 @@ export default function ProjectDetails({
               {projectI18n.label}
               {data.status && statusI18n && (
                 <sup
-                  key={`${data.status.id}-${statusI18n.locale.id}`}
+                  key={`${data.status.id}-${statusI18n.locale}`}
                   className="project-status"
                 >
                   {statusI18n.label}
@@ -214,7 +214,7 @@ export default function ProjectDetails({
               {flatSkill.map(
                 (skillI18n: SkillI18n & { skillId: number }, index: number) => (
                   <div
-                    key={`${skillI18n.skillId}-${skillI18n.locale.id}`}
+                    key={`${skillI18n.skillId}-${skillI18n.locale}`}
                     className="project-skill"
                   >
                     <p>
@@ -231,7 +231,7 @@ export default function ProjectDetails({
             {data.link?.flatMap((link: Link) =>
               normalizeTranslations<LinkI18n>(link.i18n).map((linkI18n) => (
                 <a
-                  key={`${link.id}-${linkI18n.locale.id}`}
+                  key={`${link.id}-${linkI18n.locale}`}
                   className="project-link"
                   href={getLinkHref(link)}
                   target="_blank"
