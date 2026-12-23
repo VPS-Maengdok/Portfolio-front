@@ -5,6 +5,7 @@ import Button from '@/component/ui/button';
 import Container from '@/component/ui/container';
 import Icon, { isIconName } from '@/component/ui/icon';
 import Illustration from '@/component/ui/illustration';
+import Watermark from '@/component/ui/watermark';
 import { Curriculum } from '@/types/api/curriculum.type';
 import { getTranslations } from 'next-intl/server';
 
@@ -32,12 +33,7 @@ export default async function Hero({ locale, curriculum }: HeroProps) {
       aria-labelledby="home-hero-title"
       className="relative overflow-hidden py-12 md:py-24"
     >
-      <span
-        aria-hidden="true"
-        lang="ko"
-        data-glyph={t('watermark')}
-        className="watermark"
-      />
+      <Watermark glyph={t('watermark')} />
       <Container className="relative grid items-center gap-10 md:grid-cols-[1.15fr_0.85fr] md:gap-12">
         <div className="flex flex-col gap-6">
           {place ? (
