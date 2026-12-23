@@ -28,9 +28,11 @@ export default async function FeaturedProjects({
   });
 
   const featured = [...(projects ?? [])]
-    .sort((a, b) =>
-      (b.creationDate ?? '').localeCompare(a.creationDate ?? ''),
-    )
+    .sort((a, b) => {
+      const first = a.creationDate ?? '';
+      const second = b.creationDate ?? '';
+      return second > first ? 1 : second < first ? -1 : 0;
+    })
     .slice(0, FEATURED_COUNT);
 
   return (
