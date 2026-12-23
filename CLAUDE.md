@@ -18,7 +18,7 @@ Import alias: `@/*` maps to `src/*`.
 
 All public pages live under `src/app/[locale]/`:
 
-- `/[locale]`: home and introduction
+- `/[locale]`: home (hero, about, passions, positioning, featured projects)
 - `/[locale]/projects`: project list
 - `/[locale]/projects/[slug]`: project details
 - `/[locale]/resume`: resume

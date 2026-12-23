@@ -1,5 +1,7 @@
-import Introduction from '@/component/layout/introduction';
+import Home from '@/component/layout/home';
 import { localizedAlternates } from '@/lib/seo';
+import { getFirstCurriculum } from '@/service/api/curriculum.api';
+import { getProjects } from '@/service/api/project.api';
 import type { Metadata } from 'next';
 
 export async function generateMetadata({
@@ -11,6 +13,22 @@ export async function generateMetadata({
   return { alternates: localizedAlternates(locale, '/') };
 }
 
-export default function Home() {
-  return <Introduction />;
+export default async function HomePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const [curriculum, projects] = await Promise.all([
+    getFirstCurriculum(locale),
+    getProjects(locale),
+  ]);
+
+  return (
+    <Home
+      locale={locale}
+      curriculum={curriculum.data}
+      projects={projects.data}
+    />
+  );
 }
