@@ -10,19 +10,6 @@ export type ApiEnvelope<T> = {
   data: T;
 };
 
-export type Violation = {
-  path: string;
-  msg: string;
-  key?: string;
-};
-
-export type ErrorData = never[] | { violations: Violation[] };
-
-export type ErrorEnvelope = {
-  request: ApiRequest & { key: string };
-  data: ErrorData;
-};
-
 export const API_ERROR_KEYS = [
   'error.internal',
   'error.bad_request',

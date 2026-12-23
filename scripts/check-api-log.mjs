@@ -19,8 +19,10 @@ check(
   /debugMessageOf\(envelope, process\.env\.NODE_ENV === 'development'\)/.test(apiClient),
   'apiClient does not gate the API message on NODE_ENV development',
 );
+const detailedFailures = [...apiClient.matchAll(/new ApiFailure\(\s*'(http|envelope)'[\s\S]*?\}\);/g)];
+check(detailedFailures.length >= 2, 'apiClient must build both http and envelope failures');
 check(
-  (apiClient.match(/detail: detailOf\(/g) || []).length === 2,
+  detailedFailures.every((match) => match[0].includes('detailOf(')),
   'apiClient must read the message for both http and envelope failures',
 );
 check(/message: failure\.detail/.test(apiClient), 'logFailure does not write the message field');
@@ -39,7 +41,12 @@ for (const locale of ['fr', 'en', 'ko']) {
     );
   }
 }
-check(!/\bmsg\b/.test(fs.readFileSync('src/service/serverApi.ts', 'utf8')), 'serverApi must not read request.msg');
+for (const file of ['serverApi', 'browserApi']) {
+  check(
+    !/\bmsg\b/.test(fs.readFileSync(`src/service/${file}.ts`, 'utf8')),
+    `${file} must not read request.msg`,
+  );
+}
 
 if (errors.length) {
   console.error(errors.map((message) => `- ${message}`).join('\n'));

@@ -1,4 +1,5 @@
 import { debugMessageOf } from '@/lib/apiLog.mjs';
+import { ApiEnvelope } from '@/types/api/envelope.type';
 import {
   ApiErrorMessageKey,
   ApiFailureKind,
@@ -29,10 +30,7 @@ export type ApiGetOptions = {
   expectNotFound?: boolean;
 };
 
-type ApiEnvelope = {
-  request?: { result?: string; code?: number; msg?: string; key?: string };
-  data?: unknown;
-};
+type WireEnvelope = Partial<ApiEnvelope<unknown>>;
 
 type FailureDetails = {
   status?: number;
@@ -66,12 +64,12 @@ export class ApiFailure extends Error {
   }
 }
 
-const keyOf = (envelope: ApiEnvelope | null): string | undefined => {
+const keyOf = (envelope: WireEnvelope | null): string | undefined => {
   const key = envelope?.request?.key;
   return typeof key === 'string' ? key : undefined;
 };
 
-const detailOf = (envelope: ApiEnvelope | null): string | undefined =>
+const detailOf = (envelope: WireEnvelope | null): string | undefined =>
   debugMessageOf(envelope, process.env.NODE_ENV === 'development');
 
 const isTimeout = (error: unknown): boolean =>
@@ -95,9 +93,9 @@ const matchesShape = (value: unknown, expect: ExpectedShape): boolean =>
     ? Array.isArray(value)
     : typeof value === 'object' && value !== null && !Array.isArray(value);
 
-async function readEnvelope(response: Response): Promise<ApiEnvelope> {
+async function readEnvelope(response: Response): Promise<WireEnvelope> {
   try {
-    return (await response.json()) as ApiEnvelope;
+    return (await response.json()) as WireEnvelope;
   } catch (error) {
     if (isTimeout(error)) {
       throw new ApiFailure('timeout', 'Request timed out', {
@@ -198,7 +196,6 @@ export const logFailure = (
   );
 };
 
-
 export const buildApiUrl = (
   base: string,
   path: string,
@@ -230,6 +227,6 @@ export const failureResult = <T>(
     data: null,
     error: failure.message,
     status: failure.status ?? null,
-    key: apiErrorMessageKey(failure.kind, failure.key),
+    key: apiErrorMessageKey(failure.kind, failure.key, failure.status),
   };
 };
