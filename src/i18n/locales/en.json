@@ -319,5 +319,20 @@
       "text": "The requested page does not exist or has been moved.",
       "goHome": "Back to the home page"
     }
+  },
+  "apiErrors": {
+    "internal": "Something went wrong on our side. Please try again later.",
+    "badRequest": "The request is not valid.",
+    "unauthorized": "Authentication required.",
+    "forbidden": "Access denied.",
+    "notFound": "The requested resource does not exist.",
+    "methodNotAllowed": "This action is not allowed.",
+    "conflict": "The request conflicts with the current state of the data.",
+    "validationFailed": "The submitted information is not valid.",
+    "tooManyRequests": "Too many requests, please try again in a moment.",
+    "network": "Unable to reach the server. Check your connection.",
+    "timeout": "The server is taking too long to respond. Please try again later.",
+    "invalidResponse": "The server response was unexpected. Please try again later.",
+    "unknown": "An unexpected error occurred. Please try again later."
   }
 }

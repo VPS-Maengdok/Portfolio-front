@@ -319,5 +319,20 @@
       "text": "La page demandée n'existe pas ou a été déplacée.",
       "goHome": "Retour à l'accueil"
     }
+  },
+  "apiErrors": {
+    "internal": "Une erreur est survenue de notre côté. Réessayez plus tard.",
+    "badRequest": "La demande n'est pas valide.",
+    "unauthorized": "Authentification requise.",
+    "forbidden": "Accès refusé.",
+    "notFound": "La ressource demandée n'existe pas.",
+    "methodNotAllowed": "Cette action n'est pas autorisée.",
+    "conflict": "La demande entre en conflit avec l'état actuel des données.",
+    "validationFailed": "Les informations envoyées ne sont pas valides.",
+    "tooManyRequests": "Trop de demandes, réessayez dans un instant.",
+    "network": "Impossible de joindre le serveur. Vérifiez votre connexion.",
+    "timeout": "Le serveur met trop de temps à répondre. Réessayez plus tard.",
+    "invalidResponse": "La réponse du serveur est inattendue. Réessayez plus tard.",
+    "unknown": "Une erreur inattendue est survenue. Réessayez plus tard."
   }
 }
