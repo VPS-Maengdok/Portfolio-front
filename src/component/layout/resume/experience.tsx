@@ -59,6 +59,7 @@ export default async function ResumeExperience({
               <Chips
                 label={t('technologiesLabel')}
                 items={item.technology.map((technology) => ({
+                  icon: technology.icon,
                   id: String(technology.id),
                   label: technology.label ?? '',
                 }))}
