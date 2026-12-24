@@ -29,7 +29,7 @@ export default async function Resume({
     return (
       <Container
         as="section"
-        size="prose"
+        size="document"
         className="flex flex-col items-start gap-4 py-12 md:py-24"
       >
         <h1 className="font-display text-heading-1">{t('title')}</h1>
@@ -50,7 +50,7 @@ export default async function Resume({
   }
 
   return (
-    <Container as="article" size="prose" className="py-12 md:py-24">
+    <Container as="article" size="document" className="py-12 md:py-24">
       <ResumeHeader locale={locale} curriculum={curriculum} />
       <ResumeProfile locale={locale} />
       <ResumeExperience locale={locale} items={curriculum.experience} />

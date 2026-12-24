@@ -2,12 +2,16 @@ import type { ElementType, ReactNode } from 'react';
 
 type ContainerProps = {
   as?: ElementType;
-  size?: 'page' | 'prose';
+  size?: 'page' | 'prose' | 'document';
   className?: string;
   children: ReactNode;
 };
 
-const sizes = { page: 'max-w-page', prose: 'max-w-prose' } as const;
+const sizes = {
+  page: 'max-w-page',
+  prose: 'max-w-prose',
+  document: 'max-w-document',
+} as const;
 
 export default function Container({
   as: Tag = 'div',
