@@ -16,11 +16,11 @@
     "check": "npm run lint && npm run check:i18n && npm run check:conventions && npm run check:contrast && npm run check:fonts && npm run check:security && npm run check:api-log"
   },
   "dependencies": {
-    "@tanstack/react-form": "^1.26.0",
-    "next": "16.5.1",
-    "next-intl": "^4.17.1",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "@tanstack/react-form": "^1.33.6",
+    "next": "16.5.3",
+    "next-intl": "^4.17.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
@@ -30,7 +30,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.5.1",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
