@@ -15,15 +15,19 @@ export default async function ResumeProjects({
 }: ResumeProjectsProps) {
   const t = await getTranslations({ locale, namespace: 'resume' });
 
-  if (items.length === 0) return null;
+  const entries = items.flatMap((project) => {
+    const i18n = normalizeTranslations<ProjectCvI18n>(project.i18n)[0];
+    return i18n?.label ? [{ project, i18n }] : [];
+  });
+
+  if (entries.length === 0) return null;
 
   return (
     <ResumeSection id="featured" title={t('featured')}>
       <ol>
-        {items.map((project) => {
-          const i18n = normalizeTranslations<ProjectCvI18n>(project.i18n)[0];
+        {entries.map(({ project, i18n }) => {
           const year = project.creationDate?.slice(0, 4);
-          const href = `/projects/${encodeURIComponent(i18n?.slug || String(project.id))}`;
+          const href = `/projects/${encodeURIComponent(i18n.slug || String(project.id))}`;
 
           return (
             <li
@@ -31,12 +35,12 @@ export default async function ResumeProjects({
               className="flex flex-col gap-2 border-t border-border py-4 last:border-b"
             >
               <h3 className="font-display text-heading-3">
-                {i18n?.label}
+                {i18n.label}
                 {year ? (
                   <span className="font-sans text-fg-muted">{` · ${year}`}</span>
                 ) : null}
               </h3>
-              {i18n?.cvDescription ? (
+              {i18n.cvDescription ? (
                 <p className="max-w-prose whitespace-pre-line text-fg-muted">
                   {i18n.cvDescription}
                 </p>
