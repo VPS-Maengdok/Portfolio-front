@@ -1,9 +1,8 @@
 import { normalizeTranslations } from '@/app/utils/normalizer/translation.normalizer';
 import { safeHref } from '@/app/utils/url/safeHref.mjs';
-import Badge from '@/component/ui/badge';
-import Icon, { isIconName } from '@/component/ui/icon';
 import { Curriculum } from '@/types/api/curriculum.type';
 import { getTranslations } from 'next-intl/server';
+import Pill from './pill';
 
 type ResumeHeaderProps = {
   locale: string;
@@ -28,39 +27,38 @@ export default async function ResumeHeader({
   const links = curriculum.link.filter((link) => safeHref(link.url));
 
   return (
-    <header className="flex flex-col gap-4">
+    <header>
       {place ? (
-        <p className="text-eyebrow font-medium uppercase tracking-label text-support">
+        <p className="mb-4 text-eyebrow font-medium uppercase tracking-label text-highlight">
           {place}
         </p>
       ) : null}
-      <h1 className="font-display text-display">{fullName}</h1>
-      <p className="font-display text-heading-3 italic text-highlight [&:lang(ko)]:not-italic">
+      <h1 className="mb-[0.4rem] mt-[0.2rem] font-display text-[length:clamp(2.6rem,6vw,4.4rem)] font-medium leading-[1.1] [&:lang(ko)]:leading-[1.3] print:text-[26pt]">
+        {fullName}
+      </h1>
+      <p className="mb-4 font-display text-[1.5rem] font-medium italic leading-normal text-highlight [&:lang(ko)]:not-italic print:text-[13pt]">
         {jobTitle}
       </p>
-      <div>
-        <Badge tone="support">{shell('availability.label')}</Badge>
-      </div>
+      <p className="mb-4 mt-[1.4rem] flex flex-wrap gap-2">
+        <Pill tone="on">{shell('availability.label')}</Pill>
+      </p>
       {links.length > 0 ? (
-        <ul aria-label={t('links')} className="flex flex-wrap gap-x-6 gap-y-1">
-          {links.map((link) => {
-            const label = normalizeTranslations(link.i18n)[0]?.label;
-            return (
-              <li key={link.id}>
-                <a
-                  href={safeHref(link.url)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 text-fg underline decoration-highlight underline-offset-4 hover:text-accent"
-                >
-                  {isIconName(link.icon) ? (
-                    <Icon name={link.icon} size={20} />
-                  ) : null}
-                  {label}
-                </a>
-              </li>
-            );
-          })}
+        <ul
+          aria-label={t('links')}
+          className="mt-[1.2rem] flex flex-wrap gap-[1.2rem]"
+        >
+          {links.map((link) => (
+            <li key={link.id}>
+              <a
+                href={safeHref(link.url)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-fg underline decoration-highlight underline-offset-4"
+              >
+                {normalizeTranslations(link.i18n)[0]?.label}
+              </a>
+            </li>
+          ))}
         </ul>
       ) : null}
     </header>

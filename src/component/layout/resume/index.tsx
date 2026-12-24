@@ -50,7 +50,7 @@ export default async function Resume({
   }
 
   return (
-    <Container as="article" size="document" className="py-12 md:py-24">
+    <Container as="article" size="document" className="py-[clamp(2.5rem,6vw,5rem)]">
       <ResumeHeader locale={locale} curriculum={curriculum} />
       <ResumeProfile locale={locale} />
       <ResumeExperience locale={locale} items={curriculum.experience} />

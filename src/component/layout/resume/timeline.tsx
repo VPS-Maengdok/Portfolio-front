@@ -5,9 +5,7 @@ type TimelineProps = {
 };
 
 export function Timeline({ children }: TimelineProps) {
-  return (
-    <ol className="flex flex-col border-l border-highlight pl-6">{children}</ol>
-  );
+  return <ol className="border-l border-highlight pl-[1.4rem]">{children}</ol>;
 }
 
 type TimelineItemProps = {
@@ -26,20 +24,24 @@ export function TimelineItem({
   children,
 }: TimelineItemProps) {
   return (
-    <li className="relative flex flex-col gap-2 pb-8 last:pb-0">
+    <li className="relative pb-8 print:break-inside-avoid print:pb-[8pt]">
       <span
         aria-hidden="true"
-        className="absolute -left-7 top-2 size-2 rotate-45 border border-highlight bg-canvas"
+        className="absolute left-[calc(-1.4rem-4px)] top-2 size-[7px] rotate-45 border border-highlight bg-canvas"
       />
       {period ? (
-        <p className="text-eyebrow uppercase tracking-label text-fg-muted">
+        <time className="block text-[0.8rem] tracking-[0.06em] text-fg-muted">
           {period}
-        </p>
+        </time>
       ) : null}
-      <h3 className="font-display text-heading-3">{title}</h3>
-      {organisation ? <p className="text-highlight">{organisation}</p> : null}
+      <h3 className="block font-display text-[1.35rem] font-medium leading-normal">
+        {title}
+      </h3>
+      {organisation ? (
+        <span className="text-[0.9rem] text-highlight">{organisation}</span>
+      ) : null}
       {description ? (
-        <p className="max-w-prose whitespace-pre-line text-fg-muted">
+        <p className="my-[0.4rem] whitespace-pre-line text-fg-muted">
           {description}
         </p>
       ) : null}

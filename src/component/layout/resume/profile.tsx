@@ -11,7 +11,9 @@ export default async function ResumeProfile({ locale }: ResumeProfileProps) {
 
   return (
     <ResumeSection id="profile" title={t('profile')}>
-      <p className="text-lead">{about('intro')}</p>
+      <p className="max-w-[58ch] text-[1.12rem] text-fg-muted">
+        {about('intro')}
+      </p>
     </ResumeSection>
   );
 }

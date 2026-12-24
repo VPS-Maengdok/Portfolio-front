@@ -14,9 +14,17 @@ export default function ResumeSection({
 }: ResumeSectionProps) {
   return (
     <>
-      <Rule className="my-10" />
-      <section aria-labelledby={`resume-${id}-title`} className="flex flex-col gap-6">
-        <h2 id={`resume-${id}-title`} className="font-display text-heading-2">
+      <div className="my-10">
+        <Rule />
+      </div>
+      <section
+        aria-labelledby={`resume-${id}-title`}
+        className="relative print:pb-[10pt]"
+      >
+        <h2
+          id={`resume-${id}-title`}
+          className="mb-[1.2rem] font-display text-[1.9rem] font-medium leading-[1.1] [&:lang(ko)]:leading-[1.3] print:border-b-[0.5pt] print:border-border print:text-[15pt] print:break-after-avoid"
+        >
           {title}
         </h2>
         {children}

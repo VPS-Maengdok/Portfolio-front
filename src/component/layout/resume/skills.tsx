@@ -17,14 +17,18 @@ export default async function ResumeSkills({
 
   const skills = curriculum.skill.flatMap((skill) =>
     normalizeTranslations(skill.i18n).flatMap((i18n) =>
-      i18n.label
-        ? [{ id: `${skill.id}-${i18n.locale}`, label: i18n.label }]
-        : [],
+      i18n.label ? [i18n.label] : [],
     ),
   );
   const technologies = curriculum.technology.flatMap((technology) =>
     technology.label
-      ? [{ id: String(technology.id), label: technology.label }]
+      ? [
+          {
+            id: String(technology.id),
+            label: technology.label,
+            icon: technology.icon,
+          },
+        ]
       : [],
   );
 
@@ -32,7 +36,7 @@ export default async function ResumeSkills({
     <>
       {skills.length > 0 ? (
         <ResumeSection id="skills" title={t('skills')}>
-          <Chips label={t('skills')} items={skills} />
+          <p className="text-fg-muted">{skills.join(' · ')}</p>
         </ResumeSection>
       ) : null}
       {technologies.length > 0 ? (

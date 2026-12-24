@@ -8,6 +8,9 @@ type ResumeLanguagesProps = {
   curriculum: Curriculum;
 };
 
+const termClass =
+  'text-[0.75rem] font-medium uppercase tracking-[0.18em] text-support [&:lang(ko)]:font-semibold';
+
 export default async function ResumeLanguages({
   locale,
   curriculum,
@@ -29,13 +32,11 @@ export default async function ResumeLanguages({
 
   return (
     <ResumeSection id="languages" title={t('languages')}>
-      <dl className="grid gap-4">
+      <dl className="mt-6 grid gap-4">
         {languages.length > 0 ? (
           <div>
-            <dt className="text-eyebrow font-medium uppercase tracking-label text-support">
-              {t('languages')}
-            </dt>
-            <dd>
+            <dt className={termClass}>{t('languages')}</dt>
+            <dd className="mt-[0.1rem]">
               {languages.map((language, index) => (
                 <span key={language.id}>
                   {index > 0 ? ' · ' : null}
@@ -50,10 +51,8 @@ export default async function ResumeLanguages({
         ) : null}
         {countries.length > 0 ? (
           <div>
-            <dt className="text-eyebrow font-medium uppercase tracking-label text-support">
-              {t('mobility')}
-            </dt>
-            <dd>{countries.join(', ')}</dd>
+            <dt className={termClass}>{t('mobility')}</dt>
+            <dd className="mt-[0.1rem]">{countries.join(', ')}</dd>
           </div>
         ) : null}
       </dl>
