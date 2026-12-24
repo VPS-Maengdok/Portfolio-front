@@ -2,6 +2,7 @@ import Button from '@/component/ui/button';
 import Container from '@/component/ui/container';
 import { ApiErrorMessageKey } from '@/lib/apiError';
 import { Curriculum } from '@/types/api/curriculum.type';
+import { Link } from '@/types/api/link.type';
 import { getTranslations } from 'next-intl/server';
 import ResumeEducation from './education';
 import ResumeExperience from './experience';
@@ -14,12 +15,16 @@ import ResumeProfile from './profile';
 type ResumeProps = {
   locale: string;
   curriculum: Curriculum | null;
+  links: Link[];
+  summaries: Record<number, string>;
   errorKey: ApiErrorMessageKey | null;
 };
 
 export default async function Resume({
   locale,
   curriculum,
+  links,
+  summaries,
   errorKey,
 }: ResumeProps) {
   if (!curriculum) {
@@ -51,13 +56,15 @@ export default async function Resume({
 
   return (
     <Container as="article" size="document" className="py-[clamp(2.5rem,6vw,5rem)]">
-      <ResumeHeader locale={locale} curriculum={curriculum} />
+      <ResumeHeader locale={locale} curriculum={curriculum} links={links} />
       <ResumeProfile locale={locale} />
       <ResumeExperience locale={locale} items={curriculum.experience} />
       <ResumeEducation locale={locale} items={curriculum.education} />
       <ResumeSkills locale={locale} curriculum={curriculum} />
       <ResumeLanguages locale={locale} curriculum={curriculum} />
-      <ResumeProjects locale={locale} items={curriculum.project} />
+      <ResumeProjects locale={locale} items={curriculum.project}
+        summaries={summaries}
+      />
     </Container>
   );
 }

@@ -1,17 +1,20 @@
 import { normalizeTranslations } from '@/app/utils/normalizer/translation.normalizer';
 import { safeHref } from '@/app/utils/url/safeHref.mjs';
 import { Curriculum } from '@/types/api/curriculum.type';
+import { Link } from '@/types/api/link.type';
 import { getTranslations } from 'next-intl/server';
 import Pill from './pill';
 
 type ResumeHeaderProps = {
   locale: string;
   curriculum: Curriculum;
+  links: Link[];
 };
 
 export default async function ResumeHeader({
   locale,
   curriculum,
+  links,
 }: ResumeHeaderProps) {
   const t = await getTranslations({ locale, namespace: 'resume' });
   const shell = await getTranslations({ locale, namespace: 'shell' });
@@ -24,7 +27,6 @@ export default async function ResumeHeader({
     shell('brand.name');
   const country = normalizeTranslations(curriculum.location?.i18n)[0]?.label;
   const place = [curriculum.city, country].filter(Boolean).join(', ');
-  const links = curriculum.link.filter((link) => safeHref(link.url));
 
   return (
     <header>
