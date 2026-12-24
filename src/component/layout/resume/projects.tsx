@@ -7,11 +7,13 @@ import ResumeSection from './section';
 type ResumeProjectsProps = {
   locale: string;
   items: ProjectCv[];
+  summaries?: Record<number, string>;
 };
 
 export default async function ResumeProjects({
   locale,
   items,
+  summaries = {},
 }: ResumeProjectsProps) {
   const t = await getTranslations({ locale, namespace: 'resume' });
 
@@ -28,26 +30,26 @@ export default async function ResumeProjects({
         {entries.map(({ project, i18n }) => {
           const year = project.creationDate?.slice(0, 4);
           const href = `/projects/${encodeURIComponent(i18n.slug || String(project.id))}`;
+          const summary = summaries[project.id];
 
           return (
             <li
               key={project.id}
-              className="flex flex-col gap-2 border-t border-border py-4 last:border-b"
+              className="border-t border-border py-4 last:border-b print:break-inside-avoid"
             >
-              <h3 className="font-display text-heading-3">
-                {i18n.label}
+              <h3 className="font-sans text-[length:var(--text-body)] font-normal leading-[1.7]">
+                <TextLink href={href}>
+                  <span className="font-display text-[1.35rem] font-medium leading-normal">
+                    {i18n.label}
+                  </span>
+                </TextLink>
                 {year ? (
-                  <span className="font-sans text-fg-muted">{` · ${year}`}</span>
+                  <span className="text-fg-muted">{` · ${year}`}</span>
                 ) : null}
               </h3>
-              {i18n.cvDescription ? (
-                <p className="max-w-prose whitespace-pre-line text-fg-muted">
-                  {i18n.cvDescription}
-                </p>
+              {summary ? (
+                <p className="mt-[0.3rem] text-fg-muted">{summary}</p>
               ) : null}
-              <p>
-                <TextLink href={href}>{t('viewProject')}</TextLink>
-              </p>
             </li>
           );
         })}
