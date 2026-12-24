@@ -64,9 +64,8 @@ export default async function ResumeHeader({
           ))}
         </ul>
       ) : null}
-      <div className="mt-[1.4rem] flex flex-wrap items-center gap-4 print:hidden">
+      <div className="mt-[1.4rem] print:hidden">
         <PrintButton label={t('print')} />
-        <span className="text-[0.85rem] text-fg-muted">{t('printHint')}</span>
       </div>
     </header>
   );

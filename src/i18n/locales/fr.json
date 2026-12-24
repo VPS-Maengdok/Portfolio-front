@@ -40,8 +40,7 @@
       "title": "CV momentanément indisponible",
       "retry": "Réessayer"
     },
-    "print": "Imprimer ce CV",
-    "printHint": "Le CV s'imprime proprement depuis le navigateur."
+    "print": "Imprimer ce CV"
   },
   "a11y": {
     "skipToContent": "Aller au contenu",

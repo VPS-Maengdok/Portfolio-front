@@ -40,8 +40,7 @@
       "title": "Resume temporarily unavailable",
       "retry": "Try again"
     },
-    "print": "Print this resume",
-    "printHint": "The resume prints cleanly from the browser."
+    "print": "Print this resume"
   },
   "a11y": {
     "skipToContent": "Skip to content",
