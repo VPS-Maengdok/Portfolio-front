@@ -35,12 +35,13 @@
     "featured": "Selected projects",
     "ongoing": "Ongoing",
     "hiddenCompany": "Undisclosed company",
-    "viewProject": "View the project",
     "technologiesLabel": "Technologies used",
     "unavailable": {
       "title": "Resume temporarily unavailable",
       "retry": "Try again"
-    }
+    },
+    "print": "Print this resume",
+    "printHint": "The resume prints cleanly from the browser."
   },
   "a11y": {
     "skipToContent": "Skip to content",

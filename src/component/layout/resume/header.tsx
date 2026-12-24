@@ -4,6 +4,7 @@ import { Curriculum } from '@/types/api/curriculum.type';
 import { Link } from '@/types/api/link.type';
 import { getTranslations } from 'next-intl/server';
 import Pill from './pill';
+import PrintButton from './printButton';
 
 type ResumeHeaderProps = {
   locale: string;
@@ -63,6 +64,10 @@ export default async function ResumeHeader({
           ))}
         </ul>
       ) : null}
+      <div className="mt-[1.4rem] flex flex-wrap items-center gap-4 print:hidden">
+        <PrintButton label={t('print')} />
+        <span className="text-[0.85rem] text-fg-muted">{t('printHint')}</span>
+      </div>
     </header>
   );
 }

@@ -35,12 +35,13 @@
     "featured": "주요 프로젝트",
     "ongoing": "재직 중",
     "hiddenCompany": "비공개 회사",
-    "viewProject": "프로젝트 보기",
     "technologiesLabel": "사용한 기술",
     "unavailable": {
       "title": "이력서를 일시적으로 볼 수 없습니다",
       "retry": "다시 시도"
-    }
+    },
+    "print": "이력서 인쇄",
+    "printHint": "이력서는 브라우저에서 깔끔하게 인쇄됩니다."
   },
   "a11y": {
     "skipToContent": "본문으로 건너뛰기",

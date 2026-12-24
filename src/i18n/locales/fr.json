@@ -35,12 +35,13 @@
     "featured": "Projets marquants",
     "ongoing": "En cours",
     "hiddenCompany": "Entreprise non communiquée",
-    "viewProject": "Voir le projet",
     "technologiesLabel": "Technologies utilisées",
     "unavailable": {
       "title": "CV momentanément indisponible",
       "retry": "Réessayer"
-    }
+    },
+    "print": "Imprimer ce CV",
+    "printHint": "Le CV s'imprime proprement depuis le navigateur."
   },
   "a11y": {
     "skipToContent": "Aller au contenu",
