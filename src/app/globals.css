@@ -95,3 +95,51 @@
     }
   }
 }
+
+@page {
+  size: A4;
+  margin: 16mm 14mm;
+}
+
+@media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+    --canvas: #fff !important;
+    --surface: #fff !important;
+    --surface-raised: #fff !important;
+    --fg: #1c1a17 !important;
+    --fg-muted: #4a453c !important;
+    --border: #cfc4ae !important;
+    --accent: #a62f1c !important;
+    --support: #2f6a56 !important;
+    --highlight: #7a5810 !important;
+  }
+
+  html {
+    font-size: 10pt;
+  }
+
+  body {
+    background: #fff;
+    color: #1c1a17;
+    line-height: 1.45;
+  }
+
+  .skip-link,
+  .shell > header,
+  .site-footer {
+    display: none !important;
+  }
+
+  a,
+  a:visited {
+    color: inherit;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}

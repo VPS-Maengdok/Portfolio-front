@@ -23,52 +23,24 @@
     "error": "Unable to fetch the data right now. Please try again later."
   },
   "resume": {
-    "title": "resume",
-    "mobileTitle": "resume",
-    "empty": "Looks like the translation is not ready yet... Please, change the language or come back later.",
-    "hasVisa": "Non-EU visa required",
-    "contract": {
-      "type": [
-        "Permanent remote role"
-      ],
-      "description": "Looking for:"
+    "title": "Resume",
+    "profile": "Profile",
+    "links": "Links",
+    "experience": "Experience",
+    "education": "Education",
+    "skills": "Skills",
+    "technologies": "Technologies",
+    "languages": "Languages",
+    "mobility": "Mobility",
+    "featured": "Selected projects",
+    "ongoing": "Ongoing",
+    "hiddenCompany": "Undisclosed company",
+    "technologiesLabel": "Technologies used",
+    "unavailable": {
+      "title": "Resume temporarily unavailable",
+      "retry": "Try again"
     },
-    "freelance": {
-      "true": "open to freelance"
-    },
-    "experience": {
-      "title": "workExperiences",
-      "actualWork": "Actual work",
-      "mobileTitle": "workExp"
-    },
-    "education": {
-      "title": "education"
-    },
-    "project": {
-      "title": "projects"
-    },
-    "technology": {
-      "title": "technologies"
-    },
-    "skill": {
-      "title": "skills"
-    },
-    "link": {
-      "title": "links"
-    },
-    "expectedCountry": {
-      "description": "Willing to work from:"
-    },
-    "visaAvailableFor": {
-      "description": "Visa available for:"
-    },
-    "language": {
-      "description": "Languages:"
-    },
-    "workType": {
-      "description": "Work mode:"
-    },
-    "error": "Unable to fetch the data right now. Please try again later."
+    "print": "Print this resume"
   },
   "a11y": {
     "skipToContent": "Skip to content",

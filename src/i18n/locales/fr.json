@@ -23,52 +23,24 @@
     "error": "Impossible de récupérer les données pour le moment. Réessayez plus tard."
   },
   "resume": {
-    "title": "curriculumVitae",
-    "mobileTitle": "cv",
-    "empty": "Il semblerait que la traduction ne soit pas encore prête... Passez sur une autre langue ou revenez plus tard.",
-    "hasVisa": "Visa hors EU requis",
-    "contract": {
-      "type": [
-        "CDI en télétravail"
-      ],
-      "description": "Recherche :"
+    "title": "CV",
+    "profile": "Profil",
+    "links": "Liens",
+    "experience": "Expériences",
+    "education": "Formations",
+    "skills": "Compétences",
+    "technologies": "Technologies",
+    "languages": "Langues",
+    "mobility": "Mobilité",
+    "featured": "Projets marquants",
+    "ongoing": "En cours",
+    "hiddenCompany": "Entreprise non communiquée",
+    "technologiesLabel": "Technologies utilisées",
+    "unavailable": {
+      "title": "CV momentanément indisponible",
+      "retry": "Réessayer"
     },
-    "freelance": {
-      "true": "ouvert au freelance"
-    },
-    "experience": {
-      "title": "experiencesProfessionnelles",
-      "mobileTitle": "expPro",
-      "actualWork": "Emploi actuel"
-    },
-    "education": {
-      "title": "diplômes"
-    },
-    "project": {
-      "title": "projets"
-    },
-    "technology": {
-      "title": "technologies"
-    },
-    "skill": {
-      "title": "skills"
-    },
-    "link": {
-      "title": "liens"
-    },
-    "expectedCountry": {
-      "description": "Mobilité :"
-    },
-    "visaAvailableFor": {
-      "description": "Visa disponible pour :"
-    },
-    "language": {
-      "description": "Langues :"
-    },
-    "workType": {
-      "description": "Mode de travail :"
-    },
-    "error": "Impossible de récupérer les données pour le moment. Réessayez plus tard."
+    "print": "Imprimer ce CV"
   },
   "a11y": {
     "skipToContent": "Aller au contenu",
