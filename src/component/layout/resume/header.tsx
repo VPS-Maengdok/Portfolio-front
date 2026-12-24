@@ -35,7 +35,7 @@ export default async function ResumeHeader({
         </p>
       ) : null}
       <h1 className="font-display text-display">{fullName}</h1>
-      <p className="font-display text-heading-3 italic text-highlight">
+      <p className="font-display text-heading-3 italic text-highlight [&:lang(ko)]:not-italic">
         {jobTitle}
       </p>
       <div>
