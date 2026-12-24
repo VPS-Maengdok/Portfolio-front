@@ -26,5 +26,11 @@ export default async function ResumePage({
 
   const result = await getFirstCurriculum(locale);
 
-  return <Resume curriculum={result.data} hasError={result.error !== null} />;
+  return (
+    <Resume
+      locale={locale}
+      curriculum={result.data}
+      errorKey={result.error === null ? null : result.key}
+    />
+  );
 }

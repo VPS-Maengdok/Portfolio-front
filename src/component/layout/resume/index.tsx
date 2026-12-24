@@ -1,268 +1,63 @@
-'use client';
-
-import { useIsMobileScreen } from '@/app/hooks/useIsMobileScreen';
-import { normalizeHeader } from '@/app/utils/normalizer/resumeHeader.normalizer';
-import { normalizeEducation } from '@/app/utils/normalizer/education.normalizer';
-import { normalizeExperience } from '@/app/utils/normalizer/experience.normalizer';
-import { normalizeProject } from '@/app/utils/normalizer/project.normalizer';
-import { normalizeSkills } from '@/app/utils/normalizer/skill.normalizer';
-import { normalizeTechnologies } from '@/app/utils/normalizer/technology.normalizer';
-import {
-  normalizeSubtitle,
-  normalizeTitle,
-} from '@/app/utils/normalizer/title.normalizer';
-import { useVisibilityObservers } from '@/app/utils/observer/visibility.observer';
-import Card from '@/component/ui/card';
-import { useI18n } from '@/i18n/i18nContext';
+import Button from '@/component/ui/button';
+import Container from '@/component/ui/container';
+import { ApiErrorMessageKey } from '@/lib/apiError';
 import { Curriculum } from '@/types/api/curriculum.type';
-import { Education } from '@/types/api/education.type';
-import { Experience } from '@/types/api/experience.type';
-import { ProjectCv } from '@/types/api/project.type';
-import { useMemo, useRef, useState } from 'react';
-import './style.css';
+import { getTranslations } from 'next-intl/server';
+import ResumeEducation from './education';
+import ResumeExperience from './experience';
+import ResumeHeader from './header';
+import ResumeLanguages from './languages';
+import ResumeProjects from './projects';
+import ResumeSkills from './skills';
+import ResumeProfile from './profile';
 
 type ResumeProps = {
+  locale: string;
   curriculum: Curriculum | null;
-  hasError?: boolean;
+  errorKey: ApiErrorMessageKey | null;
 };
 
-export default function Resume({ curriculum: data, hasError }: ResumeProps) {
-  const { locale, t, tList } = useI18n();
-  const [visibleHeaderIds, setVisibleHeaderIds] = useState<number[]>([]);
-  const [visibleExperienceIds, setVisibleExperienceIds] = useState<number[]>(
-    [],
-  );
-  const [visibleEducationIds, setVisibleEducationIds] = useState<number[]>([]);
-  const [visibleProjectIds, setVisibleProjectIds] = useState<number[]>([]);
-  const [visibleTechnologyIds, setVisibleTechnologyIds] = useState<number[]>(
-    [],
-  );
-  const [visibleSkillIds, setVisibleSkillIds] = useState<number[]>([]);
-  const headerContainerRef = useRef<HTMLDivElement>(null);
-  const experienceContainerRef = useRef<HTMLDivElement>(null);
-  const educationContainerRef = useRef<HTMLDivElement>(null);
-  const projectContainerRef = useRef<HTMLDivElement>(null);
-  const technologyContainerRef = useRef<HTMLDivElement>(null);
-  const skillContainerRef = useRef<HTMLDivElement>(null);
-  const className = 'resume';
-  const isMobileScreen = useIsMobileScreen();
+export default async function Resume({
+  locale,
+  curriculum,
+  errorKey,
+}: ResumeProps) {
+  if (!curriculum) {
+    const t = await getTranslations({ locale, namespace: 'resume' });
+    const errors = await getTranslations({ locale, namespace: 'apiErrors' });
 
-  const visibilityConfigs = useMemo(() => {
-    if (!data) {
-      return [];
-    }
-
-    return [
-      {
-        containerRef: headerContainerRef,
-        itemSelector: `.${className}-header-content`,
-        datasetKey: 'headerId',
-        setVisibleIds: setVisibleHeaderIds,
-        dependencies: [data],
-      },
-      {
-        containerRef: experienceContainerRef,
-        itemSelector: `.${className}-experience-content`,
-        datasetKey: 'experienceId',
-        setVisibleIds: setVisibleExperienceIds,
-        dependencies: [data?.experience?.length],
-      },
-      {
-        containerRef: educationContainerRef,
-        itemSelector: `.${className}-education-content`,
-        datasetKey: 'educationId',
-        setVisibleIds: setVisibleEducationIds,
-        dependencies: [data?.education?.length],
-      },
-      {
-        containerRef: projectContainerRef,
-        itemSelector: `.${className}-project-content`,
-        datasetKey: 'projectId',
-        setVisibleIds: setVisibleProjectIds,
-        dependencies: [data?.project?.length],
-      },
-      {
-        containerRef: technologyContainerRef,
-        itemSelector: `.${className}-technology-content`,
-        datasetKey: 'technologyId',
-        setVisibleIds: setVisibleTechnologyIds,
-        dependencies: [data?.technology?.length],
-      },
-      {
-        containerRef: skillContainerRef,
-        itemSelector: `.${className}-skill-content`,
-        datasetKey: 'skillId',
-        setVisibleIds: setVisibleSkillIds,
-        dependencies: [data?.skill?.length],
-      },
-    ];
-  }, [data]);
-
-  useVisibilityObservers(visibilityConfigs);
-
-  if (hasError || !data) {
     return (
-      <div className={`${className}`}>
-        <h1>{normalizeTitle(t, 'resume.title')}</h1>
-        <div className={`${className}-container is-loading`}>
-          <p role={hasError ? 'alert' : undefined}>
-            {t(hasError ? 'resume.error' : 'resume.empty')}
-          </p>
+      <Container
+        as="section"
+        size="prose"
+        className="flex flex-col items-start gap-4 py-12 md:py-24"
+      >
+        <h1 className="font-display text-heading-1">{t('title')}</h1>
+        <div
+          role="alert"
+          className="flex flex-col items-start gap-3 border border-border border-l-4 border-l-accent bg-surface-raised p-6"
+        >
+          <h2 className="font-display text-heading-3">
+            {t('unavailable.title')}
+          </h2>
+          <p>{errors(errorKey ?? 'unknown')}</p>
+          <Button href="/resume" variant="secondary">
+            {t('unavailable.retry')}
+          </Button>
         </div>
-      </div>
+      </Container>
     );
   }
 
   return (
-    <div className={`${className}`}>
-      <div className={`${className}-title`}>
-        <h1>
-          {normalizeTitle(
-            t,
-            isMobileScreen ? 'resume.mobileTitle' : 'resume.title',
-          )}
-        </h1>
-      </div>
-
-      <div className={`${className}-container`}>
-        <div>
-          <div className={`${className}-header`} ref={headerContainerRef}>
-            <Card
-              className={`${className}-header`}
-              normalizer={normalizeHeader(
-                data,
-                t,
-                tList,
-                `${className}-header`,
-              )}
-              visible={visibleHeaderIds}
-              visibleId={1}
-            />
-          </div>
-
-          <div
-            className={`${className}-experience`}
-            ref={experienceContainerRef}
-          >
-            <h2 className="resume-section-title">
-              {normalizeSubtitle(
-                t,
-                isMobileScreen ? 'resume.mobileTitle' : 'resume.title',
-                isMobileScreen
-                  ? 'resume.experience.mobileTitle'
-                  : 'resume.experience.title',
-              )}
-            </h2>
-            {data.experience &&
-              data.experience.map((experience: Experience) => (
-                <Card
-                  key={experience.id}
-                  className={`${className}-experience`}
-                  normalizer={normalizeExperience(
-                    experience,
-                    t,
-                    `${className}-experience`,
-                    isMobileScreen,
-                    locale,
-                  )}
-                  visible={visibleExperienceIds}
-                  visibleId={experience.id}
-                />
-              ))}
-          </div>
-
-          <div className={`${className}-education`} ref={educationContainerRef}>
-            <h2 className="resume-section-title">
-              {normalizeSubtitle(
-                t,
-                isMobileScreen ? 'resume.mobileTitle' : 'resume.title',
-                'resume.education.title',
-              )}
-            </h2>
-            {data.education &&
-              data.education.map((education: Education) => (
-                <Card
-                  key={education.id}
-                  className={`${className}-education`}
-                  normalizer={normalizeEducation(
-                    education,
-                    t,
-                    `${className}-education`,
-                    isMobileScreen,
-                    locale,
-                  )}
-                  visible={visibleEducationIds}
-                  visibleId={education.id}
-                />
-              ))}
-          </div>
-
-          <div className={`${className}-project`} ref={projectContainerRef}>
-            <h2 className="resume-section-title">
-              {normalizeSubtitle(
-                t,
-                isMobileScreen ? 'resume.mobileTitle' : 'resume.title',
-                'resume.project.title',
-              )}
-            </h2>
-            {data.project &&
-              data.project.map((project: ProjectCv) => (
-                <Card
-                  key={project.id}
-                  className={`${className}-project clickable`}
-                  normalizer={normalizeProject(
-                    project,
-                    t,
-                    `${className}-project`,
-                    true,
-                    isMobileScreen,
-                  )}
-                  visible={visibleProjectIds}
-                  visibleId={project.id}
-                />
-              ))}
-          </div>
-
-          <div
-            className={`${className}-technology`}
-            ref={technologyContainerRef}
-          >
-            <h2 className="resume-section-title">
-              {normalizeSubtitle(
-                t,
-                isMobileScreen ? 'resume.mobileTitle' : 'resume.title',
-                'resume.technology.title',
-              )}
-            </h2>
-            <Card
-              className={`${className}-technology`}
-              normalizer={normalizeTechnologies(
-                data.technology ?? [],
-                `${className}-technology`,
-              )}
-              visible={visibleTechnologyIds}
-            />
-          </div>
-
-          <div className={`${className}-skill`} ref={skillContainerRef}>
-            <h2 className="resume-section-title">
-              {normalizeSubtitle(
-                t,
-                isMobileScreen ? 'resume.mobileTitle' : 'resume.title',
-                'resume.skill.title',
-              )}
-            </h2>
-            <Card
-              className={`${className}-skill`}
-              normalizer={normalizeSkills(
-                data.skill ?? [],
-                `${className}-skill`,
-              )}
-              visible={visibleSkillIds}
-            />
-          </div>
-        </div>
-      </div>
-    </div>
+    <Container as="article" size="prose" className="py-12 md:py-24">
+      <ResumeHeader locale={locale} curriculum={curriculum} />
+      <ResumeProfile locale={locale} />
+      <ResumeExperience locale={locale} items={curriculum.experience} />
+      <ResumeEducation locale={locale} items={curriculum.education} />
+      <ResumeSkills locale={locale} curriculum={curriculum} />
+      <ResumeLanguages locale={locale} curriculum={curriculum} />
+      <ResumeProjects locale={locale} items={curriculum.project} />
+    </Container>
   );
 }
