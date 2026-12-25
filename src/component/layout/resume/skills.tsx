@@ -41,7 +41,16 @@ export default async function ResumeSkills({
                     {group.title ?? t('skills.other')}
                   </h3>
                 ) : null}
-                <p className="text-fg-muted">{group.skills.join(' · ')}</p>
+                <ul className="flex flex-wrap text-fg-muted">
+                  {group.skills.map((skill, index) => (
+                    <li
+                      key={`${group.key}-${index}-${skill}`}
+                      className="before:mx-[0.5em] before:content-['·'] first:before:content-none"
+                    >
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
