@@ -20,7 +20,15 @@
   },
   "projectDetails": {
     "empty": "Il semblerait que la traduction ne soit pas encore prête... Passez sur une autre langue ou revenez plus tard.",
-    "error": "Impossible de récupérer les données pour le moment. Réessayez plus tard."
+    "error": "Impossible de récupérer les données pour le moment. Réessayez plus tard.",
+    "caseStudy": "Étude de cas",
+    "problem": "Problème",
+    "solution": "Solution",
+    "result": "Résultat",
+    "role": "Rôle",
+    "duration": "Durée",
+    "weeks": "{count} semaines",
+    "weeksOne": "1 semaine"
   },
   "resume": {
     "title": "CV",

@@ -20,7 +20,15 @@
   },
   "projectDetails": {
     "empty": "Looks like the translation is not ready yet... Please, change the language or come back later.",
-    "error": "Unable to fetch the data right now. Please try again later."
+    "error": "Unable to fetch the data right now. Please try again later.",
+    "caseStudy": "Case study",
+    "problem": "Problem",
+    "solution": "Solution",
+    "result": "Result",
+    "role": "Role",
+    "duration": "Duration",
+    "weeks": "{count} weeks",
+    "weeksOne": "1 week"
   },
   "resume": {
     "title": "Resume",

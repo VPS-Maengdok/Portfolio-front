@@ -15,6 +15,7 @@ import { StatusI18n } from '@/types/api/status.type';
 import { Tag, TagI18n } from '@/types/api/tag.type';
 import { Technology } from '@/types/api/technology.type';
 import { useEffect, useRef, useState } from 'react';
+import CaseStudy from './caseStudy';
 import './style.css';
 
 type ProjectDetailsProps = {
@@ -210,6 +211,7 @@ export default function ProjectDetails({
               className="project-description flex flex-col gap-4"
             />
           </div>
+          <CaseStudy caseStudy={data.caseStudy ?? null} />
           <div className="project-skills-container">
             <h2>{t('common.skills')}</h2>
             <div className="project-skills">
