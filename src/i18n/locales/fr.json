@@ -36,7 +36,10 @@
     "links": "Liens",
     "experience": "Expériences",
     "education": "Formations",
-    "skills": "Compétences",
+    "skills": {
+      "title": "Compétences",
+      "other": "Autres"
+    },
     "technologies": "Technologies",
     "languages": "Langues",
     "mobility": "Mobilité",

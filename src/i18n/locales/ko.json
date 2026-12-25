@@ -36,7 +36,10 @@
     "links": "링크",
     "experience": "경력",
     "education": "학력",
-    "skills": "기술 영역",
+    "skills": {
+      "title": "기술 영역",
+      "other": "기타"
+    },
     "technologies": "기술 스택",
     "languages": "언어",
     "mobility": "희망 근무지",
