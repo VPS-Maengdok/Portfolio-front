@@ -1,3 +1,4 @@
+import Badge from '@/component/ui/badge';
 import PlainText from '@/component/ui/plainText';
 import { Link } from '@/i18n/navigation';
 import { ProjectCard, ProjectCardI18n } from '@/types/api/project.type';
@@ -57,6 +58,11 @@ export const normalizeProject = (
                   )}
                 </p>
               </div>
+              {'hasCaseStudy' in project && project.hasCaseStudy && (
+                <Badge tone="highlight" className="w-fit">
+                  {t('projectDetails.caseStudy')}
+                </Badge>
+              )}
               <Title className="card-title">
                 {isLinkable ? (
                   <Link
