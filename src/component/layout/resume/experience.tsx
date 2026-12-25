@@ -25,7 +25,7 @@ export default async function ResumeExperience({
       <Timeline>
         {items.map((item) => {
           const i18n = normalizeTranslations<ExperienceI18n>(item.i18n)[0];
-          const company = item.company;
+          const company = item.isCompanyVisible === false ? null : item.company;
           const href = safeHref(company?.url);
           const companyName = company?.label
             ? href
@@ -40,7 +40,9 @@ export default async function ResumeExperience({
                   </a>
                 )
               : company.label
-            : t('hiddenCompany');
+            : i18n?.companySector
+              ? `${t('hiddenCompany')} (${i18n.companySector})`
+              : t('hiddenCompany');
 
           return (
             <TimelineItem

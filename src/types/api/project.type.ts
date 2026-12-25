@@ -25,6 +25,8 @@ export type Alternate = {
 export type ProjectBase = {
   id: number;
   isHidden: boolean | null;
+  isCompanyVisible?: boolean;
+  isSchoolVisible?: boolean;
   company: Company | null;
   school: School | null;
   status: Status | null;

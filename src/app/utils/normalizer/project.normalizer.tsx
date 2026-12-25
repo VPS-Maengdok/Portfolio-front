@@ -1,3 +1,4 @@
+import { getProjectKind } from '@/app/utils/project/kind';
 import Badge from '@/component/ui/badge';
 import PlainText from '@/component/ui/plainText';
 import { Link } from '@/i18n/navigation';
@@ -18,9 +19,10 @@ export const normalizeProject = (
   const Title = headingLevel;
   const Subtitle = headingLevel === 'h2' ? 'h3' : 'h4';
   const getProjectType = (project: ProjectCard) => {
-    return project?.company?.id
+    const kind = getProjectKind(project);
+    return kind === 'work'
       ? t('misc.projectType.workProject')
-      : project?.school?.id
+      : kind === 'school'
       ? t('misc.projectType.schoolProject')
       : t('misc.projectType.sideProject');
   };

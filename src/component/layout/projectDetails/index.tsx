@@ -1,5 +1,6 @@
 'use client';
 
+import { getProjectKind } from '@/app/utils/project/kind';
 import { safeHref } from '@/app/utils/url/safeHref.mjs';
 import { normalizeTitle } from '@/app/utils/normalizer/title.normalizer';
 import { normalizeTranslations } from '@/app/utils/normalizer/translation.normalizer';
@@ -96,11 +97,14 @@ export default function ProjectDetails({
       : data.status.i18n
     : null;
 
-  const type = data.company
-    ? t('misc.projectType.workProject')
-    : data.school
-    ? t('misc.projectType.schoolProject')
-    : t('misc.projectType.sideProject');
+  const isCompanyHidden = !data.company && data.isCompanyVisible === false;
+  const kind = getProjectKind(data);
+  const type =
+    kind === 'work'
+      ? t('misc.projectType.workProject')
+      : kind === 'school'
+      ? t('misc.projectType.schoolProject')
+      : t('misc.projectType.sideProject');
 
   const getLinkHref = (link: UrlHolder): string | undefined => {
     return safeHref(link.url) ?? safeHref(link.repositoryUrl);
@@ -173,8 +177,16 @@ export default function ProjectDetails({
             </h1>
           </div>
           <div className="project-company-school-container">
-            {(data.company || data.school) && (
+            {(data.company || data.school || isCompanyHidden) && (
               <div className="project-company-school">
+                {isCompanyHidden && (
+                  <p>
+                    <span>@</span>
+                    {projectI18n.companySector
+                      ? `${t('resume.hiddenCompany')} (${projectI18n.companySector})`
+                      : t('resume.hiddenCompany')}
+                  </p>
+                )}
                 {data.company && (
                   <p>
                     <span>@</span>
