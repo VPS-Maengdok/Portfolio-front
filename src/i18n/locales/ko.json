@@ -41,6 +41,9 @@
     "languages": "언어",
     "mobility": "희망 근무지",
     "featured": "주요 프로젝트",
+    "contract": {
+      "openToFreelance": "프리랜서 의뢰 가능"
+    },
     "ongoing": "재직 중",
     "hiddenCompany": "비공개 회사",
     "technologiesLabel": "사용한 기술",

@@ -42,6 +42,9 @@
     "mobility": "Mobilité",
     "featured": "Projets marquants",
     "ongoing": "En cours",
+    "contract": {
+      "openToFreelance": "Ouvert au freelance"
+    },
     "hiddenCompany": "Entreprise non communiquée",
     "technologiesLabel": "Technologies utilisées",
     "unavailable": {

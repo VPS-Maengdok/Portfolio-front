@@ -41,6 +41,9 @@
     "languages": "Languages",
     "mobility": "Mobility",
     "featured": "Selected projects",
+    "contract": {
+      "openToFreelance": "Open to freelance"
+    },
     "ongoing": "Ongoing",
     "hiddenCompany": "Undisclosed company",
     "technologiesLabel": "Technologies used",
