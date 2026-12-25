@@ -9,7 +9,16 @@ import { Skill } from './skill.type';
 import { Technology } from './technology.type';
 import { WorkType } from './workType.type';
 
+export type ContractType =
+  | 'permanent'
+  | 'fixed_term'
+  | 'freelance'
+  | 'internship'
+  | 'apprenticeship';
+
 export type Curriculum = {
+  contractType?: ContractType | null;
+  contractTypeLabel?: string | null;
   id: number;
   firstname: string | null;
   lastname: string | null;
