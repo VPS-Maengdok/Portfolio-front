@@ -7,6 +7,10 @@
     ]
   },
   "misc": {
+    "organisation": {
+      "hiddenCompany": "Entreprise non communiquée",
+      "hiddenSchool": "École non communiquée"
+    },
     "projectType": {
       "workProject": "Projet d'entreprise",
       "schoolProject": "Projet scolaire",
@@ -48,7 +52,6 @@
     "contract": {
       "openToFreelance": "Ouvert au freelance"
     },
-    "hiddenCompany": "Entreprise non communiquée",
     "technologiesLabel": "Technologies utilisées",
     "unavailable": {
       "title": "CV momentanément indisponible",

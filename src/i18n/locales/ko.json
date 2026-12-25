@@ -7,6 +7,10 @@
     ]
   },
   "misc": {
+    "organisation": {
+      "hiddenCompany": "비공개 회사",
+      "hiddenSchool": "비공개 학교"
+    },
     "projectType": {
       "workProject": "업무 프로젝트",
       "schoolProject": "학교 프로젝트",
@@ -48,7 +52,6 @@
       "openToFreelance": "프리랜서 의뢰 가능"
     },
     "ongoing": "재직 중",
-    "hiddenCompany": "비공개 회사",
     "technologiesLabel": "사용한 기술",
     "unavailable": {
       "title": "이력서를 일시적으로 볼 수 없습니다",

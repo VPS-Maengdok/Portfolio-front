@@ -17,6 +17,7 @@ export default async function ResumeExperience({
   items,
 }: ResumeExperienceProps) {
   const t = await getTranslations({ locale, namespace: 'resume' });
+  const misc = await getTranslations({ locale, namespace: 'misc' });
 
   if (items.length === 0) return null;
 
@@ -41,8 +42,8 @@ export default async function ResumeExperience({
                 )
               : company.label
             : i18n?.companySector
-              ? `${t('hiddenCompany')} (${i18n.companySector})`
-              : t('hiddenCompany');
+              ? `${misc('organisation.hiddenCompany')} (${i18n.companySector})`
+              : misc('organisation.hiddenCompany');
 
           return (
             <TimelineItem

@@ -7,6 +7,10 @@
     ]
   },
   "misc": {
+    "organisation": {
+      "hiddenCompany": "Undisclosed company",
+      "hiddenSchool": "Undisclosed school"
+    },
     "projectType": {
       "workProject": "Work project",
       "schoolProject": "School project",
@@ -48,7 +52,6 @@
       "openToFreelance": "Open to freelance"
     },
     "ongoing": "Ongoing",
-    "hiddenCompany": "Undisclosed company",
     "technologiesLabel": "Technologies used",
     "unavailable": {
       "title": "Resume temporarily unavailable",

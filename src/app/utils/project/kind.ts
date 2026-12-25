@@ -8,7 +8,11 @@ export const getProjectKind = (
     'company' | 'school' | 'isCompanyVisible' | 'isSchoolVisible'
   >,
 ): ProjectKind => {
-  if (project.company || project.isCompanyVisible === false) return 'work';
-  if (project.school || project.isSchoolVisible === false) return 'school';
+  const company =
+    project.isCompanyVisible === false ? null : project.company;
+  const school = project.isSchoolVisible === false ? null : project.school;
+
+  if (company || project.isCompanyVisible === false) return 'work';
+  if (school || project.isSchoolVisible === false) return 'school';
   return 'side';
 };
