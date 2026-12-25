@@ -1,3 +1,5 @@
+import Badge from '@/component/ui/badge';
+import PlainText from '@/component/ui/plainText';
 import { Link } from '@/i18n/navigation';
 import { ProjectCard, ProjectCardI18n } from '@/types/api/project.type';
 import { TranslateFn } from '@/types/i18n/translate.type';
@@ -56,6 +58,11 @@ export const normalizeProject = (
                   )}
                 </p>
               </div>
+              {'hasCaseStudy' in project && project.hasCaseStudy && (
+                <Badge tone="highlight" className="w-fit">
+                  {t('projectDetails.caseStudy')}
+                </Badge>
+              )}
               <Title className="card-title">
                 {isLinkable ? (
                   <Link
@@ -71,15 +78,17 @@ export const normalizeProject = (
             </div>
   
             {shortDescription && (
-              <div className={`${className}-description whitespace-pre-line`}>
-                {shortDescription}
-              </div>
+              <PlainText
+                text={shortDescription}
+                className={`${className}-description flex flex-col gap-2`}
+              />
             )}
-  
+
             {cvDescription && (
-              <div className={`${className}-description whitespace-pre-line`}>
-                {cvDescription}
-              </div>
+              <PlainText
+                text={cvDescription}
+                className={`${className}-description flex flex-col gap-2`}
+              />
             )}
   
             {!cvDescription && !shortDescription && (

@@ -4,6 +4,7 @@ import { safeHref } from '@/app/utils/url/safeHref.mjs';
 import { normalizeTitle } from '@/app/utils/normalizer/title.normalizer';
 import { normalizeTranslations } from '@/app/utils/normalizer/translation.normalizer';
 import Icon, { IconName } from '@/component/ui/icon';
+import PlainText from '@/component/ui/plainText';
 import { useI18n } from '@/i18n/i18nContext';
 import { Link as LocaleLink } from '@/i18n/navigation';
 import { Country } from '@/types/api/country.type';
@@ -14,6 +15,7 @@ import { StatusI18n } from '@/types/api/status.type';
 import { Tag, TagI18n } from '@/types/api/tag.type';
 import { Technology } from '@/types/api/technology.type';
 import { useEffect, useRef, useState } from 'react';
+import CaseStudy from './caseStudy';
 import './style.css';
 
 type ProjectDetailsProps = {
@@ -204,10 +206,12 @@ export default function ProjectDetails({
           </div>
 
           <div className="project-description-container">
-            <div className="project-description whitespace-pre-line">
-              {projectI18n.description}
-            </div>
+            <PlainText
+              text={projectI18n.description}
+              className="project-description flex flex-col gap-4"
+            />
           </div>
+          <CaseStudy caseStudy={data.caseStudy ?? null} />
           <div className="project-skills-container">
             <h2>{t('common.skills')}</h2>
             <div className="project-skills">

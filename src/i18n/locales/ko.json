@@ -20,7 +20,15 @@
   },
   "projectDetails": {
     "empty": "현재 진행 중인 작업이며 번역이 곧 이루어질 예정입니다",
-    "error": "지금은 데이터를 가져올 수 없습니다. 나중에 다시 시도해 주세요."
+    "error": "지금은 데이터를 가져올 수 없습니다. 나중에 다시 시도해 주세요.",
+    "caseStudy": "사례 분석",
+    "problem": "문제",
+    "solution": "해결",
+    "result": "성과",
+    "role": "역할",
+    "duration": "기간",
+    "weeks": "{count}주",
+    "weeksOne": "1주"
   },
   "resume": {
     "title": "이력서",
