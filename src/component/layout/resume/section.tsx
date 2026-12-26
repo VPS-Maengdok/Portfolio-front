@@ -4,22 +4,24 @@ import type { ReactNode } from 'react';
 type ResumeSectionProps = {
   id: string;
   title: string;
+  splittable?: boolean;
   children: ReactNode;
 };
 
 export default function ResumeSection({
   id,
   title,
+  splittable = false,
   children,
 }: ResumeSectionProps) {
   return (
     <>
-      <div className="my-10">
+      <div className="my-10 print:break-after-avoid">
         <Rule />
       </div>
       <section
         aria-labelledby={`resume-${id}-title`}
-        className="relative print:pb-[10pt]"
+        className={`relative print:pb-[10pt] ${splittable ? '' : 'print:break-inside-avoid'}`}
       >
         <h2
           id={`resume-${id}-title`}

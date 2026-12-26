@@ -25,7 +25,7 @@ export default async function ResumeProjects({
   if (entries.length === 0) return null;
 
   return (
-    <ResumeSection id="featured" title={t('featured')}>
+    <ResumeSection id="featured" title={t('featured')} splittable>
       <ol>
         {entries.map(({ project, i18n }) => {
           const year = project.creationDate?.slice(0, 4);
