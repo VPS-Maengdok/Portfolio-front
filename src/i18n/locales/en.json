@@ -7,6 +7,10 @@
     ]
   },
   "misc": {
+    "organisation": {
+      "hiddenCompany": "Undisclosed company",
+      "hiddenSchool": "Undisclosed school"
+    },
     "projectType": {
       "workProject": "Work project",
       "schoolProject": "School project",
@@ -36,13 +40,18 @@
     "links": "Links",
     "experience": "Experience",
     "education": "Education",
-    "skills": "Skills",
+    "skills": {
+      "title": "Skills",
+      "other": "Other"
+    },
     "technologies": "Technologies",
     "languages": "Languages",
     "mobility": "Mobility",
     "featured": "Selected projects",
+    "contract": {
+      "openToFreelance": "Open to freelance"
+    },
     "ongoing": "Ongoing",
-    "hiddenCompany": "Undisclosed company",
     "technologiesLabel": "Technologies used",
     "unavailable": {
       "title": "Resume temporarily unavailable",

@@ -1,4 +1,5 @@
 import { normalizeTranslations } from '@/app/utils/normalizer/translation.normalizer';
+import { composeContractBadge } from '@/app/utils/resume/contractBadge';
 import { safeHref } from '@/app/utils/url/safeHref.mjs';
 import { Curriculum } from '@/types/api/curriculum.type';
 import { Link } from '@/types/api/link.type';
@@ -43,7 +44,10 @@ export default async function ResumeHeader({
         {jobTitle}
       </p>
       <p className="mb-4 mt-[1.4rem] flex flex-wrap gap-2">
-        <Pill tone="on">{shell('availability.label')}</Pill>
+        <Pill tone="on">
+          {composeContractBadge(curriculum, t('contract.openToFreelance')) ??
+            shell('availability.label')}
+        </Pill>
       </p>
       {links.length > 0 ? (
         <ul

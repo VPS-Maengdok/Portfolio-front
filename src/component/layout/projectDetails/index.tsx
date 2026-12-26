@@ -1,5 +1,6 @@
 'use client';
 
+import { getProjectKind } from '@/app/utils/project/kind';
 import { safeHref } from '@/app/utils/url/safeHref.mjs';
 import { normalizeTitle } from '@/app/utils/normalizer/title.normalizer';
 import { normalizeTranslations } from '@/app/utils/normalizer/translation.normalizer';
@@ -96,11 +97,17 @@ export default function ProjectDetails({
       : data.status.i18n
     : null;
 
-  const type = data.company
-    ? t('misc.projectType.workProject')
-    : data.school
-    ? t('misc.projectType.schoolProject')
-    : t('misc.projectType.sideProject');
+  const company = data.isCompanyVisible === false ? null : data.company;
+  const school = data.isSchoolVisible === false ? null : data.school;
+  const isCompanyHidden = data.isCompanyVisible === false;
+  const isSchoolHidden = data.isSchoolVisible === false;
+  const kind = getProjectKind(data);
+  const type =
+    kind === 'work'
+      ? t('misc.projectType.workProject')
+      : kind === 'school'
+      ? t('misc.projectType.schoolProject')
+      : t('misc.projectType.sideProject');
 
   const getLinkHref = (link: UrlHolder): string | undefined => {
     return safeHref(link.url) ?? safeHref(link.repositoryUrl);
@@ -173,32 +180,46 @@ export default function ProjectDetails({
             </h1>
           </div>
           <div className="project-company-school-container">
-            {(data.company || data.school) && (
+            {(company || school || isCompanyHidden || isSchoolHidden) && (
               <div className="project-company-school">
-                {data.company && (
+                {isCompanyHidden && (
                   <p>
                     <span>@</span>
-                    {getLinkHref(data.company) ? (
+                    {projectI18n.companySector
+                      ? `${t('misc.organisation.hiddenCompany')} (${projectI18n.companySector})`
+                      : t('misc.organisation.hiddenCompany')}
+                  </p>
+                )}
+                {company && (
+                  <p>
+                    <span>@</span>
+                    {getLinkHref(company) ? (
                       <a
-                        href={getLinkHref(data.company)}
+                        href={getLinkHref(company)}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        {data.company.label}
+                        {company.label}
                       </a>
                     ) : (
-                      data.company.label
+                      company.label
                     )}
                     <span> | </span>
-                    {data.company.city}, {getCountryLabel(data.company.country)}
+                    {company.city}, {getCountryLabel(company.country)}
                   </p>
                 )}
 
-                {data.school && (
+                {isSchoolHidden && (
                   <p>
                     <span>@</span>
-                    {data.school.label}
-                    <span>|</span> {getCountryLabel(data.school.country)}
+                    {t('misc.organisation.hiddenSchool')}
+                  </p>
+                )}
+                {school && (
+                  <p>
+                    <span>@</span>
+                    {school.label}
+                    <span>|</span> {getCountryLabel(school.country)}
                   </p>
                 )}
               </div>

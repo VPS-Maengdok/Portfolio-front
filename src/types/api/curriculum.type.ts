@@ -9,7 +9,17 @@ import { Skill } from './skill.type';
 import { Technology } from './technology.type';
 import { WorkType } from './workType.type';
 
+export type ContractType =
+  | 'permanent'
+  | 'fixed_term'
+  | 'freelance'
+  | 'internship'
+  | 'apprenticeship';
+
 export type Curriculum = {
+  contractType?: ContractType | null;
+  contractTypeLabel?: string | null;
+  isOpenToFreelance?: boolean | null;
   id: number;
   firstname: string | null;
   lastname: string | null;
@@ -22,7 +32,7 @@ export type Curriculum = {
   location: Country | null;
   visaAvailableFor: Country[];
   expectedCountry: Country[];
-  workType: WorkType[];
+  workType: WorkType[] | WorkType | null;
   link: Link[];
   experience: Experience[];
   education: Education[];

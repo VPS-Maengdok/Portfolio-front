@@ -1,3 +1,4 @@
+import { getProjectKind } from '@/app/utils/project/kind';
 import { normalizeTranslations } from '@/app/utils/normalizer/translation.normalizer';
 import Badge from '@/component/ui/badge';
 import Button from '@/component/ui/button';
@@ -71,11 +72,13 @@ export default async function FeaturedProjects({
             <ol>
               {featured.map((project, index) => {
                 const i18n = normalizeTranslations(project.i18n)[0];
-                const kind = project.company
-                  ? misc('workProject')
-                  : project.school
-                    ? misc('schoolProject')
-                    : misc('sideProject');
+                const projectKind = getProjectKind(project);
+                const kind =
+                  projectKind === 'work'
+                    ? misc('workProject')
+                    : projectKind === 'school'
+                      ? misc('schoolProject')
+                      : misc('sideProject');
                 const year = project.creationDate?.slice(0, 4);
                 const tags = project.tag.flatMap((tag) =>
                   normalizeTranslations(tag.i18n).map((tagI18n) => ({

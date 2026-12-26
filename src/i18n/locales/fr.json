@@ -7,6 +7,10 @@
     ]
   },
   "misc": {
+    "organisation": {
+      "hiddenCompany": "Entreprise non communiquée",
+      "hiddenSchool": "École non communiquée"
+    },
     "projectType": {
       "workProject": "Projet d'entreprise",
       "schoolProject": "Projet scolaire",
@@ -36,13 +40,18 @@
     "links": "Liens",
     "experience": "Expériences",
     "education": "Formations",
-    "skills": "Compétences",
+    "skills": {
+      "title": "Compétences",
+      "other": "Autres"
+    },
     "technologies": "Technologies",
     "languages": "Langues",
     "mobility": "Mobilité",
     "featured": "Projets marquants",
     "ongoing": "En cours",
-    "hiddenCompany": "Entreprise non communiquée",
+    "contract": {
+      "openToFreelance": "Ouvert au freelance"
+    },
     "technologiesLabel": "Technologies utilisées",
     "unavailable": {
       "title": "CV momentanément indisponible",
