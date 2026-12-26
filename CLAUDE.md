@@ -139,7 +139,7 @@ Direction A, "editorial and restrained", is the retained direction. Design syste
 
 1. `git fetch origin`, `git checkout main`, `git pull --ff-only origin main`, then create a new branch from `main` (never from an old branch). Name it `<type>/<short-english-topic>`.
 2. Work in small steps, one Conventional Commit per step, in English.
-3. Commit identity: author and committer `Maengdok <maengdok@outlook.com>`, with the trailer `Co-authored-by: Cockpit <noreply@cockpit.invalid>`.
+3. Commit identity: author and committer `Maengdok <maengdok@outlook.com>` only. No `Co-authored-by` or `Co-Authored-By` trailer, and no "Generated with" mention, in commit messages.
 4. Workers never push: the maintainer fetches the branches and pushes.
 5. Before handing over: `npm ci`, `npm run check`, `npm run build`, and the shell tests when scripts or compose files changed.
 6. Report: list of commits, kept exceptions with reasons, choices to validate.
