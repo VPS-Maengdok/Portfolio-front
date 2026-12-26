@@ -4,7 +4,8 @@ import { getProjectKind } from '@/app/utils/project/kind';
 import { safeHref } from '@/app/utils/url/safeHref.mjs';
 import { normalizeTitle } from '@/app/utils/normalizer/title.normalizer';
 import { normalizeTranslations } from '@/app/utils/normalizer/translation.normalizer';
-import Icon, { IconName } from '@/component/ui/icon';
+import Badge from '@/component/ui/badge';
+import Icon,{ IconName } from '@/component/ui/icon';
 import PlainText from '@/component/ui/plainText';
 import { useI18n } from '@/i18n/i18nContext';
 import { Link as LocaleLink } from '@/i18n/navigation';
@@ -143,6 +144,9 @@ export default function ProjectDetails({
               {type}
               <span>/</span>
             </p>
+            {data.caseStudy && (
+              <Badge tone="highlight">{t('projects.caseStudyBadge')}</Badge>
+            )}
             {data.tag?.flatMap((tag: Tag) =>
               normalizeTranslations<TagI18n>(tag.i18n).map((tagI18n) => (
                 <div
