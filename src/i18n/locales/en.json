@@ -20,7 +20,8 @@
   "projects": {
     "title": "projects",
     "empty": "Looks like the translation is not ready yet... Please, change the language or come back later.",
-    "error": "Unable to fetch the data right now. Please try again later."
+    "error": "Unable to fetch the data right now. Please try again later.",
+    "caseStudyBadge": "Case study"
   },
   "projectDetails": {
     "empty": "Looks like the translation is not ready yet... Please, change the language or come back later.",
