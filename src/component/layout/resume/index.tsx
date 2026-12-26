@@ -1,4 +1,4 @@
-import Button from '@/component/ui/button';
+import RetryButton from '@/component/ui/retryButton';
 import Container from '@/component/ui/container';
 import { ApiErrorMessageKey } from '@/lib/apiError';
 import { Curriculum } from '@/types/api/curriculum.type';
@@ -46,9 +46,7 @@ export default async function Resume({
             {t('unavailable.title')}
           </h2>
           <p>{errors(errorKey ?? 'unknown')}</p>
-          <Button href="/resume" variant="secondary">
-            {t('unavailable.retry')}
-          </Button>
+          <RetryButton label={t('unavailable.retry')} />
         </div>
       </Container>
     );

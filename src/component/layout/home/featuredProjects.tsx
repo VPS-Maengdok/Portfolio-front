@@ -1,7 +1,7 @@
 import { getProjectKind } from '@/app/utils/project/kind';
 import { normalizeTranslations } from '@/app/utils/normalizer/translation.normalizer';
 import Badge from '@/component/ui/badge';
-import Button from '@/component/ui/button';
+import RetryButton from '@/component/ui/retryButton';
 import Container from '@/component/ui/container';
 import SectionHeading from '@/component/ui/sectionHeading';
 import TextLink from '@/component/ui/textLink';
@@ -58,9 +58,7 @@ export default async function FeaturedProjects({
             <h3 className="font-display text-heading-3">{unavailable('title')}</h3>
             <p>{unavailable('text')}</p>
             <p className="text-fg-muted">{unavailable('status')}</p>
-            <Button href="/" variant="secondary">
-              {unavailable('retry')}
-            </Button>
+            <RetryButton label={unavailable('retry')} />
           </div>
         ) : featured.length === 0 ? (
           <div className="flex max-w-prose flex-col gap-2">

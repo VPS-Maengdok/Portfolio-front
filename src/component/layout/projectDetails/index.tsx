@@ -6,6 +6,7 @@ import { normalizeTitle } from '@/app/utils/normalizer/title.normalizer';
 import { normalizeTranslations } from '@/app/utils/normalizer/translation.normalizer';
 import Icon, { IconName } from '@/component/ui/icon';
 import PlainText from '@/component/ui/plainText';
+import RetryButton from '@/component/ui/retryButton';
 import { useI18n } from '@/i18n/i18nContext';
 import { Link as LocaleLink } from '@/i18n/navigation';
 import { Country } from '@/types/api/country.type';
@@ -86,6 +87,7 @@ export default function ProjectDetails({
           <p role={hasError ? 'alert' : undefined}>
             {t(hasError ? 'projectDetails.error' : 'projectDetails.empty')}
           </p>
+          {hasError ? <RetryButton label={t('home.unavailable.retry')} /> : null}
         </div>
       </div>
     );

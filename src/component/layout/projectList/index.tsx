@@ -5,6 +5,7 @@ import { normalizeProject } from '@/app/utils/normalizer/project.normalizer';
 import { normalizeTitle } from '@/app/utils/normalizer/title.normalizer';
 import { useVisibilityObserver } from '@/app/utils/observer/visibility.observer';
 import Card from '@/component/ui/card';
+import RetryButton from '@/component/ui/retryButton';
 import { useI18n } from '@/i18n/i18nContext';
 import { ProjectList as ProjectListItem } from '@/types/api/project.type';
 import { useRef, useState } from 'react';
@@ -38,6 +39,7 @@ export default function ProjectList({ projects, hasError }: ProjectListProps) {
           <p role={hasError ? 'alert' : undefined}>
             {t(hasError ? 'projects.error' : 'projects.empty')}
           </p>
+          {hasError ? <RetryButton label={t('home.unavailable.retry')} /> : null}
         </div>
       </div>
     );
