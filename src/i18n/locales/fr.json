@@ -20,7 +20,8 @@
   "projects": {
     "title": "projets",
     "empty": "Il semblerait que la traduction ne soit pas encore prête... Passez sur une autre langue ou revenez plus tard.",
-    "error": "Impossible de récupérer les données pour le moment. Réessayez plus tard."
+    "error": "Impossible de récupérer les données pour le moment. Réessayez plus tard.",
+    "caseStudyBadge": "Étude de cas"
   },
   "projectDetails": {
     "empty": "Il semblerait que la traduction ne soit pas encore prête... Passez sur une autre langue ou revenez plus tard.",

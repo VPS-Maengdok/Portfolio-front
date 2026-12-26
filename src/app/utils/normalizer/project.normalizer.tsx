@@ -62,7 +62,7 @@ export const normalizeProject = (
               </div>
               {'hasCaseStudy' in project && project.hasCaseStudy && (
                 <Badge tone="highlight" className="w-fit">
-                  {t('projectDetails.caseStudy')}
+                  {t('projects.caseStudyBadge')}
                 </Badge>
               )}
               <Title className="card-title">
