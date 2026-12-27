@@ -72,17 +72,7 @@
   text-align: justify;
 }
 
-.project-link-container {
-  display: flex;
-  flex-direction: row;
-  gap: 8px;
-  justify-content: right;
-}
 
-.project-link {
-  display: inline-flex;
-  gap: 4px;
-}
 
 @media (max-width: 1130px) {
   .project-details {

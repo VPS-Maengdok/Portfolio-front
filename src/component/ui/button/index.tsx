@@ -28,6 +28,9 @@ const variants: Record<Variant, string> = {
   ghost: 'border-transparent bg-transparent text-fg hover:border-highlight',
 };
 
+export const buttonClasses = (variant: Variant = 'primary', className = '') =>
+  `${base} ${variants[variant]} ${className}`;
+
 export default function Button(props: ButtonAsButton | ButtonAsLink) {
   if (props.href !== undefined) {
     const { variant = 'primary', className = '', children, ...rest } = props;

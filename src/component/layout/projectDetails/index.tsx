@@ -5,7 +5,7 @@ import { safeHref } from '@/app/utils/url/safeHref.mjs';
 import { normalizeTitle } from '@/app/utils/normalizer/title.normalizer';
 import { normalizeTranslations } from '@/app/utils/normalizer/translation.normalizer';
 import Badge from '@/component/ui/badge';
-import Icon,{ IconName } from '@/component/ui/icon';
+import { buttonClasses } from '@/component/ui/button';
 import Chips from '@/component/layout/resume/chips';
 import PlainText from '@/component/ui/plainText';
 import RetryButton from '@/component/ui/retryButton';
@@ -26,11 +26,6 @@ import './style.css';
 type ProjectDetailsProps = {
   project: ProjectDetailsData | null;
   hasError?: boolean;
-};
-
-type UrlHolder = {
-  url?: string | null;
-  repositoryUrl?: string | null;
 };
 
 const getCountryLabel = (country: Country | null): string =>
@@ -140,9 +135,16 @@ export default function ProjectDetails({
     .filter(Boolean)
     .join(' · ');
 
-  const getLinkHref = (link: UrlHolder): string | undefined => {
-    return safeHref(link.url) ?? safeHref(link.repositoryUrl);
-  };
+  const links =
+    data.link?.flatMap((link: Link) => {
+      const label = normalizeTranslations<LinkI18n>(link.i18n)[0]?.label;
+      const primaryHref = link.isProject ? safeHref(link.url) : undefined;
+      const href =
+        primaryHref ?? safeHref(link.url) ?? safeHref(link.repositoryUrl);
+      return label && href
+        ? [{ id: link.id, label, href, primary: primaryHref !== undefined }]
+        : [];
+    }) ?? [];
 
   const tags =
     data.tag?.flatMap((tag: Tag) =>
@@ -212,25 +214,25 @@ export default function ProjectDetails({
             />
           </div>
           <CaseStudy caseStudy={data.caseStudy ?? null} />
-          <div className="project-link-container">
-            {data.link?.flatMap((link: Link) =>
-              normalizeTranslations<LinkI18n>(link.i18n).map((linkI18n) => (
+          {links.length > 0 ? (
+            <div
+              aria-label={t('projectDetails.links')}
+              role="group"
+              className="mt-7 flex flex-wrap items-center gap-4"
+            >
+              {links.map((link) => (
                 <a
-                  key={`${link.id}-${linkI18n.locale}`}
-                  className="project-link"
-                  href={getLinkHref(link)}
+                  key={link.id}
+                  href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  className={buttonClasses(link.primary ? 'primary' : 'secondary')}
                 >
-                  <Icon
-                    name={link.icon as IconName}
-                    className={`icon ${link.icon}`}
-                  />
-                  {linkI18n.label}
+                  {link.label}
                 </a>
-              )),
-            )}
-          </div>
+              ))}
+            </div>
+          ) : null}
         </div>
       </div>
     </div>
