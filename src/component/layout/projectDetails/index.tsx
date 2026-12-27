@@ -207,13 +207,6 @@ export default function ProjectDetails({
           <PillList items={tags} />
           <Chips label={t('projectDetails.technologies')} items={technologies} />
           <PillList items={skills} label={t('common.skills')} dashed />
-          <div className="project-description-container">
-            <PlainText
-              text={projectI18n.description}
-              className="project-description flex flex-col gap-4"
-            />
-          </div>
-          <CaseStudy caseStudy={data.caseStudy ?? null} />
           {links.length > 0 ? (
             <div
               aria-label={t('projectDetails.links')}
@@ -233,6 +226,24 @@ export default function ProjectDetails({
               ))}
             </div>
           ) : null}
+          {projectI18n.description?.trim() ? (
+            <section
+              aria-labelledby="project-description-title"
+              className="project-description-container"
+            >
+              <h2
+                id="project-description-title"
+                className="mb-6 font-display text-heading-2"
+              >
+                {t('projectDetails.description')}
+              </h2>
+              <PlainText
+                text={projectI18n.description}
+                className="project-description flex flex-col gap-4"
+              />
+            </section>
+          ) : null}
+          <CaseStudy caseStudy={data.caseStudy ?? null} />
         </div>
       </div>
     </div>
