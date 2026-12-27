@@ -22,7 +22,7 @@ export default async function ResumeExperience({
   if (items.length === 0) return null;
 
   return (
-    <ResumeSection id="experience" title={t('experience')}>
+    <ResumeSection id="experience" title={t('experience')} splittable>
       <Timeline>
         {items.map((item) => {
           const i18n = normalizeTranslations<ExperienceI18n>(item.i18n)[0];

@@ -17,7 +17,7 @@ export default function Chips({ label, items }: ChipsProps) {
   return (
     <ul
       aria-label={label}
-      className="mt-[0.8rem] flex flex-wrap items-center gap-[0.4rem]"
+      className="mt-[0.8rem] flex flex-wrap items-center gap-[0.4rem] print:break-inside-avoid"
     >
       {items.map((item) => (
         <li
