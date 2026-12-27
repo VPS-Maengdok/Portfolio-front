@@ -5,11 +5,12 @@ import { safeHref } from '@/app/utils/url/safeHref.mjs';
 import { normalizeTitle } from '@/app/utils/normalizer/title.normalizer';
 import { normalizeTranslations } from '@/app/utils/normalizer/translation.normalizer';
 import Badge from '@/component/ui/badge';
-import Icon,{ IconName } from '@/component/ui/icon';
+import { buttonClasses } from '@/component/ui/button';
+import Chips from '@/component/layout/resume/chips';
 import PlainText from '@/component/ui/plainText';
 import RetryButton from '@/component/ui/retryButton';
+import TextLink from '@/component/ui/textLink';
 import { useI18n } from '@/i18n/i18nContext';
-import { Link as LocaleLink } from '@/i18n/navigation';
 import { Country } from '@/types/api/country.type';
 import { Link, LinkI18n } from '@/types/api/link.type';
 import { ProjectDetails as ProjectDetailsData, ProjectDetailsI18n } from '@/types/api/project.type';
@@ -19,16 +20,12 @@ import { Tag, TagI18n } from '@/types/api/tag.type';
 import { Technology } from '@/types/api/technology.type';
 import { useEffect, useRef, useState } from 'react';
 import CaseStudy from './caseStudy';
+import PillList from './pillList';
 import './style.css';
 
 type ProjectDetailsProps = {
   project: ProjectDetailsData | null;
   hasError?: boolean;
-};
-
-type UrlHolder = {
-  url?: string | null;
-  repositoryUrl?: string | null;
 };
 
 const getCountryLabel = (country: Country | null): string =>
@@ -71,18 +68,12 @@ export default function ProjectDetails({
   if (hasError || !data || !projectI18n) {
     return (
       <div className="project-details-container">
-        <LocaleLink
-          href="/projects"
-          className="return"
-          aria-label={t('a11y.back')}
-        >
-          <Icon
-            name="ArrowLeftIcon"
-            className="icon arrow-return"
-            size={24}
-            fill="var(--highlight)"
-          />
-        </LocaleLink>
+        <p className="return">
+          <TextLink href="/projects">
+            <span aria-hidden="true">{'← '}</span>
+            {t('projectDetails.back')}
+          </TextLink>
+        </p>
         <div className="project-details is-loading">
           <h1>{normalizeTitle(t, 'projects.title')}</h1>
           <p role={hasError ? 'alert' : undefined}>
@@ -112,171 +103,147 @@ export default function ProjectDetails({
       ? t('misc.projectType.schoolProject')
       : t('misc.projectType.sideProject');
 
-  const getLinkHref = (link: UrlHolder): string | undefined => {
-    return safeHref(link.url) ?? safeHref(link.repositoryUrl);
-  };
+  const organisationLabel = (organisation: {
+    label: string | null;
+    country: Country | null;
+  }): string =>
+    [organisation.label, getCountryLabel(organisation.country)]
+      .filter(Boolean)
+      .join(', ');
 
-  const flatSkill =
+  const organisations = [
+    isCompanyHidden
+      ? projectI18n.companySector
+        ? `${t('misc.organisation.hiddenCompany')} (${projectI18n.companySector})`
+        : t('misc.organisation.hiddenCompany')
+      : company
+        ? organisationLabel(company)
+        : null,
+    isSchoolHidden
+      ? t('misc.organisation.hiddenSchool')
+      : school
+        ? organisationLabel(school)
+        : null,
+  ];
+
+  const eyebrow = [
+    type,
+    ...organisations,
+    data.creationDate?.slice(0, 4),
+    statusI18n?.label,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+
+  const links =
+    data.link?.flatMap((link: Link) => {
+      const label = normalizeTranslations<LinkI18n>(link.i18n)[0]?.label;
+      const primaryHref = link.isProject ? safeHref(link.url) : undefined;
+      const href =
+        primaryHref ?? safeHref(link.url) ?? safeHref(link.repositoryUrl);
+      return label && href
+        ? [{ id: link.id, label, href, primary: primaryHref !== undefined }]
+        : [];
+    }) ?? [];
+
+  const tags =
+    data.tag?.flatMap((tag: Tag) =>
+      normalizeTranslations<TagI18n>(tag.i18n).flatMap((tagI18n) =>
+        tagI18n.label
+          ? [{ id: `${tag.id}-${tagI18n.locale}`, label: tagI18n.label }]
+          : [],
+      ),
+    ) ?? [];
+
+  const technologies =
+    data.technology?.flatMap((technology: Technology) =>
+      technology.label
+        ? [
+            {
+              id: String(technology.id),
+              label: technology.label,
+              icon: technology.icon,
+            },
+          ]
+        : [],
+    ) ?? [];
+
+  const skills =
     data.skill?.flatMap((skill: Skill) =>
-      normalizeTranslations<SkillI18n>(skill.i18n).map((skillI18n) => ({
-        ...skillI18n,
-        skillId: skill.id,
-      })),
+      normalizeTranslations<SkillI18n>(skill.i18n).flatMap((skillI18n) =>
+        skillI18n.label
+          ? [{ id: `${skill.id}-${skillI18n.locale}`, label: skillI18n.label }]
+          : [],
+      ),
     ) ?? [];
 
   return (
     <div className="project-details-container">
-      <LocaleLink href="/projects" className="return" aria-label={t('a11y.back')}>
-        <Icon
-          name="ArrowLeftIcon"
-          className="icon arrow-return"
-          size={24}
-          fill="var(--highlight)"
-        />
-      </LocaleLink>
+      <p className="return">
+        <TextLink href="/projects">
+          <span aria-hidden="true">{'← '}</span>
+          {t('projectDetails.back')}
+        </TextLink>
+      </p>
       <div className="project-details">
         <div
           ref={cardRef}
           className={`details ${visible ? 'is-visible' : ''}`}
           style={{ transitionDelay: visible ? '80ms' : '0ms' }}
         >
-          <div className="project-tag-container">
-            <p>
-              <span>/</span>
-              {type}
-              <span>/</span>
-            </p>
+          <p className="mb-3 text-eyebrow font-medium uppercase tracking-label text-highlight">
+            {eyebrow}
             {data.caseStudy && (
-              <Badge tone="highlight">{t('projects.caseStudyBadge')}</Badge>
+              <Badge tone="highlight" className="ml-2 align-middle">
+                {t('projects.caseStudyBadge')}
+              </Badge>
             )}
-            {data.tag?.flatMap((tag: Tag) =>
-              normalizeTranslations<TagI18n>(tag.i18n).map((tagI18n) => (
-                <div
-                  key={`${tag.id}-${tagI18n.locale}`}
-                  className="project-tag"
-                >
-                  <p>{tagI18n.label}</p>
-                </div>
-              )),
-            )}
-          </div>
-          <div className="project-technology-container">
-            {data.technology?.map((technology: Technology) => (
-              <div key={technology.id} className="project-technology">
-                <Icon
-                  name={technology.icon as IconName}
-                  className={`icon ${technology.icon}`}
-                />
-                <p>{technology.label}</p>
-              </div>
-            ))}
-          </div>
-
+          </p>
           <div className="project-title-status-container">
             <h1>
               {projectI18n.label}
-              {data.status && statusI18n && (
-                <sup
-                  key={`${data.status.id}-${statusI18n.locale}`}
-                  className="project-status"
-                >
-                  {statusI18n.label}
-                </sup>
-              )}
             </h1>
           </div>
-          <div className="project-company-school-container">
-            {(company || school || isCompanyHidden || isSchoolHidden) && (
-              <div className="project-company-school">
-                {isCompanyHidden && (
-                  <p>
-                    <span>@</span>
-                    {projectI18n.companySector
-                      ? `${t('misc.organisation.hiddenCompany')} (${projectI18n.companySector})`
-                      : t('misc.organisation.hiddenCompany')}
-                  </p>
-                )}
-                {company && (
-                  <p>
-                    <span>@</span>
-                    {getLinkHref(company) ? (
-                      <a
-                        href={getLinkHref(company)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {company.label}
-                      </a>
-                    ) : (
-                      company.label
-                    )}
-                    <span> | </span>
-                    {company.city}, {getCountryLabel(company.country)}
-                  </p>
-                )}
-
-                {isSchoolHidden && (
-                  <p>
-                    <span>@</span>
-                    {t('misc.organisation.hiddenSchool')}
-                  </p>
-                )}
-                {school && (
-                  <p>
-                    <span>@</span>
-                    {school.label}
-                    <span>|</span> {getCountryLabel(school.country)}
-                  </p>
-                )}
-              </div>
-            )}
-          </div>
-
-          <div className="project-description-container">
-            <PlainText
-              text={projectI18n.description}
-              className="project-description flex flex-col gap-4"
-            />
-          </div>
-          <CaseStudy caseStudy={data.caseStudy ?? null} />
-          <div className="project-skills-container">
-            <h2>{t('common.skills')}</h2>
-            <div className="project-skills">
-              {flatSkill.map(
-                (skillI18n: SkillI18n & { skillId: number }, index: number) => (
-                  <div
-                    key={`${skillI18n.skillId}-${skillI18n.locale}`}
-                    className="project-skill"
-                  >
-                    <p>
-                      {skillI18n.label}
-                      {index < flatSkill.length - 1 && <span>|</span>}
-                    </p>
-                  </div>
-                ),
-              )}
-            </div>
-          </div>
-
-          <div className="project-link-container">
-            {data.link?.flatMap((link: Link) =>
-              normalizeTranslations<LinkI18n>(link.i18n).map((linkI18n) => (
+          <PillList items={tags} />
+          <Chips label={t('projectDetails.technologies')} items={technologies} />
+          <PillList items={skills} label={t('common.skills')} dashed />
+          {links.length > 0 ? (
+            <div
+              aria-label={t('projectDetails.links')}
+              role="group"
+              className="mt-7 flex flex-wrap items-center gap-4"
+            >
+              {links.map((link) => (
                 <a
-                  key={`${link.id}-${linkI18n.locale}`}
-                  className="project-link"
-                  href={getLinkHref(link)}
+                  key={link.id}
+                  href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  className={buttonClasses(link.primary ? 'primary' : 'secondary')}
                 >
-                  <Icon
-                    name={link.icon as IconName}
-                    className={`icon ${link.icon}`}
-                  />
-                  {linkI18n.label}
+                  {link.label}
                 </a>
-              )),
-            )}
-          </div>
+              ))}
+            </div>
+          ) : null}
+          {projectI18n.description?.trim() ? (
+            <section
+              aria-labelledby="project-description-title"
+              className="project-description-container"
+            >
+              <h2
+                id="project-description-title"
+                className="mb-6 font-display text-heading-2"
+              >
+                {t('projectDetails.description')}
+              </h2>
+              <PlainText
+                text={projectI18n.description}
+                className="project-description flex flex-col gap-4"
+              />
+            </section>
+          ) : null}
+          <CaseStudy caseStudy={data.caseStudy ?? null} />
         </div>
       </div>
     </div>

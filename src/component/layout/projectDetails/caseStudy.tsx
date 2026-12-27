@@ -31,13 +31,20 @@ export default function CaseStudy({ caseStudy }: CaseStudyProps) {
 
   return (
     <section
+      id="case-study"
       className="project-case-study mt-10 flex flex-col gap-6"
       aria-labelledby="project-case-study-title"
     >
-      <h2 id="project-case-study-title" className="font-display text-heading-2">
-        {t('projectDetails.caseStudy')}
-      </h2>
-      <dl className="flex flex-col gap-6">
+      <div>
+        <p className="mb-3 text-eyebrow font-medium uppercase tracking-label text-highlight">
+          {'02 – '}
+          {t('projectDetails.caseStudy')}
+        </p>
+        <h2 id="project-case-study-title" className="font-display text-heading-2">
+          {t('projectDetails.caseStudy')}
+        </h2>
+      </div>
+      <dl className="grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-2">
         {texts.map(({ key, value }) => (
           <div key={key} className="flex flex-col gap-2">
             <dt className="text-eyebrow font-medium uppercase tracking-label text-highlight">
@@ -49,7 +56,7 @@ export default function CaseStudy({ caseStudy }: CaseStudyProps) {
           </div>
         ))}
         {duration ? (
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 md:col-span-2">
             <dt className="text-eyebrow font-medium uppercase tracking-label text-highlight">
               {t('projectDetails.duration')}
             </dt>

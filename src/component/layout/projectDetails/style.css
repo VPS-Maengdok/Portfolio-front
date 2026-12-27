@@ -18,10 +18,6 @@
   margin: 20px 40px 0px 40px;
 }
 
-.return .icon {
-  cursor: pointer;
-}
-
 .project-details span {
   color: var(--highlight);
 }
@@ -46,38 +42,6 @@
   transform: translateX(0);
 }
 
-.project-tag-container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: right;
-  gap: 8px;
-}
-
-.project-tag {
-  display: inline-flex;
-  align-items: center;
-  width: max-content;
-}
-
-.project-tag > p {
-  width: max-content;
-}
-
-.project-technology-container {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.project-technology-container > p {
-  width: max-content;
-}
-
-.project-technology {
-  display: inline-flex;
-  gap: 4px;
-}
-
 .project-title-status-container {
   width: 100%;
 }
@@ -90,56 +54,8 @@
   max-width: 80%;
 }
 
-.project-status {
-  font-weight: normal;
-  font-size: 1rem;
-  color: var(--fg);
-  margin-left: 8px;
-}
 
-.project-company-school-container {
-  display: inline-flex;
-  gap: 8px;
-}
 
-.project-company-school {
-  display: inline-flex;
-  gap: 4px;
-}
-
-.project-link-container .company,
-.project-link-container .school {
-  color: var(--fg);
-  font-weight: bold;
-}
-
-.project-skills-container {
-  margin-top: 20px;
-}
-
-.project-skills-container > h2 {
-  line-height: inherit;
-  font-weight: bold;
-  font-size: 1.5rem;
-  color: var(--highlight);
-}
-
-.project-skill-container {
-  display: flex;
-  flex-wrap: wrap;
-}
-
-.project-skill {
-  display: inline-flex;
-  align-items: center;
-  width: max-content;
-  margin-right: 4px;
-  margin-bottom: 20px;
-}
-
-.project-skill span {
-  margin-left: 4px;
-}
 
 .project-description-container {
   height: auto;
@@ -156,17 +72,7 @@
   text-align: justify;
 }
 
-.project-link-container {
-  display: flex;
-  flex-direction: row;
-  gap: 8px;
-  justify-content: right;
-}
 
-.project-link {
-  display: inline-flex;
-  gap: 4px;
-}
 
 @media (max-width: 1130px) {
   .project-details {
@@ -189,19 +95,10 @@
     -webkit-overflow-scrolling: touch;
   }
 
-  .project-tag-container {
-    margin-bottom: 20px;
-  }
-
   .project-title-status-container > h1 {
     display: flex;
     flex-wrap: wrap;
     max-width: 100%;
-  }
-
-  .project-title-status-container > h1 > sup {
-    align-self: center;
-    margin-top: 8px;
   }
 }
 

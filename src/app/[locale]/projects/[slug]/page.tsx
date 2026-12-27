@@ -27,6 +27,21 @@ export async function generateMetadata({
     ? resolved.project.i18n[0]
     : resolved.project.i18n;
 
+  const detail = await getProject(resolved.project.id, locale);
+  const slugs = new Map(
+    (detail.data?.alternates ?? []).flatMap((alternate) =>
+      alternate.slug ? [[alternate.locale, alternate.slug] as const] : [],
+    ),
+  );
+  const hasEveryLocale = routing.locales.every((candidate) =>
+    slugs.has(candidate),
+  );
+  const urlFor = (candidate: string) =>
+    pathFor(
+      candidate,
+      `/projects/${encodeURIComponent(slugs.get(candidate as LocaleType) ?? '')}`,
+    );
+
   return {
     title: i18n?.label,
     alternates: {
@@ -34,6 +49,16 @@ export async function generateMetadata({
         locale,
         `/projects/${encodeURIComponent(resolved.canonicalSlug)}`,
       ),
+      ...(hasEveryLocale
+        ? {
+            languages: {
+              ...Object.fromEntries(
+                routing.locales.map((candidate) => [candidate, urlFor(candidate)]),
+              ),
+              'x-default': urlFor(routing.defaultLocale),
+            },
+          }
+        : {}),
     },
   };
 }
