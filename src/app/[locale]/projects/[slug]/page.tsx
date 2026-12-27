@@ -1,4 +1,5 @@
 import ProjectDetails from '@/component/layout/projectDetails';
+import ProjectNeighbors from '@/component/layout/projectNeighbors';
 import { redirect } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { hasLocale } from 'next-intl';
@@ -74,5 +75,10 @@ export default async function ProjectPage({
 
   const detail = await getProject(resolved.project.id, locale);
 
-  return <ProjectDetails project={detail.data} hasError={detail.error !== null} />;
+  return (
+    <>
+      <ProjectDetails project={detail.data} hasError={detail.error !== null} />
+      <ProjectNeighbors locale={locale} projectId={resolved.project.id} />
+    </>
+  );
 }
