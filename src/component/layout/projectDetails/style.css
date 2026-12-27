@@ -86,21 +86,8 @@
   max-width: 80%;
 }
 
-.project-company-school-container {
-  display: inline-flex;
-  gap: 8px;
-}
 
-.project-company-school {
-  display: inline-flex;
-  gap: 4px;
-}
 
-.project-link-container .company,
-.project-link-container .school {
-  color: var(--fg);
-  font-weight: bold;
-}
 
 .project-skills-container {
   margin-top: 20px;

@@ -106,7 +106,35 @@ export default function ProjectDetails({
       ? t('misc.projectType.schoolProject')
       : t('misc.projectType.sideProject');
 
-  const eyebrow = [type, data.creationDate?.slice(0, 4), statusI18n?.label]
+  const organisationLabel = (organisation: {
+    label: string | null;
+    country: Country | null;
+  }): string =>
+    [organisation.label, getCountryLabel(organisation.country)]
+      .filter(Boolean)
+      .join(', ');
+
+  const organisations = [
+    isCompanyHidden
+      ? projectI18n.companySector
+        ? `${t('misc.organisation.hiddenCompany')} (${projectI18n.companySector})`
+        : t('misc.organisation.hiddenCompany')
+      : company
+        ? organisationLabel(company)
+        : null,
+    isSchoolHidden
+      ? t('misc.organisation.hiddenSchool')
+      : school
+        ? organisationLabel(school)
+        : null,
+  ];
+
+  const eyebrow = [
+    type,
+    ...organisations,
+    data.creationDate?.slice(0, 4),
+    statusI18n?.label,
+  ]
     .filter(Boolean)
     .join(' · ');
 
@@ -173,53 +201,6 @@ export default function ProjectDetails({
               {projectI18n.label}
             </h1>
           </div>
-          <div className="project-company-school-container">
-            {(company || school || isCompanyHidden || isSchoolHidden) && (
-              <div className="project-company-school">
-                {isCompanyHidden && (
-                  <p>
-                    <span>@</span>
-                    {projectI18n.companySector
-                      ? `${t('misc.organisation.hiddenCompany')} (${projectI18n.companySector})`
-                      : t('misc.organisation.hiddenCompany')}
-                  </p>
-                )}
-                {company && (
-                  <p>
-                    <span>@</span>
-                    {getLinkHref(company) ? (
-                      <a
-                        href={getLinkHref(company)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {company.label}
-                      </a>
-                    ) : (
-                      company.label
-                    )}
-                    <span> | </span>
-                    {company.city}, {getCountryLabel(company.country)}
-                  </p>
-                )}
-
-                {isSchoolHidden && (
-                  <p>
-                    <span>@</span>
-                    {t('misc.organisation.hiddenSchool')}
-                  </p>
-                )}
-                {school && (
-                  <p>
-                    <span>@</span>
-                    {school.label}
-                    <span>|</span> {getCountryLabel(school.country)}
-                  </p>
-                )}
-              </div>
-            )}
-          </div>
-
           <div className="project-description-container">
             <PlainText
               text={projectI18n.description}
