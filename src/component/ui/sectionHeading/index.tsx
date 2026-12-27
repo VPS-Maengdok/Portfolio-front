@@ -35,7 +35,6 @@ export default function SectionHeading({
       <Tag id={id} className={`font-display ${sizes[level]}`}>
         {children}
       </Tag>
-      <span aria-hidden="true" className="pattern pattern-band w-24" />
       {lead ? <p className="max-w-prose text-lead text-fg-muted">{lead}</p> : null}
     </header>
   );
