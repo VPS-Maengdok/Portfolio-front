@@ -6,6 +6,7 @@ import { normalizeTitle } from '@/app/utils/normalizer/title.normalizer';
 import { normalizeTranslations } from '@/app/utils/normalizer/translation.normalizer';
 import Badge from '@/component/ui/badge';
 import Icon,{ IconName } from '@/component/ui/icon';
+import Chips from '@/component/layout/resume/chips';
 import PlainText from '@/component/ui/plainText';
 import RetryButton from '@/component/ui/retryButton';
 import TextLink from '@/component/ui/textLink';
@@ -19,6 +20,7 @@ import { Tag, TagI18n } from '@/types/api/tag.type';
 import { Technology } from '@/types/api/technology.type';
 import { useEffect, useRef, useState } from 'react';
 import CaseStudy from './caseStudy';
+import PillList from './pillList';
 import './style.css';
 
 type ProjectDetailsProps = {
@@ -142,12 +144,35 @@ export default function ProjectDetails({
     return safeHref(link.url) ?? safeHref(link.repositoryUrl);
   };
 
-  const flatSkill =
+  const tags =
+    data.tag?.flatMap((tag: Tag) =>
+      normalizeTranslations<TagI18n>(tag.i18n).flatMap((tagI18n) =>
+        tagI18n.label
+          ? [{ id: `${tag.id}-${tagI18n.locale}`, label: tagI18n.label }]
+          : [],
+      ),
+    ) ?? [];
+
+  const technologies =
+    data.technology?.flatMap((technology: Technology) =>
+      technology.label
+        ? [
+            {
+              id: String(technology.id),
+              label: technology.label,
+              icon: technology.icon,
+            },
+          ]
+        : [],
+    ) ?? [];
+
+  const skills =
     data.skill?.flatMap((skill: Skill) =>
-      normalizeTranslations<SkillI18n>(skill.i18n).map((skillI18n) => ({
-        ...skillI18n,
-        skillId: skill.id,
-      })),
+      normalizeTranslations<SkillI18n>(skill.i18n).flatMap((skillI18n) =>
+        skillI18n.label
+          ? [{ id: `${skill.id}-${skillI18n.locale}`, label: skillI18n.label }]
+          : [],
+      ),
     ) ?? [];
 
   return (
@@ -172,35 +197,14 @@ export default function ProjectDetails({
               </Badge>
             )}
           </p>
-          <div className="project-tag-container">
-            {data.tag?.flatMap((tag: Tag) =>
-              normalizeTranslations<TagI18n>(tag.i18n).map((tagI18n) => (
-                <div
-                  key={`${tag.id}-${tagI18n.locale}`}
-                  className="project-tag"
-                >
-                  <p>{tagI18n.label}</p>
-                </div>
-              )),
-            )}
-          </div>
-          <div className="project-technology-container">
-            {data.technology?.map((technology: Technology) => (
-              <div key={technology.id} className="project-technology">
-                <Icon
-                  name={technology.icon as IconName}
-                  className={`icon ${technology.icon}`}
-                />
-                <p>{technology.label}</p>
-              </div>
-            ))}
-          </div>
-
           <div className="project-title-status-container">
             <h1>
               {projectI18n.label}
             </h1>
           </div>
+          <PillList items={tags} />
+          <Chips label={t('projectDetails.technologies')} items={technologies} />
+          <PillList items={skills} label={t('common.skills')} dashed />
           <div className="project-description-container">
             <PlainText
               text={projectI18n.description}
@@ -208,25 +212,6 @@ export default function ProjectDetails({
             />
           </div>
           <CaseStudy caseStudy={data.caseStudy ?? null} />
-          <div className="project-skills-container">
-            <h2>{t('common.skills')}</h2>
-            <div className="project-skills">
-              {flatSkill.map(
-                (skillI18n: SkillI18n & { skillId: number }, index: number) => (
-                  <div
-                    key={`${skillI18n.skillId}-${skillI18n.locale}`}
-                    className="project-skill"
-                  >
-                    <p>
-                      {skillI18n.label}
-                      {index < flatSkill.length - 1 && <span>|</span>}
-                    </p>
-                  </div>
-                ),
-              )}
-            </div>
-          </div>
-
           <div className="project-link-container">
             {data.link?.flatMap((link: Link) =>
               normalizeTranslations<LinkI18n>(link.i18n).map((linkI18n) => (
