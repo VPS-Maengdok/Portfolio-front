@@ -8,8 +8,8 @@ import Badge from '@/component/ui/badge';
 import Icon,{ IconName } from '@/component/ui/icon';
 import PlainText from '@/component/ui/plainText';
 import RetryButton from '@/component/ui/retryButton';
+import TextLink from '@/component/ui/textLink';
 import { useI18n } from '@/i18n/i18nContext';
-import { Link as LocaleLink } from '@/i18n/navigation';
 import { Country } from '@/types/api/country.type';
 import { Link, LinkI18n } from '@/types/api/link.type';
 import { ProjectDetails as ProjectDetailsData, ProjectDetailsI18n } from '@/types/api/project.type';
@@ -71,18 +71,12 @@ export default function ProjectDetails({
   if (hasError || !data || !projectI18n) {
     return (
       <div className="project-details-container">
-        <LocaleLink
-          href="/projects"
-          className="return"
-          aria-label={t('a11y.back')}
-        >
-          <Icon
-            name="ArrowLeftIcon"
-            className="icon arrow-return"
-            size={24}
-            fill="var(--highlight)"
-          />
-        </LocaleLink>
+        <p className="return">
+          <TextLink href="/projects">
+            <span aria-hidden="true">{'← '}</span>
+            {t('projectDetails.back')}
+          </TextLink>
+        </p>
         <div className="project-details is-loading">
           <h1>{normalizeTitle(t, 'projects.title')}</h1>
           <p role={hasError ? 'alert' : undefined}>
@@ -112,6 +106,10 @@ export default function ProjectDetails({
       ? t('misc.projectType.schoolProject')
       : t('misc.projectType.sideProject');
 
+  const eyebrow = [type, data.creationDate?.slice(0, 4), statusI18n?.label]
+    .filter(Boolean)
+    .join(' · ');
+
   const getLinkHref = (link: UrlHolder): string | undefined => {
     return safeHref(link.url) ?? safeHref(link.repositoryUrl);
   };
@@ -126,29 +124,27 @@ export default function ProjectDetails({
 
   return (
     <div className="project-details-container">
-      <LocaleLink href="/projects" className="return" aria-label={t('a11y.back')}>
-        <Icon
-          name="ArrowLeftIcon"
-          className="icon arrow-return"
-          size={24}
-          fill="var(--highlight)"
-        />
-      </LocaleLink>
+      <p className="return">
+        <TextLink href="/projects">
+          <span aria-hidden="true">{'← '}</span>
+          {t('projectDetails.back')}
+        </TextLink>
+      </p>
       <div className="project-details">
         <div
           ref={cardRef}
           className={`details ${visible ? 'is-visible' : ''}`}
           style={{ transitionDelay: visible ? '80ms' : '0ms' }}
         >
-          <div className="project-tag-container">
-            <p>
-              <span>/</span>
-              {type}
-              <span>/</span>
-            </p>
+          <p className="mb-3 text-eyebrow font-medium uppercase tracking-label text-highlight">
+            {eyebrow}
             {data.caseStudy && (
-              <Badge tone="highlight">{t('projects.caseStudyBadge')}</Badge>
+              <Badge tone="highlight" className="ml-2 align-middle">
+                {t('projects.caseStudyBadge')}
+              </Badge>
             )}
+          </p>
+          <div className="project-tag-container">
             {data.tag?.flatMap((tag: Tag) =>
               normalizeTranslations<TagI18n>(tag.i18n).map((tagI18n) => (
                 <div
@@ -175,14 +171,6 @@ export default function ProjectDetails({
           <div className="project-title-status-container">
             <h1>
               {projectI18n.label}
-              {data.status && statusI18n && (
-                <sup
-                  key={`${data.status.id}-${statusI18n.locale}`}
-                  className="project-status"
-                >
-                  {statusI18n.label}
-                </sup>
-              )}
             </h1>
           </div>
           <div className="project-company-school-container">
