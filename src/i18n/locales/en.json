@@ -23,6 +23,11 @@
     "error": "Unable to fetch the data right now. Please try again later.",
     "caseStudyBadge": "Case study"
   },
+  "projectNeighbors": {
+    "title": "More projects",
+    "previous": "Previous project",
+    "next": "Next project"
+  },
   "projectDetails": {
     "empty": "Looks like the translation is not ready yet... Please, change the language or come back later.",
     "error": "Unable to fetch the data right now. Please try again later.",
