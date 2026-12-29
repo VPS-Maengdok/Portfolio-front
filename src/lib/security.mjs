@@ -1,7 +1,7 @@
 export const CSP_ORIGINS = {
   script: [],
   style: [],
-  img: [],
+  img: ['https://back.maengdok.fr'],
   font: [],
   connect: ['https://back.maengdok.fr'],
   frame: [],
