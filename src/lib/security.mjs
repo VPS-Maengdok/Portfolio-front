@@ -34,7 +34,7 @@ export function parseOrigins(raw) {
   return (raw || '')
     .split(',')
     .map((value) => value.trim())
-    .filter((value) => /^(https?|wss?):\/\/[^\s;,']+$/.test(value));
+    .filter((value) => /^(https?|wss?):\/\/[^\s;,'*]+$/.test(value));
 }
 
 export function buildContentSecurityPolicy({
