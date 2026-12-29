@@ -6,6 +6,7 @@ import PlainText from '@/component/ui/plainText';
 import TextLink from '@/component/ui/textLink';
 import { Link } from '@/i18n/navigation';
 import { Country } from '@/types/api/country.type';
+import { slugOf } from '@/service/projectSlug';
 import { ProjectList } from '@/types/api/project.type';
 import { getTranslations } from 'next-intl/server';
 
@@ -85,7 +86,9 @@ export default async function ProjectCaseItem({
   );
   const shortDescription =
     i18n && 'shortDescription' in i18n ? i18n.shortDescription : null;
-  const href = `/projects/${encodeURIComponent(i18n?.slug || String(project.id))}`;
+  const slug = slugOf(project);
+  const href = `/projects/${encodeURIComponent(slug)}`;
+  const label = i18n?.label || slug;
   const Title = detailed ? 'h2' : 'h3';
 
   return (
@@ -126,10 +129,10 @@ export default async function ProjectCaseItem({
               href={href}
               className="inline-flex min-h-11 items-center no-underline hover:underline hover:decoration-highlight hover:underline-offset-4"
             >
-              {i18n?.label}
+              {label}
             </Link>
           ) : (
-            i18n?.label
+            label
           )}
         </Title>
         <PlainText
