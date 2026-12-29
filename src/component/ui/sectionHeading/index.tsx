@@ -6,6 +6,7 @@ type SectionHeadingProps = {
   eyebrow?: ReactNode;
   lead?: ReactNode;
   className?: string;
+  titleClassName?: string;
   children: ReactNode;
 };
 
@@ -21,6 +22,7 @@ export default function SectionHeading({
   eyebrow,
   lead,
   className = '',
+  titleClassName,
   children,
 }: SectionHeadingProps) {
   const Tag = `h${level}` as const;
@@ -32,7 +34,7 @@ export default function SectionHeading({
           {eyebrow}
         </p>
       ) : null}
-      <Tag id={id} className={`font-display ${sizes[level]}`}>
+      <Tag id={id} className={`font-display ${titleClassName ?? sizes[level]}`}>
         {children}
       </Tag>
       {lead ? <p className="max-w-prose text-lead text-fg-muted">{lead}</p> : null}

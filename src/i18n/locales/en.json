@@ -19,9 +19,18 @@
   },
   "projects": {
     "title": "projects",
-    "empty": "Looks like the translation is not ready yet... Please, change the language or come back later.",
-    "error": "Unable to fetch the data right now. Please try again later.",
-    "caseStudyBadge": "Case study"
+    "caseStudyBadge": "Case study",
+    "pageTitle": "Projects, from need to result.",
+    "pageLead": "Each project shows its context, its technologies and, when available, a case study.",
+    "eyebrow": "01 – Projects",
+    "watermark": "작업",
+    "view": "See the project",
+    "read": "Read the case study",
+    "viewLabel": "See the project {title}",
+    "readLabel": "Read the case study of {title}",
+    "tagsLabel": "Tags",
+    "emptyTitle": "No projects yet",
+    "emptyText": "Projects will be published here as soon as they are ready."
   },
   "projectNeighbors": {
     "title": "More projects",
@@ -348,15 +357,11 @@
       "title": "Featured projects",
       "lead": "A selection of projects, from need to result.",
       "viewAll": "All projects",
-      "tagsLabel": "Tags",
-      "watermark": "작업",
-      "emptyTitle": "No projects yet",
-      "emptyText": "Projects will be published here as soon as they are ready.",
-      "view": "See the project"
+      "watermark": "작업"
     },
     "unavailable": {
       "title": "Service temporarily unavailable",
-      "text": "Projects and availability cannot be loaded right now.",
+      "text": "Projects cannot be loaded right now.",
       "retry": "Try again",
       "status": "Please try again in a few moments."
     }

@@ -26,5 +26,5 @@ export default async function ProjectsPage({
 
   const result = await getProjects(locale);
 
-  return <ProjectList projects={result.data} hasError={result.error !== null} />;
+  return <ProjectList locale={locale} projects={result.data} />;
 }

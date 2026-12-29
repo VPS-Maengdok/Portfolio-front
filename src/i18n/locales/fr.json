@@ -19,9 +19,18 @@
   },
   "projects": {
     "title": "projets",
-    "empty": "Il semblerait que la traduction ne soit pas encore prête... Passez sur une autre langue ou revenez plus tard.",
-    "error": "Impossible de récupérer les données pour le moment. Réessayez plus tard.",
-    "caseStudyBadge": "Étude de cas"
+    "caseStudyBadge": "Étude de cas",
+    "pageTitle": "Projets, du besoin au résultat.",
+    "pageLead": "Chaque projet présente son contexte, ses technologies et, quand il existe, une étude de cas.",
+    "eyebrow": "01 – Projets",
+    "watermark": "작업",
+    "view": "Voir le projet",
+    "read": "Lire l'étude",
+    "viewLabel": "Voir le projet {title}",
+    "readLabel": "Lire l'étude du projet {title}",
+    "tagsLabel": "Étiquettes",
+    "emptyTitle": "Aucun projet pour le moment",
+    "emptyText": "Les projets seront publiés ici dès qu'ils seront prêts."
   },
   "projectNeighbors": {
     "title": "Autres projets",
@@ -348,15 +357,11 @@
       "title": "Projets mis en avant",
       "lead": "Une sélection de projets, du besoin au résultat.",
       "viewAll": "Tous les projets",
-      "tagsLabel": "Étiquettes",
-      "watermark": "작업",
-      "emptyTitle": "Aucun projet pour le moment",
-      "emptyText": "Les projets seront publiés ici dès qu'ils seront prêts.",
-      "view": "Voir le projet"
+      "watermark": "작업"
     },
     "unavailable": {
       "title": "Service momentanément indisponible",
-      "text": "Les projets et la disponibilité ne peuvent pas être chargés pour le moment.",
+      "text": "Les projets ne peuvent pas être chargés pour le moment.",
       "retry": "Réessayer",
       "status": "Réessayez dans quelques instants."
     }
