@@ -367,7 +367,7 @@
     },
     "unavailable": {
       "title": "Service momentanément indisponible",
-      "text": "Les projets et la disponibilité ne peuvent pas être chargés pour le moment.",
+      "text": "Les projets ne peuvent pas être chargés pour le moment.",
       "retry": "Réessayer",
       "status": "Réessayez dans quelques instants."
     }

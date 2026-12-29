@@ -367,7 +367,7 @@
     },
     "unavailable": {
       "title": "Service temporarily unavailable",
-      "text": "Projects and availability cannot be loaded right now.",
+      "text": "Projects cannot be loaded right now.",
       "retry": "Try again",
       "status": "Please try again in a few moments."
     }
