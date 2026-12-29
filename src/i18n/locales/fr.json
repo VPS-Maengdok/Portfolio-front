@@ -21,7 +21,16 @@
     "title": "projets",
     "empty": "Il semblerait que la traduction ne soit pas encore prête... Passez sur une autre langue ou revenez plus tard.",
     "error": "Impossible de récupérer les données pour le moment. Réessayez plus tard.",
-    "caseStudyBadge": "Étude de cas"
+    "caseStudyBadge": "Étude de cas",
+    "pageTitle": "Projets, du besoin au résultat.",
+    "pageLead": "Chaque projet présente son contexte, ses technologies et, quand il existe, une étude de cas.",
+    "eyebrow": "01 – Projets",
+    "watermark": "작업",
+    "view": "Voir le projet",
+    "read": "Lire l'étude",
+    "tagsLabel": "Étiquettes",
+    "emptyTitle": "Aucun projet pour le moment",
+    "emptyText": "Les projets seront publiés ici dès qu'ils seront prêts."
   },
   "projectNeighbors": {
     "title": "Autres projets",

@@ -21,7 +21,16 @@
     "title": "projects",
     "empty": "Looks like the translation is not ready yet... Please, change the language or come back later.",
     "error": "Unable to fetch the data right now. Please try again later.",
-    "caseStudyBadge": "Case study"
+    "caseStudyBadge": "Case study",
+    "pageTitle": "Projects, from need to result.",
+    "pageLead": "Each project shows its context, its technologies and, when available, a case study.",
+    "eyebrow": "01 – Projects",
+    "watermark": "작업",
+    "view": "See the project",
+    "read": "Read the case study",
+    "tagsLabel": "Tags",
+    "emptyTitle": "No projects yet",
+    "emptyText": "Projects will be published here as soon as they are ready."
   },
   "projectNeighbors": {
     "title": "More projects",
