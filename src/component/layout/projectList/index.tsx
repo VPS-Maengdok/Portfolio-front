@@ -38,9 +38,9 @@ export default async function ProjectList({
           {t('pageTitle')}
         </SectionHeading>
         {projects === null ? (
-          <ProjectsUnavailable locale={locale} />
+          <ProjectsUnavailable locale={locale} headingLevel={2} />
         ) : projects.length === 0 ? (
-          <ProjectsEmpty locale={locale} />
+          <ProjectsEmpty locale={locale} headingLevel={2} />
         ) : (
           <ol>
             {projects.map((project, index) => (
