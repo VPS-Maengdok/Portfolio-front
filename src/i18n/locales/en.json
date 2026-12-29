@@ -19,8 +19,6 @@
   },
   "projects": {
     "title": "projects",
-    "empty": "Looks like the translation is not ready yet... Please, change the language or come back later.",
-    "error": "Unable to fetch the data right now. Please try again later.",
     "caseStudyBadge": "Case study",
     "pageTitle": "Projects, from need to result.",
     "pageLead": "Each project shows its context, its technologies and, when available, a case study.",
@@ -359,11 +357,7 @@
       "title": "Featured projects",
       "lead": "A selection of projects, from need to result.",
       "viewAll": "All projects",
-      "tagsLabel": "Tags",
-      "watermark": "작업",
-      "emptyTitle": "No projects yet",
-      "emptyText": "Projects will be published here as soon as they are ready.",
-      "view": "See the project"
+      "watermark": "작업"
     },
     "unavailable": {
       "title": "Service temporarily unavailable",
