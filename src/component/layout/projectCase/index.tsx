@@ -98,7 +98,7 @@ export default async function ProjectCaseItem({
     >
       <span
         aria-hidden="true"
-        className="font-display text-heading-1 leading-none text-accent"
+        className="font-display text-heading-1 font-medium leading-none text-accent"
       >
         {`0${index + 1}`}
       </span>
