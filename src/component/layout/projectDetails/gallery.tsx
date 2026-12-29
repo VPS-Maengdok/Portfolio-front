@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { normalizeList } from '@/app/utils/normalizer/list.normalizer';
 import Container from '@/component/ui/container';
 import Rule from '@/component/ui/rule';
 import { safeHref } from '@/app/utils/url/safeHref.mjs';
@@ -6,7 +7,7 @@ import { Picture } from '@/types/api/picture.type';
 
 type GalleryProps = {
   title: string;
-  pictures: Picture[] | null | undefined;
+  pictures: Picture[] | Picture | null | undefined;
 };
 
 const FALLBACK_WIDTH = 1600;
@@ -14,7 +15,7 @@ const FALLBACK_HEIGHT = 1000;
 
 export default function Gallery({ title, pictures }: GalleryProps) {
   const items =
-    pictures?.flatMap((picture) => {
+    normalizeList(pictures).flatMap((picture) => {
       const src = safeHref(picture.url);
       return src
         ? [
@@ -28,7 +29,7 @@ export default function Gallery({ title, pictures }: GalleryProps) {
             },
           ]
         : [];
-    }) ?? [];
+    });
 
   if (items.length === 0) return null;
 

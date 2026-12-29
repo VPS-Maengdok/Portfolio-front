@@ -34,7 +34,7 @@ export type ProjectBase = {
   skill: Skill[];
   technology: Technology[];
   tag: Tag[];
-  picture: Picture[];
+  picture: Picture[] | Picture | null;
   link: Link[];
   creationDate: string | null;
   curriculum: number | null;
