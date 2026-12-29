@@ -1,7 +1,8 @@
+import ProjectsEmpty from '@/component/layout/projectCase/empty';
+import ProjectsUnavailable from '@/component/layout/projectCase/unavailable';
 import { getProjectKind } from '@/app/utils/project/kind';
 import { normalizeTranslations } from '@/app/utils/normalizer/translation.normalizer';
 import Badge from '@/component/ui/badge';
-import RetryButton from '@/component/ui/retryButton';
 import Container from '@/component/ui/container';
 import SectionHeading from '@/component/ui/sectionHeading';
 import TextLink from '@/component/ui/textLink';
@@ -23,10 +24,6 @@ export default async function FeaturedProjects({
   const t = await getTranslations({ locale, namespace: 'home.projects' });
   const misc = await getTranslations({ locale, namespace: 'misc.projectType' });
   const nav = await getTranslations({ locale, namespace: 'shell.nav' });
-  const unavailable = await getTranslations({
-    locale,
-    namespace: 'home.unavailable',
-  });
 
   const featured = [...(projects ?? [])]
     .sort((a, b) => {
@@ -51,20 +48,9 @@ export default async function FeaturedProjects({
           {t('title')}
         </SectionHeading>
         {projects === null ? (
-          <div
-            role="status"
-            className="flex max-w-prose flex-col items-start gap-3 border border-border border-l-4 border-l-accent bg-surface-raised p-6"
-          >
-            <h3 className="font-display text-heading-3">{unavailable('title')}</h3>
-            <p>{unavailable('text')}</p>
-            <p className="text-fg-muted">{unavailable('status')}</p>
-            <RetryButton label={unavailable('retry')} />
-          </div>
+          <ProjectsUnavailable locale={locale} />
         ) : featured.length === 0 ? (
-          <div className="flex max-w-prose flex-col gap-2">
-            <h3 className="font-display text-heading-3">{t('emptyTitle')}</h3>
-            <p className="text-fg-muted">{t('emptyText')}</p>
-          </div>
+          <ProjectsEmpty locale={locale} />
         ) : (
           <>
             <ol>
