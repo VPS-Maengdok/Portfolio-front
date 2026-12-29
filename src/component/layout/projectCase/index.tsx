@@ -100,7 +100,7 @@ export default async function ProjectCaseItem({
         aria-hidden="true"
         className="font-display text-heading-1 font-medium leading-none text-accent"
       >
-        {`0${index + 1}`}
+        {String(index + 1).padStart(2, '0')}
       </span>
       <div className="flex flex-col gap-3">
         <p
