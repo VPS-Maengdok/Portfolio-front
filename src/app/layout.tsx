@@ -52,7 +52,7 @@ export default async function RootLayout({
   }
 
   return (
-    <html lang={locale} data-theme={preference}>
+    <html lang={locale} data-theme={preference} data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );
