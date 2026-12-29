@@ -3,6 +3,8 @@ export type Picture = {
   label: string | null;
   slug: string | null;
   path: string | null;
+  url: string | null;
+  alt: string | null;
   mimeType: string | null;
   bytesSize: number | null;
   width: number | null;

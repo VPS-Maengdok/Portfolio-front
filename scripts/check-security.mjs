@@ -103,6 +103,8 @@ check(directive(production, 'default-src').join() === "'self'", 'default-src is 
 check(production.includes('upgrade-insecure-requests'), 'production CSP lacks upgrade-insecure-requests');
 check(!development.includes('upgrade-insecure-requests'), 'development CSP forces https');
 check(directive(production, 'connect-src').includes('https://back.maengdok.fr'), 'connect-src lacks the back-end origin');
+check(CSP_ORIGINS.img.join() === 'https://back.maengdok.fr', `img-src origins differ from the back-end uploads origin: ${CSP_ORIGINS.img}`);
+check(directive(production, 'img-src').includes('https://back.maengdok.fr'), 'img-src lacks the back-end uploads origin');
 check(!/umami/.test(JSON.stringify(CSP_ORIGINS)), 'analytics origin must not be allowed yet');
 check(!/\*/.test(production.replace(/'strict-dynamic'/g, '')), 'CSP contains a wildcard');
 check(parseOrigins('http://localhost:8000, javascript:alert(1), ws://x;y').join() === 'http://localhost:8000', 'parseOrigins accepts an invalid origin');
