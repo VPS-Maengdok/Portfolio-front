@@ -32,6 +32,7 @@
     "empty": "Looks like the translation is not ready yet... Please, change the language or come back later.",
     "error": "Unable to fetch the data right now. Please try again later.",
     "back": "All projects",
+    "example": "example",
     "description": "Overview",
     "links": "Links",
     "technologies": "Technologies",
