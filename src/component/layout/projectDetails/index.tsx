@@ -193,6 +193,14 @@ export default function ProjectDetails({
         >
           <p className="mb-3 text-eyebrow font-medium uppercase tracking-label text-highlight">
             {eyebrow}
+            {data.isExample && (
+              <Badge
+                tone="highlight"
+                className="ml-2 border-dashed align-middle"
+              >
+                {t('projectDetails.example')}
+              </Badge>
+            )}
             {data.caseStudy && (
               <Badge tone="highlight" className="ml-2 align-middle">
                 {t('projects.caseStudyBadge')}
@@ -204,6 +212,11 @@ export default function ProjectDetails({
               {projectI18n.label}
             </h1>
           </div>
+          {projectI18n.shortDescription?.trim() ? (
+            <p className="mb-4 max-w-prose whitespace-pre-line text-lead text-fg-muted">
+              {projectI18n.shortDescription.trim()}
+            </p>
+          ) : null}
           <PillList items={tags} />
           <Chips label={t('projectDetails.technologies')} items={technologies} />
           <PillList items={skills} label={t('common.skills')} dashed />

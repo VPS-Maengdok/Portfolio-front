@@ -43,8 +43,14 @@ export async function generateMetadata({
       `/projects/${encodeURIComponent(slugs.get(candidate as LocaleType) ?? '')}`,
     );
 
+  const detailI18n = Array.isArray(detail.data?.i18n)
+    ? detail.data.i18n[0]
+    : detail.data?.i18n;
+  const description = detailI18n?.shortDescription?.replace(/\s+/g, ' ').trim();
+
   return {
     title: i18n?.label,
+    ...(description ? { description } : {}),
     alternates: {
       canonical: pathFor(
         locale,
