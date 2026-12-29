@@ -20,6 +20,7 @@ import { Tag, TagI18n } from '@/types/api/tag.type';
 import { Technology } from '@/types/api/technology.type';
 import { useEffect, useRef, useState } from 'react';
 import CaseStudy from './caseStudy';
+import Gallery from './gallery';
 import PillList from './pillList';
 import './style.css';
 
@@ -239,6 +240,7 @@ export default function ProjectDetails({
               ))}
             </div>
           ) : null}
+          <Gallery title={t('projectDetails.gallery')} pictures={data.picture} />
           {projectI18n.description?.trim() ? (
             <section
               aria-labelledby="project-description-title"
