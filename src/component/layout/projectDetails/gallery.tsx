@@ -1,4 +1,6 @@
 import Image from 'next/image';
+import Container from '@/component/ui/container';
+import Rule from '@/component/ui/rule';
 import { safeHref } from '@/app/utils/url/safeHref.mjs';
 import { Picture } from '@/types/api/picture.type';
 
@@ -31,30 +33,35 @@ export default function Gallery({ title, pictures }: GalleryProps) {
   if (items.length === 0) return null;
 
   return (
-    <section aria-labelledby="project-gallery-title" className="mt-10">
-      <h2
-        id="project-gallery-title"
-        className="mb-6 font-display text-heading-2"
-      >
-        {title}
-      </h2>
-      <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-[1.2rem]">
-        {items.map((item, index) => (
-          <li key={item.id}>
-            <figure className="m-0">
-              <Image
-                src={item.src}
-                alt={item.alt}
-                width={item.width}
-                height={item.height}
-                loading={index === 0 ? 'eager' : 'lazy'}
-                unoptimized
-                className="h-auto w-full border border-border"
-              />
-            </figure>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <>
+      <Rule />
+      <section aria-labelledby="project-gallery-title" className="relative">
+        <Container className="py-12 md:py-16">
+          <h2
+            id="project-gallery-title"
+            className="mb-6 font-display text-heading-2"
+          >
+            {title}
+          </h2>
+          <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-[1.2rem]">
+            {items.map((item, index) => (
+              <li key={item.id}>
+                <figure className="m-0">
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    width={item.width}
+                    height={item.height}
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    unoptimized
+                    className="h-auto w-full border border-border"
+                  />
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+    </>
   );
 }
