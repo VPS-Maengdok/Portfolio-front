@@ -1,5 +1,6 @@
 'use client';
 
+import { useLocalePaths } from '@/app/utils/localeAlternates/store';
 import { useI18n } from '@/i18n/i18nContext';
 import { Link, usePathname } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
@@ -13,6 +14,7 @@ let pendingFocus: { locale: string; armedAt: number } | null = null;
 export default function LocaleSwitcher({ label }: { label?: string }) {
   const { locale, t } = useI18n();
   const pathname = usePathname();
+  const localePaths = useLocalePaths();
   const list = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
@@ -36,7 +38,7 @@ export default function LocaleSwitcher({ label }: { label?: string }) {
         {routing.locales.map((code) => (
           <li key={code}>
             <Link
-              href={pathname}
+              href={localePaths?.[code] ?? pathname}
               locale={code}
               lang={code}
               hrefLang={code}
