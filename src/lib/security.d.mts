@@ -17,5 +17,6 @@ export function buildContentSecurityPolicy(options: {
   nonce: string;
   isProduction: boolean;
   extraConnect?: string[];
+  extraImg?: string[];
   origins?: Origins;
 }): string;

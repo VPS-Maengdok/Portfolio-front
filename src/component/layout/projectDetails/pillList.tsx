@@ -17,7 +17,7 @@ export default function PillList({ items, label, dashed = false }: PillListProps
       {items.map((item) => (
         <li
           key={item.id}
-          className={`rounded-pill border px-[0.65rem] py-[0.15rem] text-[0.78rem] text-fg-muted ${dashed ? 'border-dashed border-border' : 'border-border'}`}
+          className={`rounded-pill border px-[0.65rem] py-[0.15rem] text-eyebrow text-fg-muted border-border ${dashed ? 'border-dashed' : ''}`}
         >
           {item.label}
         </li>

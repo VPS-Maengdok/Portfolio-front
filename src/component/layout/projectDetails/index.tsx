@@ -6,6 +6,9 @@ import { normalizeTitle } from '@/app/utils/normalizer/title.normalizer';
 import { normalizeTranslations } from '@/app/utils/normalizer/translation.normalizer';
 import Badge from '@/component/ui/badge';
 import { buttonClasses } from '@/component/ui/button';
+import Container from '@/component/ui/container';
+import Rule from '@/component/ui/rule';
+import Watermark from '@/component/ui/watermark';
 import Chips from '@/component/layout/resume/chips';
 import PlainText from '@/component/ui/plainText';
 import RetryButton from '@/component/ui/retryButton';
@@ -18,11 +21,9 @@ import { Skill, SkillI18n } from '@/types/api/skill.type';
 import { StatusI18n } from '@/types/api/status.type';
 import { Tag, TagI18n } from '@/types/api/tag.type';
 import { Technology } from '@/types/api/technology.type';
-import { useEffect, useRef, useState } from 'react';
 import CaseStudy from './caseStudy';
 import Gallery from './gallery';
 import PillList from './pillList';
-import './style.css';
 
 type ProjectDetailsProps = {
   project: ProjectDetailsData | null;
@@ -37,29 +38,6 @@ export default function ProjectDetails({
   hasError,
 }: ProjectDetailsProps) {
   const { t } = useI18n();
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const node = cardRef.current;
-    if (!node) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.2, rootMargin: '0px 0px -10% 0px' },
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [data]);
-
   const projectI18n: ProjectDetailsI18n | null = !data
     ? null
     : Array.isArray(data.i18n)
@@ -68,21 +46,23 @@ export default function ProjectDetails({
 
   if (hasError || !data || !projectI18n) {
     return (
-      <div className="project-details-container">
-        <p className="return">
+      <Container className="flex flex-col gap-6 py-10 md:py-14">
+        <p>
           <TextLink href="/projects">
             <span aria-hidden="true">{'← '}</span>
             {t('projectDetails.back')}
           </TextLink>
         </p>
-        <div className="project-details is-loading">
-          <h1>{normalizeTitle(t, 'projects.title')}</h1>
+        <div className="flex flex-col items-start gap-4">
+          <h1 className="font-display text-heading-1">
+            {normalizeTitle(t, 'projects.title')}
+          </h1>
           <p role={hasError ? 'alert' : undefined}>
             {t(hasError ? 'projectDetails.error' : 'projectDetails.empty')}
           </p>
           {hasError ? <RetryButton label={t('home.unavailable.retry')} /> : null}
         </div>
-      </div>
+      </Container>
     );
   }
 
@@ -179,19 +159,16 @@ export default function ProjectDetails({
     ) ?? [];
 
   return (
-    <div className="project-details-container">
-      <p className="return">
-        <TextLink href="/projects">
-          <span aria-hidden="true">{'← '}</span>
-          {t('projectDetails.back')}
-        </TextLink>
-      </p>
-      <div className="project-details">
-        <div
-          ref={cardRef}
-          className={`details ${visible ? 'is-visible' : ''}`}
-          style={{ transitionDelay: visible ? '80ms' : '0ms' }}
-        >
+    <div className="relative overflow-hidden">
+      <Watermark glyph={t('projectDetails.watermark')} />
+      <Container className="relative flex flex-col gap-6 pb-12 pt-10 md:pb-16 md:pt-14">
+        <p>
+          <TextLink href="/projects">
+            <span aria-hidden="true">{'← '}</span>
+            {t('projectDetails.back')}
+          </TextLink>
+        </p>
+        <header className="flex flex-col">
           <p className="mb-3 text-eyebrow font-medium uppercase tracking-label text-highlight">
             {eyebrow}
             {data.isExample && (
@@ -208,11 +185,9 @@ export default function ProjectDetails({
               </Badge>
             )}
           </p>
-          <div className="project-title-status-container">
-            <h1>
-              {projectI18n.label}
-            </h1>
-          </div>
+          <h1 className="mb-[1.2rem] mt-[0.4rem] break-words font-display text-[length:clamp(2.4rem,6vw,4.6rem)] font-medium leading-[1.1] [&:lang(ko)]:leading-[1.3]">
+            {projectI18n.label}
+          </h1>
           {projectI18n.shortDescription?.trim() ? (
             <p className="mb-4 max-w-prose whitespace-pre-line text-lead text-fg-muted">
               {projectI18n.shortDescription.trim()}
@@ -240,12 +215,14 @@ export default function ProjectDetails({
               ))}
             </div>
           ) : null}
-          <Gallery title={t('projectDetails.gallery')} pictures={data.picture} />
-          {projectI18n.description?.trim() ? (
-            <section
-              aria-labelledby="project-description-title"
-              className="project-description-container"
-            >
+        </header>
+      </Container>
+      <Gallery title={t('projectDetails.gallery')} pictures={data.picture} />
+      {projectI18n.description?.trim() ? (
+        <>
+          <Rule />
+          <section aria-labelledby="project-description-title" className="relative">
+            <Container className="py-12 md:py-16">
               <h2
                 id="project-description-title"
                 className="mb-6 font-display text-heading-2"
@@ -254,13 +231,13 @@ export default function ProjectDetails({
               </h2>
               <PlainText
                 text={projectI18n.description}
-                className="project-description flex flex-col gap-4"
+                className="flex max-w-prose flex-col gap-4 text-fg-muted"
               />
-            </section>
-          ) : null}
-          <CaseStudy caseStudy={data.caseStudy ?? null} />
-        </div>
-      </div>
+            </Container>
+          </section>
+        </>
+      ) : null}
+      <CaseStudy caseStudy={data.caseStudy ?? null} />
     </div>
   );
 }

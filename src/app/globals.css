@@ -9,7 +9,7 @@
     background-color: var(--canvas);
     color: var(--fg);
     font-family: var(--font-sans);
-    scroll-padding-top: 4.5rem;
+    scroll-padding-top: 3.75rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -53,6 +53,12 @@
     font-family: var(--font-display);
     font-weight: 700;
     color: var(--fg);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 500;
   }
 
   h1 {

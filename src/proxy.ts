@@ -14,6 +14,7 @@ export default function proxy(request: NextRequest) {
   const policy = buildContentSecurityPolicy({
     nonce,
     isProduction,
+    extraImg: parseOrigins(process.env.CSP_IMG_ORIGINS),
     extraConnect: [
       ...parseOrigins(process.env.CSP_CONNECT_ORIGINS),
       ...parseOrigins(devSocketOrigins.join(',')),

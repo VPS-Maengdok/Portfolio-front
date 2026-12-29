@@ -33,8 +33,3 @@ summary:focus-visible {
   position: absolute;
   inset: 0;
 }
-
-.return {
-  display: block;
-  width: fit-content;
-}

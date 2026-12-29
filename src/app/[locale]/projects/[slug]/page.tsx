@@ -1,3 +1,4 @@
+import LocaleAlternates from '@/component/ui/localeAlternates';
 import ProjectDetails from '@/component/layout/projectDetails';
 import ProjectNeighbors from '@/component/layout/projectNeighbors';
 import { redirect } from '@/i18n/navigation';
@@ -106,8 +107,17 @@ export default async function ProjectPage({
 
   const detail = await getProject(resolved.project.id, locale);
 
+  const localePaths = Object.fromEntries(
+    (detail.data?.alternates ?? []).flatMap((alternate) =>
+      alternate.slug
+        ? [[alternate.locale, `/projects/${encodeURIComponent(alternate.slug)}`]]
+        : [],
+    ),
+  );
+
   return (
     <>
+      <LocaleAlternates paths={localePaths} />
       <ProjectDetails project={detail.data} hasError={detail.error !== null} />
       <ProjectNeighbors locale={locale} projectId={resolved.project.id} />
     </>
