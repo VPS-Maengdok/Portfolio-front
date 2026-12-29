@@ -185,7 +185,7 @@ export default function ProjectDetails({
               </Badge>
             )}
           </p>
-          <h1 className="mb-4 break-words font-display text-display">
+          <h1 className="mb-[1.2rem] mt-[0.4rem] break-words font-display text-[length:clamp(2.4rem,6vw,4.6rem)] font-medium leading-[1.1] [&:lang(ko)]:leading-[1.3]">
             {projectI18n.label}
           </h1>
           {projectI18n.shortDescription?.trim() ? (
