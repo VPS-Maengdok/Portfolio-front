@@ -148,10 +148,10 @@ export default async function ProjectCaseItem({
         {detailed ? (
           <Chips label={details('technologies')} items={technologies} />
         ) : null}
-        <p>
+        <p className={detailed ? '-mt-3' : undefined}>
           <TextLink
             href={href}
-            className={detailed ? 'inline-flex min-h-11 items-center' : ''}
+            className={detailed ? 'inline-flex min-h-11 items-start' : ''}
             aria-label={
               detailed
                 ? t(project.hasCaseStudy ? 'readLabel' : 'viewLabel', { title: label })
