@@ -41,8 +41,12 @@ export function buildContentSecurityPolicy({
   nonce,
   isProduction,
   extraConnect = [],
+  extraImg = [],
   origins = CSP_ORIGINS,
 }) {
+  const imgExtras = isProduction
+    ? extraImg.filter((origin) => origin.startsWith('https://'))
+    : extraImg;
   const scriptDev = isProduction ? [] : ["'unsafe-eval'"];
   const styleElem = isProduction
     ? ["'self'", `'nonce-${nonce}'`, ...origins.style]
@@ -59,7 +63,7 @@ export function buildContentSecurityPolicy({
     'style-src': ["'self'", ...origins.style],
     'style-src-elem': styleElem,
     'style-src-attr': ["'unsafe-inline'"],
-    'img-src': ["'self'", 'data:', 'blob:', ...origins.img],
+    'img-src': ["'self'", 'data:', 'blob:', ...origins.img, ...imgExtras],
     'font-src': ["'self'", ...origins.font],
     'connect-src': ["'self'", ...origins.connect, ...extraConnect],
     'frame-src': origins.frame.length > 0 ? origins.frame : ["'none'"],
