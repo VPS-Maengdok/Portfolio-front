@@ -156,6 +156,11 @@ export default async function ProjectCaseItem({
           <TextLink
             href={href}
             className={detailed ? 'inline-flex min-h-11 items-center' : ''}
+            aria-label={
+              detailed
+                ? t(project.hasCaseStudy ? 'readLabel' : 'viewLabel', { title: label })
+                : undefined
+            }
           >
             {t(detailed && project.hasCaseStudy ? 'read' : 'view')}
           </TextLink>

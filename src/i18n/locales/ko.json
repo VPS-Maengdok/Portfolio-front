@@ -28,6 +28,8 @@
     "watermark": "작업",
     "view": "프로젝트 보기",
     "read": "사례 보기",
+    "viewLabel": "{title} 프로젝트 보기",
+    "readLabel": "{title} 사례 보기",
     "tagsLabel": "태그",
     "emptyTitle": "아직 프로젝트가 없습니다",
     "emptyText": "프로젝트가 준비되는 대로 이곳에 게시됩니다."

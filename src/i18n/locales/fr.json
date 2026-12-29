@@ -28,6 +28,8 @@
     "watermark": "작업",
     "view": "Voir le projet",
     "read": "Lire l'étude",
+    "viewLabel": "Voir le projet {title}",
+    "readLabel": "Lire l'étude du projet {title}",
     "tagsLabel": "Étiquettes",
     "emptyTitle": "Aucun projet pour le moment",
     "emptyText": "Les projets seront publiés ici dès qu'ils seront prêts."
