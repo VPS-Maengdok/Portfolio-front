@@ -44,7 +44,7 @@ export default function Gallery({ title, pictures }: GalleryProps) {
             {title}
           </h2>
           <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-[1.2rem]">
-            {items.map((item, index) => (
+            {items.map((item) => (
               <li key={item.id}>
                 <figure className="m-0">
                   <Image
@@ -52,7 +52,7 @@ export default function Gallery({ title, pictures }: GalleryProps) {
                     alt={item.alt}
                     width={item.width}
                     height={item.height}
-                    loading={index === 0 ? 'eager' : 'lazy'}
+                    loading="lazy"
                     unoptimized
                     className="h-auto w-full border border-border"
                   />
