@@ -94,11 +94,7 @@ export default async function ProjectCaseItem({
 
   return (
     <li
-      className={`grid gap-4 border-t border-border py-10 ${
-        detailed
-          ? 'grid-cols-[3rem_1fr] gap-x-6 min-[900px]:grid-cols-[5rem_1fr] min-[900px]:gap-x-12'
-          : 'md:grid-cols-[5rem_1fr] md:gap-12'
-      }`}
+      className="grid grid-cols-[3rem_1fr] gap-x-6 border-t border-border py-10 min-[900px]:grid-cols-[5rem_1fr] min-[900px]:gap-x-12"
     >
       <span
         aria-hidden="true"
@@ -106,7 +102,7 @@ export default async function ProjectCaseItem({
       >
         {String(index + 1).padStart(2, '0')}
       </span>
-      <div className="flex flex-col gap-3">
+      <div className="flex min-w-0 flex-col gap-3">
         <p
           className={`text-eyebrow font-medium uppercase tracking-label ${
             detailed ? 'text-highlight' : 'text-support'
