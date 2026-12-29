@@ -42,8 +42,7 @@ export default function CaseStudy({ caseStudy }: CaseStudyProps) {
         <Container className="flex flex-col gap-6 py-12 md:py-16">
           <div>
             <p className="mb-3 text-eyebrow font-medium uppercase tracking-label text-highlight">
-              {'02 – '}
-              {t('projectDetails.caseStudy')}
+              {t('projectDetails.caseStudyLabel')}
             </p>
             <h2 id="project-case-study-title" className="font-display text-heading-2">
               {t('projectDetails.caseStudy')}
