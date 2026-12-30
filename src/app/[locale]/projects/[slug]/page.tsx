@@ -48,16 +48,20 @@ export async function generateMetadata({
   const detailI18n = Array.isArray(detail.data?.i18n)
     ? detail.data.i18n[0]
     : detail.data?.i18n;
-  const rawDescription = detailI18n?.shortDescription;
-  const description = rawDescription ? truncateDescription(rawDescription) : undefined;
+  const siteDescription = (await getTranslations({ locale, namespace: 'meta' }))(
+    'description',
+  );
+  const description = truncateDescription(
+    detailI18n?.shortDescription?.trim() || siteDescription,
+  );
   const brand = (await getTranslations({ locale, namespace: 'shell.brand' }))('name');
 
   return {
     title: i18n?.label,
-    ...(description ? { description } : {}),
+    description,
     openGraph: {
       title: `${i18n?.label} | ${brand}`,
-      ...(description ? { description } : {}),
+      description,
       type: 'website',
       siteName: brand,
       locale: openGraphLocale(locale),
@@ -65,7 +69,7 @@ export async function generateMetadata({
     twitter: {
       card: 'summary',
       title: `${i18n?.label} | ${brand}`,
-      ...(description ? { description } : {}),
+      description,
     },
     alternates: {
       canonical: pathFor(
