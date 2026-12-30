@@ -9,7 +9,7 @@
     background-color: var(--canvas);
     color: var(--fg);
     font-family: var(--font-sans);
-    scroll-padding-top: 3.75rem;
+    scroll-padding-top: var(--header-height);
     -webkit-text-size-adjust: 100%;
   }
 

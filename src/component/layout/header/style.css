@@ -9,7 +9,7 @@
 
 .site-header-bar {
   display: flex;
-  min-height: 3.75rem;
+  min-height: var(--header-bar-height);
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
@@ -136,7 +136,7 @@
     left: 0;
     right: 0;
     display: block;
-    max-height: calc(100dvh - 3.75rem);
+    max-height: calc(100dvh - var(--header-height));
     overflow-y: auto;
     background-color: var(--canvas);
     border-bottom: 1px solid var(--border);
