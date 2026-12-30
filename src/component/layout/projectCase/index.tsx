@@ -74,11 +74,11 @@ export default async function ProjectCaseItem({
     .join(' · ');
 
   const tags = project.tag.flatMap((tag) =>
-    normalizeTranslations(tag.i18n).flatMap((tagI18n) =>
-      tagI18n.label
-        ? [{ id: `${tag.id}-${tagI18n.locale}`, label: tagI18n.label }]
-        : [],
-    ),
+    normalizeTranslations(tag.i18n).flatMap((tagI18n) => {
+      const label = tagI18n.label?.trim();
+
+      return label ? [{ id: `${tag.id}-${tagI18n.locale}`, label }] : [];
+    }),
   );
   const technologies = project.technology.flatMap((technology) =>
     technology.label
