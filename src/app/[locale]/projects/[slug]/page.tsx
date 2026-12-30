@@ -7,7 +7,8 @@ import { hasLocale } from 'next-intl';
 import { LocaleType } from '@/types/i18n/locale.type';
 import { getProject } from '@/service/api/project.api';
 import { decodeSlug, resolveProject } from '@/service/projectSlug';
-import { pathFor } from '@/lib/seo';
+import { openGraphLocale, pathFor, truncateDescription } from '@/lib/seo';
+import { getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
@@ -47,11 +48,25 @@ export async function generateMetadata({
   const detailI18n = Array.isArray(detail.data?.i18n)
     ? detail.data.i18n[0]
     : detail.data?.i18n;
-  const description = detailI18n?.shortDescription?.replace(/\s+/g, ' ').trim();
+  const rawDescription = detailI18n?.shortDescription;
+  const description = rawDescription ? truncateDescription(rawDescription) : undefined;
+  const brand = (await getTranslations({ locale, namespace: 'shell.brand' }))('name');
 
   return {
     title: i18n?.label,
     ...(description ? { description } : {}),
+    openGraph: {
+      title: `${i18n?.label} | ${brand}`,
+      ...(description ? { description } : {}),
+      type: 'website',
+      siteName: brand,
+      locale: openGraphLocale(locale),
+    },
+    twitter: {
+      card: 'summary',
+      title: `${i18n?.label} | ${brand}`,
+      ...(description ? { description } : {}),
+    },
     alternates: {
       canonical: pathFor(
         locale,

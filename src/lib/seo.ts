@@ -28,3 +28,19 @@ export function localizedAlternates(
 }
 
 export const openGraphLocale = (locale: string) => OG_LOCALE[locale];
+
+const META_DESCRIPTION_MAX = 160;
+
+export function truncateDescription(
+  text: string,
+  max = META_DESCRIPTION_MAX,
+): string {
+  const chars = Array.from(text.replace(/\s+/g, ' ').trim());
+  if (chars.length <= max) return chars.join('');
+
+  const head = chars.slice(0, max - 1);
+  const lastSpace = head.lastIndexOf(' ');
+  const cut = chars[max - 1] === ' ' || lastSpace <= 0 ? head : head.slice(0, lastSpace);
+
+  return `${cut.join('').replace(/[\s,;:.\-–—·/(\[«"'“‘!?]+$/u, '')}…`;
+}
