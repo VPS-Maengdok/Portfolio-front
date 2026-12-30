@@ -24,7 +24,7 @@ export default function Badge({
 }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center justify-center gap-1.5 rounded-pill border px-badge-x py-badge-y text-center text-caption leading-normal print:border-border print:bg-transparent print:text-fg ${tones[tone]} ${className}`}
+      className={`inline-flex items-center justify-center gap-1.5 rounded-pill border px-badge-x py-badge-y text-center text-caption font-normal leading-normal print:border-border print:bg-transparent print:text-fg ${tones[tone]} ${className}`}
     >
       {icon ? (
         <span aria-hidden="true" className="inline-flex shrink-0 items-center print:hidden">
