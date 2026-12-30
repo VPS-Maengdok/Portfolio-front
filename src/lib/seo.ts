@@ -42,5 +42,5 @@ export function truncateDescription(
   const lastSpace = head.lastIndexOf(' ');
   const cut = chars[max - 1] === ' ' || lastSpace <= 0 ? head : head.slice(0, lastSpace);
 
-  return `${cut.join('').replace(/[\s,;:.\-–—·/(\[«"'“‘!?]+$/u, '')}…`;
+  return `${cut.join('').replace(/[\s,;:.\-\u2013\u2014·/(\[«"'“‘!?]+$/u, '')}…`;
 }
