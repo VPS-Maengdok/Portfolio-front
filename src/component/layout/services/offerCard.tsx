@@ -27,7 +27,7 @@ export default async function OfferCard({
         highlighted ? 'border-highlight bg-surface' : 'border-border'
       }`}
     >
-      <h3 className="font-display text-[1.8rem] leading-tight">{label}</h3>
+      <h3 className="font-display text-[1.8rem] leading-[1.1] [&:lang(ko)]:leading-[1.3]">{label}</h3>
       <p className="mt-[0.3rem] mb-4 font-display text-[1.15rem] font-medium text-accent">
         {price}
         {offer.isExample ? <ExampleBadge label={t('example')} /> : null}

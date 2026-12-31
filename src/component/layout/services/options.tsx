@@ -29,7 +29,7 @@ function OptionList({ title, rows }: OptionListProps) {
 
   return (
     <div>
-      <h3 className="mb-[1.2rem] font-display text-[1.9rem] leading-tight">
+      <h3 className="mb-[1.2rem] font-display text-[1.9rem] leading-[1.1] [&:lang(ko)]:leading-[1.3]">
         {title}
       </h3>
       <ul role="list" className="m-0 list-none p-0">

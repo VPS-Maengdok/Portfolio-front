@@ -20,14 +20,14 @@ export default async function Positioning({ locale }: { locale: string }) {
         </SectionHeading>
         <div className="grid gap-10 md:grid-cols-2 md:gap-16">
           <article className="flex flex-col gap-4 border-t-2 border-highlight pt-4">
-            <h3 className="font-display text-heading-2">{t('employee.title')}</h3>
+            <h3 className="mb-[0.2rem] font-display text-[1.9rem] leading-[1.1] [&:lang(ko)]:leading-[1.3]">{t('employee.title')}</h3>
             <p className="text-fg-muted">{t('employee.text')}</p>
             <p>
               <TextLink href="/resume">{t('employee.link')}</TextLink>
             </p>
           </article>
           <article className="flex flex-col gap-4 border-t-2 border-highlight pt-4">
-            <h3 className="font-display text-heading-2">{t('freelance.title')}</h3>
+            <h3 className="mb-[0.2rem] font-display text-[1.9rem] leading-[1.1] [&:lang(ko)]:leading-[1.3]">{t('freelance.title')}</h3>
             <p className="text-fg-muted">{t('freelance.text')}</p>
             <p>
               <TextLink href="/services">{t('freelance.link')}</TextLink>
