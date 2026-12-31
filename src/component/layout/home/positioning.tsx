@@ -1,5 +1,6 @@
 import Container from '@/component/ui/container';
 import SectionHeading from '@/component/ui/sectionHeading';
+import { SECTION_TITLE_CLASS } from '@/component/ui/sectionHeading/titleClass';
 import TextLink from '@/component/ui/textLink';
 import Watermark from '@/component/ui/watermark';
 import { getTranslations } from 'next-intl/server';
@@ -14,7 +15,7 @@ export default async function Positioning({ locale }: { locale: string }) {
     >
       <Watermark glyph={t('watermark')} />
       <Container className="relative flex flex-col gap-10">
-        <SectionHeading id="home-positioning-title" eyebrow={`02 – ${t('eyebrow')}`}>
+        <SectionHeading id="home-positioning-title" titleClassName={SECTION_TITLE_CLASS} eyebrow={`02 – ${t('eyebrow')}`}>
           {t('title')}
         </SectionHeading>
         <div className="grid gap-10 md:grid-cols-2 md:gap-16">

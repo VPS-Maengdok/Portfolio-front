@@ -1,6 +1,7 @@
 import Container from '@/component/ui/container';
 import Faq from '@/component/ui/faq';
 import SectionHeading from '@/component/ui/sectionHeading';
+import { SECTION_TITLE_CLASS } from '@/component/ui/sectionHeading/titleClass';
 import { getTranslations } from 'next-intl/server';
 
 const FAQ_KEYS = ['1', '2', '3', '4', '5', '6'] as const;
@@ -16,7 +17,7 @@ export default async function ServicesFaq({ locale }: { locale: string }) {
     >
       <Container className="relative flex flex-col gap-10">
         <SectionHeading
-          id="services-faq-title"
+          id="services-faq-title" titleClassName={SECTION_TITLE_CLASS}
           eyebrow={`04 – ${nav('services')}`}
         >
           {t('faqTitle')}

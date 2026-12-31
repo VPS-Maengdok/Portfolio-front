@@ -3,6 +3,7 @@ import ServicesUnavailable from '@/component/layout/services/unavailable';
 import Container from '@/component/ui/container';
 import Rule from '@/component/ui/rule';
 import SectionHeading from '@/component/ui/sectionHeading';
+import { SECTION_TITLE_CLASS } from '@/component/ui/sectionHeading/titleClass';
 import TextLink from '@/component/ui/textLink';
 import Watermark from '@/component/ui/watermark';
 import { offerContents } from '@/lib/catalog';
@@ -32,7 +33,7 @@ export default async function Offers({ locale, offers }: OffersProps) {
         <Watermark glyph={t('watermark')} />
         <Container className="relative flex flex-col gap-10">
           <SectionHeading
-            id="home-offers-title"
+            id="home-offers-title" titleClassName={SECTION_TITLE_CLASS}
             eyebrow={`04 – ${nav('services')}`}
             lead={offers ? t('lead') : undefined}
           >

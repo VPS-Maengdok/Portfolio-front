@@ -1,6 +1,7 @@
 import { normalizeTranslations } from '@/app/utils/normalizer/translation.normalizer';
 import Container from '@/component/ui/container';
 import SectionHeading from '@/component/ui/sectionHeading';
+import { SECTION_TITLE_CLASS } from '@/component/ui/sectionHeading/titleClass';
 import TextLink from '@/component/ui/textLink';
 import Watermark from '@/component/ui/watermark';
 import { Curriculum } from '@/types/api/curriculum.type';
@@ -37,7 +38,7 @@ export default async function About({ locale, curriculum }: AboutProps) {
     >
       <Watermark glyph={t('watermark')} />
       <Container className="relative flex flex-col gap-10">
-        <SectionHeading id="home-about-title" eyebrow={`01 – ${t('title')}`}>
+        <SectionHeading id="home-about-title" titleClassName={SECTION_TITLE_CLASS} eyebrow={`01 – ${t('title')}`}>
           {t('headline')}
         </SectionHeading>
         <div className="grid gap-10 md:grid-cols-[1fr_1.2fr] md:gap-16">

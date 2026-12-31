@@ -1,6 +1,7 @@
 import Container from '@/component/ui/container';
 import ProcessSteps from '@/component/ui/processSteps';
 import SectionHeading from '@/component/ui/sectionHeading';
+import { SECTION_TITLE_CLASS } from '@/component/ui/sectionHeading/titleClass';
 import { getTranslations } from 'next-intl/server';
 
 const STEP_KEYS = [
@@ -22,7 +23,7 @@ export default async function Process({ locale }: { locale: string }) {
     >
       <Container className="relative">
         <SectionHeading
-          id="services-process-title"
+          id="services-process-title" titleClassName={SECTION_TITLE_CLASS}
           eyebrow={`03 – ${nav('services')}`}
         >
           {t('processTitle')}

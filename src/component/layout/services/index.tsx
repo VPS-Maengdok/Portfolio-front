@@ -1,6 +1,7 @@
 import Container from '@/component/ui/container';
 import Rule from '@/component/ui/rule';
 import SectionHeading from '@/component/ui/sectionHeading';
+import { SECTION_TITLE_CLASS } from '@/component/ui/sectionHeading/titleClass';
 import Watermark from '@/component/ui/watermark';
 import { offerContents } from '@/lib/catalog';
 import { ServiceOffer } from '@/types/api/serviceOffer.type';
@@ -38,7 +39,7 @@ export default async function Services({
         <Watermark glyph={t('watermark')} />
         <Container className="relative flex flex-col gap-6">
           <SectionHeading
-            id="services-title"
+            id="services-title" titleClassName={SECTION_TITLE_CLASS}
             level={1}
             eyebrow={`01 – ${nav('services')}`}
             lead={t('lead')}

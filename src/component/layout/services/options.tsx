@@ -2,6 +2,7 @@ import Container from '@/component/ui/container';
 import ExampleBadge from '@/component/ui/exampleBadge';
 import Rule from '@/component/ui/rule';
 import SectionHeading from '@/component/ui/sectionHeading';
+import { SECTION_TITLE_CLASS } from '@/component/ui/sectionHeading/titleClass';
 import {
   formatEuros,
   formatMultiplier,
@@ -75,7 +76,7 @@ export default async function Options({ locale, options }: OptionsProps) {
       >
         <Container className="relative flex flex-col gap-10">
           <SectionHeading
-            id="services-options-title"
+            id="services-options-title" titleClassName={SECTION_TITLE_CLASS}
             eyebrow={
               <>
                 {`02 – ${nav('services')}`}
