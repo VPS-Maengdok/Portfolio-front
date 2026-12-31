@@ -44,7 +44,7 @@ export default async function Hero({ locale, curriculum }: HeroProps) {
           ) : null}
           <h1
             id="home-hero-title"
-            className="font-display text-display"
+            className="font-display text-[length:clamp(2.8rem,7vw,5.4rem)] leading-[1.1] [&:lang(ko)]:leading-[1.3]"
           >
             {jobTitle},{' '}
             <em className="text-highlight">{`${fullName}.`}</em>
