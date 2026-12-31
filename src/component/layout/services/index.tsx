@@ -7,6 +7,7 @@ import { ServiceOffer } from '@/types/api/serviceOffer.type';
 import { ServiceOption } from '@/types/api/serviceOption.type';
 import { getTranslations } from 'next-intl/server';
 import ServicesCta from './cta';
+import ServicesEmpty from './empty';
 import ServicesFaq from './faq';
 import OfferGrid from './offerGrid';
 import Options from './options';
@@ -52,7 +53,12 @@ export default async function Services({
               <h2 className="sr-only">{t('offersTitle')}</h2>
               <ServicesUnavailable locale={locale} />
             </>
-          ) : contents.length > 0 ? (
+          ) : contents.length === 0 ? (
+            <>
+              <h2 className="sr-only">{t('offersTitle')}</h2>
+              <ServicesEmpty locale={locale} kind="offers" />
+            </>
+          ) : (
             <>
               <h2 className="sr-only">{t('offersTitle')}</h2>
               <OfferGrid locale={locale} contents={contents} />
@@ -62,7 +68,7 @@ export default async function Services({
                 </p>
               ) : null}
             </>
-          ) : null}
+          )}
         </Container>
       </section>
       <Options locale={locale} options={options} />

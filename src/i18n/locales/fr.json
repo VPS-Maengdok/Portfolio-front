@@ -439,6 +439,16 @@
       "text": "Cette partie ne peut pas être chargée pour le moment.",
       "status": "Réessayez dans quelques instants.",
       "retry": "Réessayer"
+    },
+    "empty": {
+      "offers": {
+        "title": "Aucune offre pour le moment",
+        "text": "Les offres seront publiées ici dès qu’elles seront prêtes."
+      },
+      "options": {
+        "title": "Aucune option pour le moment",
+        "text": "Les options seront publiées ici dès qu’elles seront prêtes."
+      }
     }
   }
 }

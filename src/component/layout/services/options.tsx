@@ -10,6 +10,7 @@ import {
 } from '@/lib/catalog';
 import { ServiceOption } from '@/types/api/serviceOption.type';
 import { getTranslations } from 'next-intl/server';
+import ServicesEmpty from './empty';
 import ServicesUnavailable from './unavailable';
 
 type OptionsProps = {
@@ -59,7 +60,7 @@ export default async function Options({ locale, options }: OptionsProps) {
       option.multiplier !== null,
   );
 
-  if (options !== null && features.length + modifiers.length === 0) return null;
+  const isEmpty = features.length + modifiers.length === 0;
 
   const isExample = [...features, ...modifiers].some(
     ({ option }) => option.isExample,
@@ -86,6 +87,8 @@ export default async function Options({ locale, options }: OptionsProps) {
           </SectionHeading>
           {options === null ? (
             <ServicesUnavailable locale={locale} />
+          ) : isEmpty ? (
+            <ServicesEmpty locale={locale} kind="options" />
           ) : (
             <div className="grid gap-10 steps-five:grid-cols-2 steps-five:gap-16">
               <OptionList

@@ -439,6 +439,16 @@
       "text": "This part cannot be loaded right now.",
       "status": "Try again in a few moments.",
       "retry": "Try again"
+    },
+    "empty": {
+      "offers": {
+        "title": "No offers yet",
+        "text": "Offers will be published here as soon as they are ready."
+      },
+      "options": {
+        "title": "No options yet",
+        "text": "Options will be published here as soon as they are ready."
+      }
     }
   }
 }
