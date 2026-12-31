@@ -166,6 +166,8 @@
 }
 
 :root {
+  --header-bar-height: 3.75rem;
+  --header-height: calc(var(--header-bar-height) + 1px);
   --font-ko-text: 'Noto Serif KR', 'Noto Serif CJK KR', 'Apple SD Gothic Neo',
     'Malgun Gothic', serif;
 }

@@ -60,10 +60,10 @@ The repository has no unit test or end-to-end test suite. The checks above, the 
 
 ```
 src/
-  app/                 layouts, pages, robots, sitemap, hooks, utils (normalizers, observers)
+  app/                 layouts, pages, robots, sitemap, hooks, utils (normalizers)
   component/
     layout/<name>/     index.tsx + style.css
-    ui/<name>/         reusable pieces: button, textLink, badge, sectionHeading, container, panel, field (Field, TextInput, TextArea, SelectInput, Checkbox), illustrationFrame, themeToggle, plus legacy card (Panel will progressively replace it), icon, illustration, locale
+    ui/<name>/         reusable pieces: button, textLink, badge, sectionHeading, container, panel, field (Field, TextInput, TextArea, SelectInput, Checkbox), illustrationFrame, themeToggle, icon, illustration, locale
   i18n/                routing, navigation, request config, locales/{fr,en,ko}.json
   lib/                 env and SEO helpers
   service/             API access: apiClient.ts (envelope, real HTTP statuses, failure logging), serverApi.ts (server, BACKEND_INTERNAL_URL), browserApi.ts (browser, NEXT_PUBLIC_BACK_END_URL), api/*.api.ts
