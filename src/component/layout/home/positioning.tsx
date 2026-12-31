@@ -14,7 +14,7 @@ export default async function Positioning({ locale }: { locale: string }) {
     >
       <Watermark glyph={t('watermark')} />
       <Container className="relative flex flex-col gap-10">
-        <SectionHeading id="home-positioning-title" eyebrow={t('eyebrow')}>
+        <SectionHeading id="home-positioning-title" eyebrow={`02 – ${t('eyebrow')}`}>
           {t('title')}
         </SectionHeading>
         <div className="grid gap-10 md:grid-cols-2 md:gap-16">

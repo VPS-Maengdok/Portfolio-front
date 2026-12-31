@@ -33,7 +33,7 @@ export default async function Offers({ locale, offers }: OffersProps) {
         <Container className="relative flex flex-col gap-10">
           <SectionHeading
             id="home-offers-title"
-            eyebrow={nav('services')}
+            eyebrow={`04 – ${nav('services')}`}
             lead={offers ? t('lead') : undefined}
           >
             {t('title')}

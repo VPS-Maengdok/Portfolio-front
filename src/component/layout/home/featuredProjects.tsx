@@ -39,7 +39,7 @@ export default async function FeaturedProjects({
       <Container className="relative flex flex-col gap-10">
         <SectionHeading
           id="home-projects-title"
-          eyebrow={nav('projects')}
+          eyebrow={`03 – ${nav('projects')}`}
           lead={projects ? t('lead') : undefined}
         >
           {t('title')}
