@@ -16,6 +16,7 @@ type HeaderProps = {
 const NAV_ITEMS = [
   { href: '/', key: 'home' },
   { href: '/projects', key: 'projects' },
+  { href: '/services', key: 'services' },
   { href: '/resume', key: 'resume' },
 ] as const;
 
