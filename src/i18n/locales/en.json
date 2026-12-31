@@ -301,7 +301,8 @@
     "hero": {
       "lead": "I build reliable, accessible, multilingual websites and web applications, with a particular focus on the back end and on details.",
       "ctaProjects": "See the projects",
-      "ctaResume": "See the full resume",
+      "ctaEstimate": "Estimate a project",
+      "ctaQuestion": "A question?",
       "links": "Links",
       "caption": "Gumiho · 구미호",
       "creature": "Gumiho, nine-tailed fox",
@@ -353,8 +354,15 @@
       },
       "freelance": {
         "title": "Freelance",
-        "text": "On the side, I take a few missions: showcase sites, web applications, redesigns."
+        "text": "On the side, I take a few missions: showcase sites, web applications, redesigns.",
+        "link": "See the services"
       }
+    },
+    "offers": {
+      "title": "Services",
+      "lead": "Offers to get started, with an indicative quote in a few steps.",
+      "viewAll": "All services",
+      "watermark": "서비스"
     },
     "projects": {
       "title": "Featured projects",

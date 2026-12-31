@@ -28,6 +28,9 @@ export default async function Positioning({ locale }: { locale: string }) {
           <article className="flex flex-col gap-4 border-t-2 border-highlight pt-4">
             <h3 className="font-display text-heading-2">{t('freelance.title')}</h3>
             <p className="text-fg-muted">{t('freelance.text')}</p>
+            <p>
+              <TextLink href="/services">{t('freelance.link')}</TextLink>
+            </p>
           </article>
         </div>
       </Container>
