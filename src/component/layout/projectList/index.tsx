@@ -13,7 +13,7 @@ type ProjectListProps = {
 };
 
 const TITLE_CLASS =
-  'max-w-[20ch] text-[length:clamp(2rem,4.5vw,3.2rem)] leading-[1.1] [&:lang(ko)]:leading-[1.3]';
+  'text-balance text-[length:clamp(2rem,4.5vw,3.2rem)] leading-[1.1] [&:lang(ko)]:leading-[1.3]';
 
 export default async function ProjectList({
   locale,
