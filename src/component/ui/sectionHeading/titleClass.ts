@@ -1,2 +1,2 @@
 export const SECTION_TITLE_CLASS =
-  'max-w-[20ch] text-[length:clamp(2rem,4.5vw,3.2rem)] leading-[1.1] [&:lang(ko)]:leading-[1.3]';
+  'text-[length:clamp(2rem,4.5vw,3.2rem)] leading-[1.1] [&:lang(ko)]:leading-[1.3]';
