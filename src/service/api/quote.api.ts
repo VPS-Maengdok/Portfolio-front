@@ -7,6 +7,8 @@ import {
 } from '@/types/api/quote.type';
 import { browserPost, BrowserPostResult } from '../browserApi';
 
+export const QUOTE_SUBMIT_TIMEOUT_MS = 30000;
+
 export function requestQuoteToken(): Promise<
   BrowserPostResult<QuoteFormToken>
 > {
@@ -31,5 +33,8 @@ export function requestQuoteEstimate(
 export function submitQuote(
   request: QuoteRequest,
 ): Promise<BrowserPostResult<QuoteCreated>> {
-  return browserPost<QuoteCreated>('/quotes', { body: request });
+  return browserPost<QuoteCreated>('/quotes', {
+    body: request,
+    timeoutMs: QUOTE_SUBMIT_TIMEOUT_MS,
+  });
 }
