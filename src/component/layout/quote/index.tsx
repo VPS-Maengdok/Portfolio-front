@@ -36,11 +36,11 @@ export default async function Quote({ locale, mode, options }: QuoteProps) {
           titleClassName={SECTION_TITLE_CLASS}
           level={1}
           eyebrow={`01 – ${nav('quote')}`}
-          lead={t('lead')}
+          lead={<span className="block max-w-[58ch]">{t('lead')}</span>}
         >
           {t('title')}
         </SectionHeading>
-        <p className="m-0 max-w-[58ch] border-s-2 border-highlight ps-3 text-fg">
+        <p className="m-0 max-w-[58ch] border-s-2 border-highlight ps-3 text-control text-fg">
           {t('indicative')}
         </p>
         {mode === null ? (
