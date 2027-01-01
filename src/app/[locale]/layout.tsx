@@ -95,6 +95,7 @@ export default async function LocaleLayout({
     getTranslations({ locale, namespace: 'meta' }),
   ]);
   const personJsonLd = buildPersonJsonLd(meta('jobTitle'));
+  const year = new Date().getUTCFullYear();
 
   return (
     <>
@@ -106,7 +107,10 @@ export default async function LocaleLayout({
       />
       <CreatureSprite />
       <NextIntlClientProvider>
-        <Shell links={{ github: github.data, linkedin: linkedin.data }}>
+        <Shell
+          links={{ github: github.data, linkedin: linkedin.data }}
+          year={year}
+        >
           {children}
         </Shell>
       </NextIntlClientProvider>

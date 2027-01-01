@@ -31,9 +31,11 @@ function SocialLink({ link }: { link: Link | null }) {
 
 export default function SiteFooter({
   links,
+  year,
   inert,
 }: {
   links: SocialLinks;
+  year: number;
   inert?: boolean;
 }) {
   const t = useTranslations('shell');
@@ -42,7 +44,7 @@ export default function SiteFooter({
   return (
     <footer className="site-footer" inert={inert}>
       <Container className="site-footer-bar">
-        <p className="site-footer-copyright">{t('footer.copyright', { year: new Date().getFullYear() })}</p>
+        <p className="site-footer-copyright">{t('footer.copyright', { year })}</p>
         <Badge tone="support" className="site-footer-availability">
           <span className="site-footer-dot" aria-hidden="true" />
           {t('availability.label')}
