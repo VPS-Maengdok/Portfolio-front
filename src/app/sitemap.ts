@@ -6,7 +6,7 @@ import type { MetadataRoute } from 'next';
 
 export const dynamic = 'force-dynamic';
 
-const STATIC_PATHS = ['/', '/projects', '/resume'];
+const STATIC_PATHS = ['/', '/projects', '/services', '/resume'];
 
 const absolute = (path: string) => `${SITE_URL}${path}`;
 
