@@ -182,7 +182,9 @@ export const logFailure = (
   locale: string | undefined,
   level: 'error' | 'warn',
 ) => {
-  console[level](
+  const effectiveLevel =
+    failure.kind === 'network' || failure.kind === 'timeout' ? 'warn' : level;
+  console[effectiveLevel](
     JSON.stringify({
       kind: failure.kind,
       path,

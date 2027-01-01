@@ -26,6 +26,7 @@ check(
   'apiClient must read the message for both http and envelope failures',
 );
 check(/message: failure\.detail/.test(apiClient), 'logFailure does not write the message field');
+check(/failure\.kind === 'network' \|\| failure\.kind === 'timeout'\s*\? 'warn'/.test(apiClient), 'logFailure must log network and timeout failures as warnings');
 
 const apiErrorSource = fs.readFileSync('src/lib/apiError.ts', 'utf8');
 const messageKeys = new Set(
