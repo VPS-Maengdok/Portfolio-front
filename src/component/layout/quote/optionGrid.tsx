@@ -56,7 +56,7 @@ export default function OptionGrid({
               onChange={(event) => onToggle(choice.code, event.target.checked)}
               className="peer absolute inset-0 m-0 size-full appearance-none opacity-0"
             />
-            <span className="flex h-full flex-col gap-1 border border-border p-4 transition-colors duration-fast ease-standard group-hover:border-fg-muted peer-checked:border-highlight peer-checked:bg-surface peer-checked:shadow-[inset_var(--stroke-bold)_0_0_0_var(--highlight)] peer-checked:group-hover:border-highlight peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-highlight motion-reduce:transition-none">
+            <span className="flex h-full flex-col gap-1 border border-border-strong p-4 transition-colors duration-fast ease-standard group-hover:border-fg peer-checked:border-highlight peer-checked:bg-surface peer-checked:shadow-[inset_var(--stroke-bold)_0_0_0_var(--highlight)] peer-checked:group-hover:border-highlight peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-highlight motion-reduce:transition-none">
               <span className="font-medium text-fg">
                 {choice.label}
                 {choice.isExample ? (

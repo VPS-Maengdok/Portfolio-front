@@ -17,7 +17,7 @@ type QuoteProps = {
 };
 
 const CARD_CLASS =
-  'flex flex-col gap-1 border border-border p-4 text-fg no-underline transition-colors duration-fast ease-standard hover:border-highlight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight motion-reduce:transition-none';
+  'flex flex-col gap-1 border border-border-strong p-4 text-fg no-underline transition-colors duration-fast ease-standard hover:border-fg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight motion-reduce:transition-none';
 
 export default async function Quote({ locale, mode, options }: QuoteProps) {
   const t = await getTranslations({ locale, namespace: 'quote' });
