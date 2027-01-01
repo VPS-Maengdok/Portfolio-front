@@ -424,8 +424,8 @@ export default function QuoteWizard({ mode, catalog }: QuoteWizardProps) {
   );
 
   const contactFields = (
-    <div className="flex flex-col gap-5">
-      <fieldset className="m-0 flex min-w-0 flex-col gap-5 border-0 p-0">
+    <div className="flex flex-col gap-4">
+      <fieldset className="m-0 flex min-w-0 flex-col gap-4 border-0 p-0">
         <legend className="mb-4 font-display text-[1.5rem] leading-[1.1] text-fg [&:lang(ko)]:leading-[1.3]">
           {t('contactLegend')}
         </legend>
@@ -450,7 +450,7 @@ export default function QuoteWizard({ mode, catalog }: QuoteWizardProps) {
             )}
           </Field>
         ) : null}
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2">
           <Field
             id="quote-name"
             label={t('name')}
@@ -493,6 +493,8 @@ export default function QuoteWizard({ mode, catalog }: QuoteWizardProps) {
         </div>
         <Checkbox
           id="quote-consent"
+          className="mt-1"
+          inputClassName="accent-highlight"
           name="consent"
           label={
             <>
