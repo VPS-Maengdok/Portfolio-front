@@ -496,7 +496,6 @@
     "toSend": "Continue to sending",
     "send": "Send my request",
     "retry": "Try again",
-    "refresh": "Recalculate the estimate",
     "copy": "Copy the summary",
     "copied": "Summary copied.",
     "copyFailed": "Copying did not work, select the text by hand.",

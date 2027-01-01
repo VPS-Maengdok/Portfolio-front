@@ -10,8 +10,6 @@ import { useState } from 'react';
 type EstimateResultProps = {
   estimate: QuoteEstimate;
   isExample: boolean;
-  disabled: boolean;
-  onRefresh: () => void;
 };
 
 const CENTS = 100;
@@ -19,8 +17,6 @@ const CENTS = 100;
 export default function EstimateResult({
   estimate,
   isExample,
-  disabled,
-  onRefresh,
 }: EstimateResultProps) {
   const t = useTranslations('quote');
   const services = useTranslations('services');
@@ -123,9 +119,6 @@ export default function EstimateResult({
       <div className="flex flex-wrap items-center gap-3">
         <Button variant="secondary" onClick={copy}>
           {t('copy')}
-        </Button>
-        <Button variant="ghost" disabled={disabled} onClick={onRefresh}>
-          {t('refresh')}
         </Button>
         <p role="status" className="m-0 text-caption text-fg">
           {copyStatus === 'copied' ? t('copied') : null}

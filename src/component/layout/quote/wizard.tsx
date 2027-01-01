@@ -694,8 +694,6 @@ export default function QuoteWizard({ mode, catalog }: QuoteWizardProps) {
             <EstimateResult
               estimate={estimate}
               isExample={selectedExample}
-              disabled={busy || cooldown > 0}
-              onRefresh={runEstimate}
             />
           ) : null}
           {stepNav(t('toSend'), busy || !estimate)}
