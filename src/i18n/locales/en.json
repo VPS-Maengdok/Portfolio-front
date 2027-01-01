@@ -503,7 +503,6 @@
     "reset": "New request",
     "estimating": "Calculating the estimate",
     "sending": "Sending",
-    "preparing": "Preparing the form",
     "tokenWait": "The send button becomes available in a few seconds.",
     "resultTitle": "Your estimate",
     "range": "{low} to {high}",

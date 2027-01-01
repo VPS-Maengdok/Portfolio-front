@@ -503,7 +503,6 @@
     "reset": "Nouvelle demande",
     "estimating": "Calcul de l'estimation en cours",
     "sending": "Envoi en cours",
-    "preparing": "Préparation du formulaire en cours",
     "tokenWait": "Le bouton d'envoi s'active dans quelques secondes.",
     "resultTitle": "Votre estimation",
     "range": "{low} à {high}",

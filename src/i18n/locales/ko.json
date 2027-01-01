@@ -503,7 +503,6 @@
     "reset": "새 요청",
     "estimating": "견적을 계산하는 중입니다",
     "sending": "전송하는 중입니다",
-    "preparing": "양식을 준비하는 중입니다",
     "tokenWait": "몇 초 후에 전송 버튼이 활성화됩니다.",
     "resultTitle": "예상 견적",
     "range": "{low} ~ {high}",
