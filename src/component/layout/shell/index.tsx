@@ -10,9 +10,10 @@ import './style.css';
 type ShellProps = {
   children: ReactNode;
   links: SocialLinks;
+  year: number;
 };
 
-export default function Shell({ children, links }: ShellProps) {
+export default function Shell({ children, links, year }: ShellProps) {
   const { t } = useI18n();
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
 
@@ -25,7 +26,7 @@ export default function Shell({ children, links }: ShellProps) {
       <main id="main" className="shell-main" tabIndex={-1} inert={menuOpen}>
         {children}
       </main>
-      <SiteFooter links={links} inert={menuOpen} />
+      <SiteFooter links={links} year={year} inert={menuOpen} />
     </div>
   );
 }
