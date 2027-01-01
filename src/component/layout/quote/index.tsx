@@ -39,7 +39,7 @@ export default async function Quote({ locale, mode, options }: QuoteProps) {
         >
           {t('title')}
         </SectionHeading>
-        <p className="m-0 max-w-[58ch] border-l-2 border-highlight pl-3 text-fg">
+        <p className="m-0 max-w-[58ch] border-s-2 border-highlight ps-3 text-fg">
           {t('indicative')}
         </p>
         {mode === null ? (
@@ -79,7 +79,7 @@ export default async function Quote({ locale, mode, options }: QuoteProps) {
         ) : mode === 'detailed' && catalog === null ? (
           <div
             role="status"
-            className="flex max-w-prose flex-col items-start gap-3 border border-border border-l-4 border-l-accent bg-surface-raised p-6"
+            className="flex max-w-prose flex-col items-start gap-3 border border-border border-s-4 border-s-accent bg-surface-raised p-6"
           >
             <h2 className="m-0 font-display text-[1.5rem] leading-[1.1] [&:lang(ko)]:leading-[1.3]">
               {t('unavailableTitle')}

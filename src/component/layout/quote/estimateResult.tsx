@@ -66,10 +66,10 @@ export default function EstimateResult({
 
   return (
     <div className="flex flex-col gap-5">
-      <h2 className="font-display text-[1.9rem] leading-[1.1] [&:lang(ko)]:leading-[1.3]">
+      <h2 className="m-0 font-display text-[1.9rem] leading-[1.1] [&:lang(ko)]:leading-[1.3]">
         {t('resultTitle')}
       </h2>
-      <p className="m-0 max-w-[58ch] border-l-2 border-highlight pl-3 text-fg">
+      <p className="m-0 max-w-[58ch] border-s-2 border-highlight ps-3 text-fg">
         {t('indicative')}
       </p>
       <p className="m-0 font-display text-[2rem] leading-[1.1] text-fg [&:lang(ko)]:leading-[1.3]">

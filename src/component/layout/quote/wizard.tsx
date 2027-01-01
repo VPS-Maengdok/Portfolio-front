@@ -374,7 +374,7 @@ export default function QuoteWizard({ mode, catalog }: QuoteWizardProps) {
         role="alert"
         tabIndex={-1}
         data-focus-target=""
-        className="flex max-w-prose flex-col gap-2 border border-border border-l-4 border-l-accent bg-surface-raised p-5"
+        className="flex max-w-prose flex-col gap-2 border border-border border-s-4 border-s-accent bg-surface-raised p-5"
       >
         <h2 className="m-0 text-body font-semibold">{t('validationSummary')}</h2>
         <ul className="m-0 list-disc ps-5 text-fg-muted">
@@ -540,7 +540,7 @@ export default function QuoteWizard({ mode, catalog }: QuoteWizardProps) {
           </p>
         ) : null}
         {isDetailed ? (
-          <p className="m-0 border-l-2 border-highlight pl-3 text-fg-muted">
+          <p className="m-0 border-s-2 border-highlight ps-3 text-fg-muted">
             {t('indicative')}
           </p>
         ) : null}
@@ -601,7 +601,7 @@ export default function QuoteWizard({ mode, catalog }: QuoteWizardProps) {
             <h2 className="m-0 font-display text-[1.9rem] leading-[1.1] [&:lang(ko)]:leading-[1.3]">
               {t('sendTitle')}
             </h2>
-            <p className="m-0 border-l-2 border-highlight pl-3 text-fg">
+            <p className="m-0 border-s-2 border-highlight ps-3 text-fg">
               {t('indicative')}
             </p>
             <p className="m-0 text-fg-muted">
