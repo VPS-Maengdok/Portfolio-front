@@ -25,7 +25,11 @@ export default async function ResumeLanguages({
     })),
   );
   const countries = curriculum.expectedCountry.flatMap((country) =>
-    normalizeTranslations(country.i18n).map((i18n) => i18n.label),
+    normalizeTranslations(country.i18n).map((i18n) => ({
+      id: `${country.id}-${i18n.locale}`,
+      label: i18n.label,
+      visa: country.visaTypeLabel?.trim() || null,
+    })),
   );
 
   if (languages.length === 0 && countries.length === 0) return null;
@@ -52,7 +56,17 @@ export default async function ResumeLanguages({
         {countries.length > 0 ? (
           <div>
             <dt className={termClass}>{t('mobility')}</dt>
-            <dd className="mt-[0.1rem]">{countries.join(', ')}</dd>
+            <dd className="mt-[0.1rem]">
+              {countries.map((country, index) => (
+                <span key={country.id}>
+                  {index > 0 ? ', ' : null}
+                  {country.label}
+                  {country.visa ? (
+                    <small className="text-fg-muted">{` (${country.visa})`}</small>
+                  ) : null}
+                </span>
+              ))}
+            </dd>
           </div>
         ) : null}
       </dl>
