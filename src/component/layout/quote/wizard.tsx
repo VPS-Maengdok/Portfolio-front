@@ -636,7 +636,6 @@ export default function QuoteWizard({ mode, catalog }: QuoteWizardProps) {
           legend={t('typeLegend')}
           choices={catalog.types}
           selected={form.type ? [form.type] : []}
-          priceKind="base"
           error={problemOf('type')}
           errorId="quote-type-error"
           onToggle={(code) => {
@@ -657,7 +656,6 @@ export default function QuoteWizard({ mode, catalog }: QuoteWizardProps) {
           choices={catalog.features}
           selected={form.features}
           multiple
-          priceKind="addition"
           onToggle={toggleFeature}
         />
         {stepNav(t('next'))}
@@ -672,7 +670,6 @@ export default function QuoteWizard({ mode, catalog }: QuoteWizardProps) {
           legend={t('complexityLegend')}
           choices={catalog.complexities}
           selected={[form.complexity]}
-          priceKind="multiplier"
           onToggle={(code) => update({ complexity: code })}
         />
         <OptionGrid
@@ -680,7 +677,6 @@ export default function QuoteWizard({ mode, catalog }: QuoteWizardProps) {
           legend={t('delayLegend')}
           choices={catalog.delays}
           selected={[form.delay]}
-          priceKind="multiplier"
           onToggle={(code) => update({ delay: code })}
         />
         {stepNav(t('getEstimate'), busy || cooldown > 0)}
