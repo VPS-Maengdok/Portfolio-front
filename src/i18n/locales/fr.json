@@ -566,6 +566,8 @@
       "featuresTooMany": "Vous avez choisi trop de fonctionnalités.",
       "featuresDuplicate": "Une fonctionnalité est choisie plusieurs fois.",
       "fieldsUnknown": "Le formulaire contient un champ inattendu. Rechargez la page."
-    }
+    },
+    "networkSubmitText": "Vérifiez votre connexion, puis réessayez. Si vous avez déjà reçu une confirmation, n'envoyez pas la demande une seconde fois.",
+    "unavailableSubmitText": "La demande n'a pas pu être traitée pour le moment. Vos réponses sont conservées dans cette page. Si vous avez déjà reçu une confirmation, n'envoyez pas la demande une seconde fois."
   }
 }

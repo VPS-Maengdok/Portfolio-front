@@ -10,6 +10,8 @@ export type QuoteAlertState =
       kind:
         | 'network'
         | 'unavailable'
+        | 'networkSubmit'
+        | 'unavailableSubmit'
         | 'generic'
         | 'tokenTooEarly'
         | 'tokenExpired'
@@ -54,6 +56,16 @@ export default function QuoteAlert({
     case 'network':
       title = t('networkTitle');
       text = t('networkText');
+      action = 'retry';
+      break;
+    case 'networkSubmit':
+      title = t('networkTitle');
+      text = t('networkSubmitText');
+      action = 'retry';
+      break;
+    case 'unavailableSubmit':
+      title = t('unavailableTitle');
+      text = t('unavailableSubmitText');
       action = 'retry';
       break;
     case 'unavailable':

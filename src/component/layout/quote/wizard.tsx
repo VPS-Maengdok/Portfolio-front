@@ -132,13 +132,18 @@ export default function QuoteWizard({ mode, catalog }: QuoteWizardProps) {
 
   const alertOf = (
     result: Extract<BrowserPostResult<unknown>, { ok: false }>,
+    submitting = false,
   ): QuoteAlertState => {
     if (result.status === 429) {
       setCooldown(result.retryAfter ?? 0);
       return { kind: 'rateLimited', retryAfter: result.retryAfter };
     }
-    if (result.status === null) return { kind: 'network' };
-    if (result.status >= 500) return { kind: 'unavailable' };
+    if (result.status === null) {
+      return { kind: submitting ? 'networkSubmit' : 'network' };
+    }
+    if (result.status >= 500) {
+      return { kind: submitting ? 'unavailableSubmit' : 'unavailable' };
+    }
     if (result.status === 422) {
       switch (result.key) {
         case 'quote.token_too_early':
@@ -281,7 +286,7 @@ export default function QuoteWizard({ mode, catalog }: QuoteWizardProps) {
     } else if (result.status === 422 && result.key === 'error.validation_failed') {
       applyViolations(result.data);
     } else {
-      setAlert(alertOf(result));
+      setAlert(alertOf(result, true));
     }
     setStatus('idle');
     refocus();
