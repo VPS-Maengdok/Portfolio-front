@@ -390,7 +390,7 @@
     "exampleNote": "Prices marked “example” are fictional samples.",
     "optionsTitle": "Options and indicative prices",
     "optionsFeatures": "Features (added to the base price)",
-    "optionsModifiers": "Complexity and deadline (multiplier)",
+    "optionsModifiers": "Complexity and timing (multiplier)",
     "addPrice": "+ {price}",
     "multiplier": "× {value}",
     "processTitle": "The process in five steps",
