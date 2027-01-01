@@ -67,6 +67,7 @@ export default function QuoteWizard({ mode, catalog }: QuoteWizardProps) {
   const tokens = useFormToken();
   const body = useRef<HTMLDivElement>(null);
   const lastAction = useRef<'estimate' | 'send'>('send');
+  const sendLock = useRef(false);
 
   const freshState = () => ({
     step: 0,
@@ -199,7 +200,7 @@ export default function QuoteWizard({ mode, catalog }: QuoteWizardProps) {
     }
   };
 
-  const send = async () => {
+  const performSend = async () => {
     lastAction.current = 'send';
     const found = [
       ...validateMessage(form.message, t),
@@ -284,6 +285,16 @@ export default function QuoteWizard({ mode, catalog }: QuoteWizardProps) {
     }
     setStatus('idle');
     refocus();
+  };
+
+  const send = async () => {
+    if (sendLock.current) return;
+    sendLock.current = true;
+    try {
+      await performSend();
+    } finally {
+      sendLock.current = false;
+    }
   };
 
   const next = () => {
