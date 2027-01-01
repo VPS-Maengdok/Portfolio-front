@@ -115,6 +115,21 @@ for (const invalid of [undefined, '', 'not a url', 'javascript:alert(1)', 'ftp:/
   check(directive(withBackend(invalid), 'connect-src').join(',') === "'self'", 'connect-src is not strict without a valid back-end URL');
 }
 check(backendOrigin('https://user:secret@back.maengdok.fr/x') === hostedBackend, 'backendOrigin keeps credentials or a path');
+const connectOf = (raw, isProduction) => directive(withBackend(raw, isProduction), 'connect-src').join(',');
+const imgOf = (raw, isProduction) => directive(withBackend(raw, isProduction), 'img-src').join(',');
+check(connectOf('http://back.example.com', true) === "'self'", 'production connect-src accepts an http back-end origin');
+check(connectOf('http://127.0.0.1:8000', true) === "'self'", 'production connect-src accepts a local http back-end origin');
+check(!imgOf('http://127.0.0.1:8000', true).includes('127.0.0.1'), 'production img-src accepts an http back-end origin');
+check(connectOf('https://back.maengdok.fr', true) === "'self',https://back.maengdok.fr", 'production connect-src rejects the https back-end origin');
+check(imgOf('https://back.maengdok.fr', true) === "'self',data:,blob:,https://back.maengdok.fr", 'production img-src rejects the https back-end origin');
+check(connectOf('http://localhost:8000', false) === "'self',http://localhost:8000", 'development connect-src rejects localhost');
+check(connectOf('http://[::1]:8000', false) === "'self',http://[::1]:8000", 'development connect-src rejects an IPv6 loopback');
+check(connectOf('http://[::1]:8000', true) === "'self'", 'production connect-src accepts an http IPv6 origin');
+check(connectOf('https://[2001:db8::1]', true) === "'self',https://[2001:db8::1]", 'production connect-src rejects an https IPv6 origin');
+for (const hostile of ['https://back.maengdok.fr;script-src *', 'https://a.example.com, https://b.example.com', 'https://back .example.com', "https://back.example.com'", 'https://back.example.com"', 'https://back.example.com;']) {
+  check(backendOrigin(hostile) === null, 'backendOrigin accepts ' + JSON.stringify(hostile));
+  check(connectOf(hostile, false) === "'self'", 'connect-src accepts ' + JSON.stringify(hostile));
+}
 const baselineImg = ["'self'", 'data:', 'blob:'];
 const configuredImg = [...baselineImg, ...CSP_ORIGINS.img];
 const imgSources = (policy) => directive(policy, 'img-src');
