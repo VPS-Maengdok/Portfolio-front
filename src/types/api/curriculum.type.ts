@@ -27,10 +27,8 @@ export type Curriculum = {
   isFreelance: boolean | null;
   freelanceCompanyName: string | null;
   isAvailable: boolean | null;
-  hasVisa: boolean | null;
   i18n: I18nSlug | EmptyI18n;
   location: Country | null;
-  visaAvailableFor: Country[];
   expectedCountry: Country[];
   workType: WorkType[] | WorkType | null;
   link: Link[];
