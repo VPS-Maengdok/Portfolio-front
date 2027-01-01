@@ -52,7 +52,6 @@ export type ProjectDetailsI18n = I18nSlug & {
 };
 
 export type ProjectCvI18n = I18nSlug & {
-  cvDescription?: string | null;
   companySector?: string | null;
 };
 
