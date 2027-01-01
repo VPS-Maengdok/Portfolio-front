@@ -226,6 +226,7 @@ export default function QuoteWizard({ mode, catalog }: QuoteWizardProps) {
 
     const formToken = await tokens.waitForToken();
     if (!formToken) {
+      tokens.renew();
       setAlert({ kind: 'network' });
       setStatus('idle');
       refocus();
@@ -574,7 +575,7 @@ export default function QuoteWizard({ mode, catalog }: QuoteWizardProps) {
     content = (
       <>
         {alertView}
-        {!alertView && tokens.failed ? (
+        {tokens.failed && alert?.kind !== 'network' ? (
           <QuoteAlert
             alert={{ kind: 'network' }}
             busy={false}
