@@ -1,4 +1,5 @@
 import { normalizeTranslations } from '@/app/utils/normalizer/translation.normalizer';
+import CountryList from '@/component/ui/countryList';
 import { Curriculum } from '@/types/api/curriculum.type';
 import { getTranslations } from 'next-intl/server';
 import ResumeSection from './section';
@@ -24,15 +25,11 @@ export default async function ResumeLanguages({
       level: i18n.level,
     })),
   );
-  const countries = curriculum.expectedCountry.flatMap((country) =>
-    normalizeTranslations(country.i18n).map((i18n) => ({
-      id: `${country.id}-${i18n.locale}`,
-      label: i18n.label,
-      visa: country.visaTypeLabel?.trim() || null,
-    })),
+  const hasCountries = curriculum.expectedCountry.some(
+    (country) => normalizeTranslations(country.i18n).length > 0,
   );
 
-  if (languages.length === 0 && countries.length === 0) return null;
+  if (languages.length === 0 && !hasCountries) return null;
 
   return (
     <ResumeSection id="languages" title={t('languages')}>
@@ -53,19 +50,11 @@ export default async function ResumeLanguages({
             </dd>
           </div>
         ) : null}
-        {countries.length > 0 ? (
+        {hasCountries ? (
           <div>
             <dt className={termClass}>{t('mobility')}</dt>
             <dd className="mt-[0.1rem]">
-              {countries.map((country, index) => (
-                <span key={country.id}>
-                  {index > 0 ? ', ' : null}
-                  {country.label}
-                  {country.visa ? (
-                    <small className="text-fg-muted">{` (${country.visa})`}</small>
-                  ) : null}
-                </span>
-              ))}
+              <CountryList countries={curriculum.expectedCountry} />
             </dd>
           </div>
         ) : null}

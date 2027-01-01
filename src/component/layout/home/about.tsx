@@ -1,5 +1,6 @@
 import { normalizeTranslations } from '@/app/utils/normalizer/translation.normalizer';
 import Container from '@/component/ui/container';
+import CountryList from '@/component/ui/countryList';
 import SectionHeading from '@/component/ui/sectionHeading';
 import { SECTION_TITLE_CLASS } from '@/component/ui/sectionHeading/titleClass';
 import TextLink from '@/component/ui/textLink';
@@ -24,11 +25,9 @@ export default async function About({ locale, curriculum }: AboutProps) {
       level: i18n.level,
     })),
   );
-  const countries = (curriculum?.expectedCountry ?? []).flatMap((country) =>
-    normalizeTranslations(country.i18n).map((i18n) => ({
-      id: `${country.id}-${i18n.locale}`,
-      label: i18n.label,
-    })),
+  const countries = curriculum?.expectedCountry ?? [];
+  const hasCountries = countries.some(
+    (country) => normalizeTranslations(country.i18n).length > 0,
   );
 
   return (
@@ -44,7 +43,7 @@ export default async function About({ locale, curriculum }: AboutProps) {
         <div className="grid gap-10 md:grid-cols-[1fr_1.2fr] md:gap-16">
           <div className="flex flex-col gap-6">
             <p className="text-lead">{t('intro')}</p>
-            {languages.length > 0 || countries.length > 0 ? (
+            {languages.length > 0 || hasCountries ? (
               <dl className="grid gap-4">
                 {languages.length > 0 ? (
                   <div>
@@ -64,12 +63,14 @@ export default async function About({ locale, curriculum }: AboutProps) {
                     </dd>
                   </div>
                 ) : null}
-                {countries.length > 0 ? (
+                {hasCountries ? (
                   <div>
                     <dt className="text-eyebrow font-medium uppercase tracking-label text-support">
                       {t('mobility')}
                     </dt>
-                    <dd>{countries.map((country) => country.label).join(', ')}</dd>
+                    <dd>
+                      <CountryList countries={countries} />
+                    </dd>
                   </div>
                 ) : null}
               </dl>
