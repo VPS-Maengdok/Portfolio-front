@@ -230,3 +230,69 @@ export const failureResult = <T>(
     key: apiErrorMessageKey(failure.kind, failure.key, failure.status),
   };
 };
+
+export type ApiPostOutcome =
+  | { ok: true; status: number; data: unknown }
+  | {
+      ok: false;
+      status: number | null;
+      key: string | null;
+      data: unknown;
+      retryAfter: number | null;
+      failure: FailureKind;
+    };
+
+const RETRY_AFTER_PATTERN = /^\d{1,6}$/;
+
+const retryAfterOf = (response: Response): number | null => {
+  const raw = response.headers.get('retry-after')?.trim() ?? '';
+  return RETRY_AFTER_PATTERN.test(raw) ? Number(raw) : null;
+};
+
+export async function postEnvelope(
+  href: string,
+  body: unknown,
+  timeoutMs: number,
+): Promise<ApiPostOutcome> {
+  let response: Response;
+
+  try {
+    response = await fetch(href, {
+      method: 'POST',
+      headers:
+        body === undefined
+          ? { Accept: 'application/json' }
+          : { Accept: 'application/json', 'Content-Type': 'application/json' },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+  } catch (error) {
+    const failure = classify(error);
+    return {
+      ok: false,
+      status: null,
+      key: null,
+      data: null,
+      retryAfter: null,
+      failure: failure.kind,
+    };
+  }
+
+  const envelope = await readEnvelope(response).catch(() => null);
+  const code = envelope?.request?.code;
+  const succeeded =
+    response.ok && typeof code === 'number' && code >= 200 && code < 300;
+
+  if (succeeded) {
+    return { ok: true, status: response.status, data: envelope?.data };
+  }
+
+  return {
+    ok: false,
+    status: response.status,
+    key: keyOf(envelope) ?? null,
+    data: envelope?.data ?? null,
+    retryAfter: retryAfterOf(response),
+    failure: envelope ? 'http' : 'parse',
+  };
+}
