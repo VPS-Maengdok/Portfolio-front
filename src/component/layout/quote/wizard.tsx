@@ -90,6 +90,7 @@ export default function QuoteWizard({ mode, catalog }: QuoteWizardProps) {
   const [cooldown, setCooldown] = useState(0);
   const [reference, setReference] = useState<string | null>(null);
   const [focusTick, setFocusTick] = useState(0);
+  const [confirming, setConfirming] = useState(false);
 
   const isDetailed = mode === 'detailed';
   const contactStep = isDetailed ? STEP_CONTACT_DETAILED : STEP_CONTACT_QUESTION;
@@ -294,7 +295,13 @@ export default function QuoteWizard({ mode, catalog }: QuoteWizardProps) {
       await performSend();
     } finally {
       sendLock.current = false;
+      setConfirming(false);
     }
+  };
+
+  const confirmPrice = () => {
+    setConfirming(true);
+    send();
   };
 
   const next = () => {
@@ -391,7 +398,7 @@ export default function QuoteWizard({ mode, catalog }: QuoteWizardProps) {
       busy={busy}
       cooldown={cooldown > 0}
       onRetry={retry}
-      onConfirmPrice={send}
+      onConfirmPrice={confirmPrice}
     />
   ) : null;
 
@@ -550,7 +557,7 @@ export default function QuoteWizard({ mode, catalog }: QuoteWizardProps) {
       </div>
     );
   } else if (status === 'sending') {
-    content = loading(tokens.ready ? t('sending') : t('confirmingPrice'));
+    content = loading(confirming && !tokens.ready ? t('confirmingPrice') : t('sending'));
   } else if (!isDetailed && form.step === STEP_MESSAGE_QUESTION) {
     content = (
       <>
