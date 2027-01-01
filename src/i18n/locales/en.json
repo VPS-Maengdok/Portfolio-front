@@ -568,6 +568,7 @@
       "fieldsUnknown": "The form contains an unexpected field. Reload the page."
     },
     "networkSubmitText": "Check your connection, then try again. If you already received a confirmation, do not send the request a second time.",
-    "unavailableSubmitText": "The request could not be processed right now. Your answers are kept on this page. If you already received a confirmation, do not send the request a second time."
+    "unavailableSubmitText": "The request could not be processed right now. Your answers are kept on this page. If you already received a confirmation, do not send the request a second time.",
+    "confirmingPrice": "Confirming the new price"
   }
 }

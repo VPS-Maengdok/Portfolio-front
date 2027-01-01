@@ -555,7 +555,7 @@ export default function QuoteWizard({ mode, catalog }: QuoteWizardProps) {
       </div>
     );
   } else if (status === 'sending') {
-    content = loading(tokens.ready ? t('sending') : t('tokenWait'));
+    content = loading(tokens.ready ? t('sending') : t('confirmingPrice'));
   } else if (!isDetailed && form.step === STEP_MESSAGE_QUESTION) {
     content = (
       <>
