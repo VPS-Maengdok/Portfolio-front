@@ -13,10 +13,12 @@ export const STATIC_SECURITY_HEADERS: Header[];
 export const HSTS_HEADER: Header;
 export function securityHeaders(isProduction: boolean): Header[];
 export function parseOrigins(raw: string | undefined): string[];
+export function backendOrigin(raw: string | undefined): string | null;
 export function buildContentSecurityPolicy(options: {
   nonce: string;
   isProduction: boolean;
   extraConnect?: string[];
   extraImg?: string[];
+  backend?: string | null;
   origins?: Origins;
 }): string;

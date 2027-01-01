@@ -125,7 +125,7 @@ Direction A, "editorial and restrained", is the retained direction. Design syste
 ## Environment
 
 - `BACKEND_INTERNAL_URL` (server side) with `NEXT_PUBLIC_BACK_END_URL` as a fallback: see `src/lib/env.ts`.
-- `CSP_IMG_ORIGINS` (server side, optional): comma-separated extra `img-src` origins on top of the production default `https://back.maengdok.fr`, for example `http://localhost:8000` for the local uploads in development. In production only `https://` origins are kept. Invalid values are ignored.
+- `CSP_IMG_ORIGINS` (server side, optional): comma-separated extra `img-src` origins on top of the origin of `NEXT_PUBLIC_BACK_END_URL` (also allowed in `connect-src`, path stripped, ignored when invalid), for example `http://localhost:8000` for the local uploads in development. In production only `https://` origins are kept. Invalid values are ignored.
 - `CSP_CONNECT_ORIGINS` (server side, optional): comma-separated extra `connect-src` origins, for example a local back-end in development. Invalid values are ignored.
 - `STYLEGUIDE_ENABLED` (server side): `true` serves `/[locale]/styleguide`; absent or any other value makes it return a real 404. Enabled in `.env.example` for local development, never set in production (compose, Dockerfile, deploy). The page stays out of the sitemap and noindex even when enabled.
 - Never commit `.env`; keep `.env.example` up to date.
