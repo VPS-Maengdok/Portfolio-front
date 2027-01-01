@@ -550,7 +550,7 @@ export default function QuoteWizard({ mode, catalog }: QuoteWizardProps) {
       </div>
     );
   } else if (status === 'sending') {
-    content = loading(t('sending'));
+    content = loading(tokens.ready ? t('sending') : t('tokenWait'));
   } else if (!isDetailed && form.step === STEP_MESSAGE_QUESTION) {
     content = (
       <>
