@@ -7,6 +7,7 @@ import { Link } from '@/i18n/navigation';
 import { ServiceOption } from '@/types/api/serviceOption.type';
 import { getTranslations } from 'next-intl/server';
 import { buildQuoteCatalog } from './catalog';
+import QuotePanel from './panel';
 import QuoteWizard, { QuoteMode } from './wizard';
 
 type QuoteProps = {
@@ -16,7 +17,7 @@ type QuoteProps = {
 };
 
 const CARD_CLASS =
-  'flex flex-col gap-2 rounded-md border border-border bg-surface p-6 text-fg no-underline transition-colors duration-fast ease-standard hover:border-accent motion-reduce:transition-none';
+  'flex flex-col gap-1 border border-border p-4 text-fg no-underline transition-colors duration-fast ease-standard hover:border-highlight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight motion-reduce:transition-none';
 
 export default async function Quote({ locale, mode, options }: QuoteProps) {
   const t = await getTranslations({ locale, namespace: 'quote' });
@@ -26,7 +27,7 @@ export default async function Quote({ locale, mode, options }: QuoteProps) {
   return (
     <section
       aria-labelledby="quote-title"
-      className="relative overflow-hidden py-16 md:py-24"
+      className="relative overflow-hidden bg-surface py-16 md:py-24"
     >
       <Watermark glyph={t('watermark')} />
       <Container className="relative flex flex-col gap-6">
@@ -43,39 +44,47 @@ export default async function Quote({ locale, mode, options }: QuoteProps) {
           {t('indicative')}
         </p>
         {mode === null ? (
-          <nav aria-label={t('entryLabel')}>
-            <ul
-              role="list"
-              className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2"
+          <QuotePanel>
+            <h2
+              id="quote-entry-title"
+              className="m-0 mb-4 font-display text-[1.5rem] leading-[1.1] [&:lang(ko)]:leading-[1.3]"
             >
-              <li className="flex">
-                <Link
-                  href="/quote?type=question"
-                  className={`${CARD_CLASS} w-full`}
-                >
-                  <span className="font-display text-[1.5rem] leading-[1.1] [&:lang(ko)]:leading-[1.3]">
-                    {t('entryQuestionTitle')}
-                  </span>
-                  <span className="text-fg-muted">
-                    {t('entryQuestionText')}
-                  </span>
-                </Link>
-              </li>
-              <li className="flex">
-                <Link
-                  href="/quote?type=estimate"
-                  className={`${CARD_CLASS} w-full`}
-                >
-                  <span className="font-display text-[1.5rem] leading-[1.1] [&:lang(ko)]:leading-[1.3]">
-                    {t('entryEstimateTitle')}
-                  </span>
-                  <span className="text-fg-muted">
-                    {t('entryEstimateText')}
-                  </span>
-                </Link>
-              </li>
-            </ul>
-          </nav>
+              {t('entryLabel')}
+            </h2>
+            <nav aria-labelledby="quote-entry-title">
+              <ul
+                role="list"
+                className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2"
+              >
+                <li className="flex">
+                  <Link
+                    href="/quote?type=question"
+                    className={`${CARD_CLASS} w-full`}
+                  >
+                    <span className="font-display text-[1.5rem] leading-[1.1] [&:lang(ko)]:leading-[1.3]">
+                      {t('entryQuestionTitle')}
+                    </span>
+                    <span className="text-fg-muted">
+                      {t('entryQuestionText')}
+                    </span>
+                  </Link>
+                </li>
+                <li className="flex">
+                  <Link
+                    href="/quote?type=estimate"
+                    className={`${CARD_CLASS} w-full`}
+                  >
+                    <span className="font-display text-[1.5rem] leading-[1.1] [&:lang(ko)]:leading-[1.3]">
+                      {t('entryEstimateTitle')}
+                    </span>
+                    <span className="text-fg-muted">
+                      {t('entryEstimateText')}
+                    </span>
+                  </Link>
+                </li>
+              </ul>
+            </nav>
+          </QuotePanel>
         ) : mode === 'detailed' && catalog === null ? (
           <div
             role="status"
@@ -88,7 +97,9 @@ export default async function Quote({ locale, mode, options }: QuoteProps) {
             <RetryButton label={t('retry')} />
           </div>
         ) : (
-          <QuoteWizard key={mode} mode={mode} catalog={catalog} />
+          <QuotePanel>
+            <QuoteWizard key={mode} mode={mode} catalog={catalog} />
+          </QuotePanel>
         )}
       </Container>
     </section>
