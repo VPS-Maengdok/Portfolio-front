@@ -182,8 +182,11 @@ export const logFailure = (
   locale: string | undefined,
   level: 'error' | 'warn',
 ) => {
+  const inBrowser = typeof window !== 'undefined';
   const effectiveLevel =
-    failure.kind === 'network' || failure.kind === 'timeout' ? 'warn' : level;
+    inBrowser && (failure.kind === 'network' || failure.kind === 'timeout')
+      ? 'warn'
+      : level;
   console[effectiveLevel](
     JSON.stringify({
       kind: failure.kind,
