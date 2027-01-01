@@ -18,6 +18,7 @@ const NAV_ITEMS = [
   { href: '/projects', key: 'projects' },
   { href: '/services', key: 'services' },
   { href: '/resume', key: 'resume' },
+  { href: '/quote', key: 'quote' },
 ] as const;
 
 const DESKTOP_QUERY = '(min-width: 64rem)';

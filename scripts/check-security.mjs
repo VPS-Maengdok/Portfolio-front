@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   CSP_ORIGINS,
+  backendOrigin,
   buildContentSecurityPolicy,
   parseOrigins,
   securityHeaders,
@@ -102,7 +103,18 @@ check(directive(production, 'base-uri').join() === "'self'", 'base-uri is not se
 check(directive(production, 'default-src').join() === "'self'", 'default-src is not self');
 check(production.includes('upgrade-insecure-requests'), 'production CSP lacks upgrade-insecure-requests');
 check(!development.includes('upgrade-insecure-requests'), 'development CSP forces https');
-check(directive(production, 'connect-src').includes('https://back.maengdok.fr'), 'connect-src lacks the back-end origin');
+const withBackend = (raw, isProduction = true) => buildContentSecurityPolicy({ nonce, isProduction, backend: backendOrigin(raw) });
+const hostedBackend = 'https://back.maengdok.fr';
+check(directive(withBackend(hostedBackend), 'connect-src').join(',') === "'self'," + hostedBackend, 'connect-src must be self plus the hosted back-end origin only');
+check(directive(withBackend(hostedBackend + '/some/path?x=1'), 'connect-src').join(',') === "'self'," + hostedBackend, 'connect-src must keep only the origin of the back-end URL');
+check(directive(withBackend('http://127.0.0.1:8000', false), 'connect-src').join(',') === "'self',http://127.0.0.1:8000", 'connect-src lacks the local back-end origin');
+check(directive(withBackend('http://127.0.0.1:8000', false), 'img-src').includes('http://127.0.0.1:8000'), 'img-src lacks the local back-end origin');
+check(!directive(withBackend(hostedBackend), 'connect-src').includes('http://127.0.0.1:8000'), 'connect-src allows a host outside the configured back-end URL');
+for (const invalid of [undefined, '', 'not a url', 'javascript:alert(1)', 'ftp://example.com', '*', 'https://*', 'data:text/html,x']) {
+  check(backendOrigin(invalid) === null, 'backendOrigin accepts ' + JSON.stringify(invalid));
+  check(directive(withBackend(invalid), 'connect-src').join(',') === "'self'", 'connect-src is not strict without a valid back-end URL');
+}
+check(backendOrigin('https://user:secret@back.maengdok.fr/x') === hostedBackend, 'backendOrigin keeps credentials or a path');
 const baselineImg = ["'self'", 'data:', 'blob:'];
 const configuredImg = [...baselineImg, ...CSP_ORIGINS.img];
 const imgSources = (policy) => directive(policy, 'img-src');

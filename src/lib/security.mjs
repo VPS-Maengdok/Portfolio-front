@@ -1,9 +1,9 @@
 export const CSP_ORIGINS = {
   script: [],
   style: [],
-  img: ['https://back.maengdok.fr'],
+  img: [],
   font: [],
-  connect: ['https://back.maengdok.fr'],
+  connect: [],
   frame: [],
 };
 
@@ -37,13 +37,26 @@ export function parseOrigins(raw) {
     .filter((value) => /^(https?|wss?):\/\/[^\s;,'*]+$/.test(value));
 }
 
+export function backendOrigin(raw) {
+  try {
+    const url = new URL(raw || '');
+    const validProtocol = url.protocol === 'http:' || url.protocol === 'https:';
+    const validHost = /^([a-z0-9.-]+|\[[0-9a-f:.]+\])$/i.test(url.hostname);
+    return validProtocol && validHost ? url.origin : null;
+  } catch {
+    return null;
+  }
+}
+
 export function buildContentSecurityPolicy({
   nonce,
   isProduction,
   extraConnect = [],
   extraImg = [],
+  backend = null,
   origins = CSP_ORIGINS,
 }) {
+  const backendOrigins = backend ? [backend] : [];
   const imgExtras = isProduction
     ? extraImg.filter((origin) => origin.startsWith('https://'))
     : extraImg;
@@ -63,9 +76,9 @@ export function buildContentSecurityPolicy({
     'style-src': ["'self'", ...origins.style],
     'style-src-elem': styleElem,
     'style-src-attr': ["'unsafe-inline'"],
-    'img-src': ["'self'", 'data:', 'blob:', ...origins.img, ...imgExtras],
+    'img-src': ["'self'", 'data:', 'blob:', ...origins.img, ...backendOrigins, ...imgExtras],
     'font-src': ["'self'", ...origins.font],
-    'connect-src': ["'self'", ...origins.connect, ...extraConnect],
+    'connect-src': ["'self'", ...origins.connect, ...backendOrigins, ...extraConnect],
     'frame-src': origins.frame.length > 0 ? origins.frame : ["'none'"],
     'object-src': ["'none'"],
     'base-uri': ["'self'"],

@@ -1,7 +1,11 @@
 import { NextRequest } from 'next/server';
 import createMiddleware from 'next-intl/middleware';
 import { routing } from './i18n/routing';
-import { buildContentSecurityPolicy, parseOrigins } from './lib/security.mjs';
+import {
+  backendOrigin,
+  buildContentSecurityPolicy,
+  parseOrigins,
+} from './lib/security.mjs';
 
 const intlMiddleware = createMiddleware(routing);
 
@@ -14,6 +18,7 @@ export default function proxy(request: NextRequest) {
   const policy = buildContentSecurityPolicy({
     nonce,
     isProduction,
+    backend: backendOrigin(process.env.NEXT_PUBLIC_BACK_END_URL),
     extraImg: parseOrigins(process.env.CSP_IMG_ORIGINS),
     extraConnect: [
       ...parseOrigins(process.env.CSP_CONNECT_ORIGINS),
