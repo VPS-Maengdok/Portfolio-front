@@ -496,7 +496,6 @@
     "toSend": "Continuer vers l'envoi",
     "send": "Envoyer ma demande",
     "retry": "Réessayer",
-    "refresh": "Recalculer l'estimation",
     "copy": "Copier le récapitulatif",
     "copied": "Récapitulatif copié.",
     "copyFailed": "La copie n'a pas fonctionné, sélectionnez le texte à la main.",
