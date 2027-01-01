@@ -94,7 +94,9 @@
     "projects": "Projets",
     "resume": "CV",
     "jobTitle": "Développeur full stack",
-    "styleguide": "Guide de style"
+    "styleguide": "Guide de style",
+    "services": "Services et devis indicatif",
+    "servicesDescription": "Offres, options, déroulement et questions fréquentes. Les prix marqués « exemple » sont des exemples et les estimations sont indicatives."
   },
   "languages": {
     "fr": "Français",
@@ -254,7 +256,8 @@
       "menu": "Menu",
       "home": "Accueil",
       "projects": "Projets",
-      "resume": "CV"
+      "resume": "CV",
+      "services": "Services"
     },
     "locale": {
       "label": "Langue",
@@ -298,7 +301,8 @@
     "hero": {
       "lead": "Je construis des sites et des applications web fiables, accessibles et multilingues, avec une attention particulière au back-end et aux détails.",
       "ctaProjects": "Voir les projets",
-      "ctaResume": "Voir le CV complet",
+      "ctaEstimate": "Estimer un projet",
+      "ctaQuestion": "Une question ?",
       "links": "Liens",
       "caption": "Gumiho · 구미호",
       "creature": "Gumiho, renard à neuf queues",
@@ -350,8 +354,15 @@
       },
       "freelance": {
         "title": "En freelance",
-        "text": "En parallèle, je prends quelques missions : sites vitrines, applications web, refontes."
+        "text": "En parallèle, je prends quelques missions : sites vitrines, applications web, refontes.",
+        "link": "Voir les services"
       }
+    },
+    "offers": {
+      "title": "Services",
+      "lead": "Des offres pour démarrer, avec un devis indicatif en quelques étapes.",
+      "viewAll": "Tous les services",
+      "watermark": "서비스"
     },
     "projects": {
       "title": "Projets mis en avant",
@@ -364,6 +375,80 @@
       "text": "Les projets ne peuvent pas être chargés pour le moment.",
       "retry": "Réessayer",
       "status": "Réessayez dans quelques instants."
+    }
+  },
+  "services": {
+    "title": "Des offres claires, un process transparent.",
+    "lead": "Des offres pour démarrer et des options à la carte.",
+    "indicative": "Estimation indicative, le devis final peut différer.",
+    "watermark": "서비스",
+    "offersTitle": "Offres",
+    "badge": "Le plus demandé",
+    "from": "dès {price}",
+    "perMonth": "{price} par mois",
+    "example": "exemple",
+    "exampleNote": "Les prix marqués « exemple » sont des exemples fictifs.",
+    "optionsTitle": "Options et prix indicatifs",
+    "optionsFeatures": "Fonctionnalités (ajoutées au prix de base)",
+    "optionsModifiers": "Complexité et délai (multiplicateur)",
+    "addPrice": "+ {price}",
+    "multiplier": "× {value}",
+    "processTitle": "Le déroulé en cinq temps",
+    "steps": {
+      "scoping": {
+        "title": "Cadrage",
+        "text": "Un échange pour fixer objectifs, contraintes et budget."
+      },
+      "mockups": {
+        "title": "Maquettes",
+        "text": "Parcours et écrans validés ensemble avant le code."
+      },
+      "development": {
+        "title": "Développement",
+        "text": "Livraisons courtes et démonstrations régulières."
+      },
+      "acceptance": {
+        "title": "Recette",
+        "text": "Tests, accessibilité, performance : vous validez, je corrige."
+      },
+      "launch": {
+        "title": "Mise en ligne",
+        "text": "Déploiement, sauvegardes, formation, puis suivi."
+      }
+    },
+    "faqTitle": "Questions fréquentes",
+    "faq": {
+      "q1": "Quels délais prévoir ?",
+      "a1": "Environ 3 semaines pour un site vitrine, 8 à 12 pour une application. Le calendrier précis est fixé après le cadrage.",
+      "q2": "Comment se déroule un projet ?",
+      "a2": "En cinq temps : cadrage, maquettes, développement, recette, mise en ligne. Vous validez chaque étape et je livre par petits lots.",
+      "q3": "Que comprennent les offres ?",
+      "a3": "Chaque offre liste ce qu’elle contient. Ce qui n’y figure pas passe par une option ou par le devis, avec un périmètre écrit après le cadrage.",
+      "q4": "Que vaut l’estimation du configurateur ?",
+      "a4": "C’est une fourchette indicative calculée à partir de vos choix, sans engagement. Le devis final peut différer et n’est établi qu’après échange.",
+      "q5": "Travaillez-vous à distance ?",
+      "a5": "Oui, en français et en anglais, avec des visios régulières.",
+      "q6": "Qui possède le code ?",
+      "a6": "Vous : code et accès vous sont remis à la livraison."
+    },
+    "ctaTitle": "Prêt à estimer votre projet ?",
+    "ctaEstimate": "Estimer mon projet",
+    "ctaQuestion": "Une question ?",
+    "unavailable": {
+      "title": "Service momentanément indisponible",
+      "text": "Cette partie ne peut pas être chargée pour le moment.",
+      "status": "Réessayez dans quelques instants.",
+      "retry": "Réessayer"
+    },
+    "empty": {
+      "offers": {
+        "title": "Aucune offre pour le moment",
+        "text": "Les offres seront publiées ici dès qu’elles seront prêtes."
+      },
+      "options": {
+        "title": "Aucune option pour le moment",
+        "text": "Les options seront publiées ici dès qu’elles seront prêtes."
+      }
     }
   }
 }

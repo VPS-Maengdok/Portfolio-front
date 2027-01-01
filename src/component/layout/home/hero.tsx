@@ -5,6 +5,7 @@ import Button from '@/component/ui/button';
 import Container from '@/component/ui/container';
 import Icon, { isIconName } from '@/component/ui/icon';
 import Illustration from '@/component/ui/illustration';
+import TextLink from '@/component/ui/textLink';
 import Watermark from '@/component/ui/watermark';
 import { Curriculum } from '@/types/api/curriculum.type';
 import { getTranslations } from 'next-intl/server';
@@ -43,7 +44,7 @@ export default async function Hero({ locale, curriculum }: HeroProps) {
           ) : null}
           <h1
             id="home-hero-title"
-            className="font-display text-display"
+            className="font-display text-[length:clamp(2.8rem,7vw,5.4rem)] leading-[1.1] [&:lang(ko)]:leading-[1.3]"
           >
             {jobTitle},{' '}
             <em className="text-highlight">{`${fullName}.`}</em>
@@ -55,10 +56,16 @@ export default async function Hero({ locale, curriculum }: HeroProps) {
             </Badge>
           </div>
           <div className="flex flex-wrap items-center gap-4">
-            <Button href="/projects">{t('ctaProjects')}</Button>
-            <Button href="/resume" variant="secondary">
-              {t('ctaResume')}
+            <Button href="/quote">{t('ctaEstimate')}</Button>
+            <Button href="/projects" variant="secondary">
+              {t('ctaProjects')}
             </Button>
+            <TextLink
+              href="/quote?type=question"
+              className="inline-flex min-h-11 items-center"
+            >
+              {t('ctaQuestion')}
+            </TextLink>
           </div>
           {links.length > 0 ? (
             <ul aria-label={t('links')} className="flex flex-wrap gap-x-6 gap-y-1">

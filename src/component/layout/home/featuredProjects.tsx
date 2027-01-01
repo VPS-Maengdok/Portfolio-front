@@ -3,6 +3,7 @@ import ProjectsEmpty from '@/component/layout/projectCase/empty';
 import ProjectsUnavailable from '@/component/layout/projectCase/unavailable';
 import Container from '@/component/ui/container';
 import SectionHeading from '@/component/ui/sectionHeading';
+import { SECTION_TITLE_CLASS } from '@/component/ui/sectionHeading/titleClass';
 import TextLink from '@/component/ui/textLink';
 import Watermark from '@/component/ui/watermark';
 import { ProjectList } from '@/types/api/project.type';
@@ -38,8 +39,8 @@ export default async function FeaturedProjects({
       <Watermark glyph={t('watermark')} />
       <Container className="relative flex flex-col gap-10">
         <SectionHeading
-          id="home-projects-title"
-          eyebrow={nav('projects')}
+          id="home-projects-title" titleClassName={SECTION_TITLE_CLASS}
+          eyebrow={`03 – ${nav('projects')}`}
           lead={projects ? t('lead') : undefined}
         >
           {t('title')}

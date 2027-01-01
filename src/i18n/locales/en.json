@@ -94,7 +94,9 @@
     "projects": "Projects",
     "resume": "Resume",
     "jobTitle": "Full stack developer",
-    "styleguide": "Style guide"
+    "styleguide": "Style guide",
+    "services": "Services and indicative quote",
+    "servicesDescription": "Offers, options, process and frequently asked questions. Prices marked “example” are samples and estimates are indicative."
   },
   "languages": {
     "fr": "French",
@@ -254,7 +256,8 @@
       "menu": "Menu",
       "home": "Home",
       "projects": "Projects",
-      "resume": "Resume"
+      "resume": "Resume",
+      "services": "Services"
     },
     "locale": {
       "label": "Language",
@@ -298,7 +301,8 @@
     "hero": {
       "lead": "I build reliable, accessible, multilingual websites and web applications, with a particular focus on the back end and on details.",
       "ctaProjects": "See the projects",
-      "ctaResume": "See the full resume",
+      "ctaEstimate": "Estimate a project",
+      "ctaQuestion": "A question?",
       "links": "Links",
       "caption": "Gumiho · 구미호",
       "creature": "Gumiho, nine-tailed fox",
@@ -350,8 +354,15 @@
       },
       "freelance": {
         "title": "Freelance",
-        "text": "On the side, I take a few missions: showcase sites, web applications, redesigns."
+        "text": "On the side, I take a few missions: showcase sites, web applications, redesigns.",
+        "link": "See the services"
       }
+    },
+    "offers": {
+      "title": "Services",
+      "lead": "Offers to get started, with an indicative quote in a few steps.",
+      "viewAll": "All services",
+      "watermark": "서비스"
     },
     "projects": {
       "title": "Featured projects",
@@ -364,6 +375,80 @@
       "text": "Projects cannot be loaded right now.",
       "retry": "Try again",
       "status": "Please try again in a few moments."
+    }
+  },
+  "services": {
+    "title": "Clear offers, a transparent process.",
+    "lead": "Offers to get started and options à la carte.",
+    "indicative": "Indicative estimate, the final quote may differ.",
+    "watermark": "서비스",
+    "offersTitle": "Offers",
+    "badge": "Most requested",
+    "from": "from {price}",
+    "perMonth": "{price} per month",
+    "example": "example",
+    "exampleNote": "Prices marked “example” are fictional samples.",
+    "optionsTitle": "Options and indicative prices",
+    "optionsFeatures": "Features (added to the base price)",
+    "optionsModifiers": "Complexity and timing (multiplier)",
+    "addPrice": "+ {price}",
+    "multiplier": "× {value}",
+    "processTitle": "The process in five steps",
+    "steps": {
+      "scoping": {
+        "title": "Scoping",
+        "text": "A conversation to set goals, constraints and budget."
+      },
+      "mockups": {
+        "title": "Mockups",
+        "text": "User journeys and screens validated together before coding."
+      },
+      "development": {
+        "title": "Development",
+        "text": "Short deliveries and regular demos."
+      },
+      "acceptance": {
+        "title": "Acceptance",
+        "text": "Tests, accessibility, performance: you approve, I fix."
+      },
+      "launch": {
+        "title": "Launch",
+        "text": "Deployment, backups, training, then follow-up."
+      }
+    },
+    "faqTitle": "Frequently asked questions",
+    "faq": {
+      "q1": "What timeline should I expect?",
+      "a1": "About 3 weeks for a showcase site, 8 to 12 for an application. The exact schedule is set after scoping.",
+      "q2": "How does a project work?",
+      "a2": "In five steps: scoping, mockups, development, acceptance, launch. You approve each step and I deliver in small batches.",
+      "q3": "What do the offers include?",
+      "a3": "Each offer lists what it contains. Anything else goes through an option or the quote, with a written scope after scoping.",
+      "q4": "How reliable is the configurator estimate?",
+      "a4": "It is an indicative range calculated from your choices, with no commitment. The final quote may differ and is only drawn up after a discussion.",
+      "q5": "Do you work remotely?",
+      "a5": "Yes, in French and English, with regular video calls.",
+      "q6": "Who owns the code?",
+      "a6": "You do: code and access are handed over at delivery."
+    },
+    "ctaTitle": "Ready to estimate your project?",
+    "ctaEstimate": "Estimate my project",
+    "ctaQuestion": "A question?",
+    "unavailable": {
+      "title": "Service temporarily unavailable",
+      "text": "This part cannot be loaded right now.",
+      "status": "Try again in a few moments.",
+      "retry": "Try again"
+    },
+    "empty": {
+      "offers": {
+        "title": "No offers yet",
+        "text": "Offers will be published here as soon as they are ready."
+      },
+      "options": {
+        "title": "No options yet",
+        "text": "Options will be published here as soon as they are ready."
+      }
     }
   }
 }
