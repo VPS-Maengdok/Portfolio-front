@@ -77,6 +77,7 @@ export function SelectInput({ className = '', ...rest }: ComponentProps<'select'
 
 type CheckboxProps = Omit<ComponentProps<'input'>, 'type'> & {
   id: string;
+  inputClassName?: string;
   label: ReactNode;
   hint?: ReactNode;
   error?: ReactNode;
@@ -88,6 +89,7 @@ export function Checkbox({
   hint,
   error,
   className = '',
+  inputClassName = 'accent-accent',
   ...rest
 }: CheckboxProps) {
   const hintId = hint ? `${id}-hint` : undefined;
@@ -106,7 +108,7 @@ export function Checkbox({
           type="checkbox"
           aria-describedby={describedBy}
           aria-invalid={error ? true : undefined}
-          className="size-5 shrink-0 accent-accent"
+          className={`size-5 shrink-0 ${inputClassName}`}
         />
         <span>{label}</span>
       </label>

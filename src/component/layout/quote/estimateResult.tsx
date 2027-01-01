@@ -65,25 +65,25 @@ export default function EstimateResult({
   };
 
   return (
-    <div className="flex flex-col gap-5">
-      <h2 className="m-0 font-display text-[1.9rem] leading-[1.1] [&:lang(ko)]:leading-[1.3]">
+    <div className="flex flex-col gap-4">
+      <h2 className="m-0 font-display text-[1.17em] leading-[1.1] [&:lang(ko)]:leading-[1.3]">
         {t('resultTitle')}
       </h2>
       <p className="m-0 max-w-[58ch] border-s-2 border-highlight ps-3 text-fg">
         {t('indicative')}
       </p>
-      <p className="m-0 font-display text-[2rem] leading-[1.1] text-fg [&:lang(ko)]:leading-[1.3]">
+      <p className="m-0 font-display text-[length:clamp(2.2rem,6vw,3.6rem)] leading-[1.1] font-medium text-highlight [&:lang(ko)]:leading-[1.3]">
         {range}
         {isExample ? <ExampleBadge label={services('example')} /> : null}
       </p>
-      <p className="m-0 text-fg-muted">
+      <p className="m-0 text-fg">
         {t('weeks', { min: estimate.weeksMin, max: estimate.weeksMax })}
       </p>
-      <ul role="list" className="m-0 list-none p-0">
+      <ul role="list" className="my-2 list-none p-0">
         {typeLine ? (
-          <li className="flex justify-between gap-4 border-b border-border py-3 text-fg-muted first:border-t">
+          <li className="flex justify-between gap-4 border-b border-border py-2 text-fg">
             <span>{labelOf(typeLine)}</span>
-            <b className="font-medium whitespace-nowrap text-fg">
+            <b className="font-semibold whitespace-nowrap text-fg">
               {euros(typeLine.price ?? 0)}
             </b>
           </li>
@@ -91,10 +91,10 @@ export default function EstimateResult({
         {featureLines.map((line) => (
           <li
             key={line.code}
-            className="flex justify-between gap-4 border-b border-border py-3 text-fg-muted"
+            className="flex justify-between gap-4 border-b border-border py-2 text-fg"
           >
             <span>{labelOf(line)}</span>
-            <b className="font-medium whitespace-nowrap text-fg">
+            <b className="font-semibold whitespace-nowrap text-fg">
               {t('addPrice', { price: euros(line.price ?? 0) })}
             </b>
           </li>
@@ -102,14 +102,14 @@ export default function EstimateResult({
         {modifierLines.map((line) => (
           <li
             key={`${line.kind}-${line.code}`}
-            className="flex justify-between gap-4 border-b border-border py-3 text-fg-muted"
+            className="flex justify-between gap-4 border-b border-border py-2 text-fg"
           >
             <span>
               {t(line.kind === 'delay' ? 'delayLine' : 'complexityLine', {
                 label: labelOf(line).toLocaleLowerCase(locale),
               })}
             </span>
-            <b className="font-medium whitespace-nowrap text-fg">
+            <b className="font-semibold whitespace-nowrap text-fg">
               {t('multiplier', {
                 value: formatMultiplier(
                   locale,
@@ -127,11 +127,11 @@ export default function EstimateResult({
         <Button variant="ghost" disabled={disabled} onClick={onRefresh}>
           {t('refresh')}
         </Button>
+        <p role="status" className="m-0 text-caption text-fg">
+          {copyStatus === 'copied' ? t('copied') : null}
+          {copyStatus === 'failed' ? t('copyFailed') : null}
+        </p>
       </div>
-      <p role="status" className="m-0 min-h-6 text-caption text-fg-muted">
-        {copyStatus === 'copied' ? t('copied') : null}
-        {copyStatus === 'failed' ? t('copyFailed') : null}
-      </p>
     </div>
   );
 }

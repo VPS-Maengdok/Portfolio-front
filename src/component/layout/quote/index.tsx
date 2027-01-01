@@ -17,7 +17,7 @@ type QuoteProps = {
 };
 
 const CARD_CLASS =
-  'flex flex-col gap-1 border border-border p-4 text-fg no-underline transition-colors duration-fast ease-standard hover:border-highlight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight motion-reduce:transition-none';
+  'flex flex-col gap-1 border border-border-strong p-4 text-fg no-underline transition-colors duration-fast ease-standard hover:border-fg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight motion-reduce:transition-none';
 
 export default async function Quote({ locale, mode, options }: QuoteProps) {
   const t = await getTranslations({ locale, namespace: 'quote' });
@@ -36,11 +36,11 @@ export default async function Quote({ locale, mode, options }: QuoteProps) {
           titleClassName={SECTION_TITLE_CLASS}
           level={1}
           eyebrow={`01 – ${nav('quote')}`}
-          lead={t('lead')}
+          lead={<span className="block max-w-[58ch]">{t('lead')}</span>}
         >
           {t('title')}
         </SectionHeading>
-        <p className="m-0 max-w-[58ch] border-s-2 border-highlight ps-3 text-fg">
+        <p className="m-0 max-w-[58ch] border-s-2 border-highlight ps-3 text-control text-fg">
           {t('indicative')}
         </p>
         {mode === null ? (

@@ -56,7 +56,8 @@ export function buildContentSecurityPolicy({
   backend = null,
   origins = CSP_ORIGINS,
 }) {
-  const backendOrigins = backend ? [backend] : [];
+  const backendOrigins =
+    backend && (!isProduction || backend.startsWith('https://')) ? [backend] : [];
   const imgExtras = isProduction
     ? extraImg.filter((origin) => origin.startsWith('https://'))
     : extraImg;
