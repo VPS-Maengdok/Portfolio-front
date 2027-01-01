@@ -687,15 +687,17 @@ export default function QuoteWizard({ mode, catalog }: QuoteWizardProps) {
       <>
         {status === 'estimating' ? loading(t('estimating')) : null}
         {alertView}
-        {estimate && status !== 'estimating' ? (
-          <EstimateResult
-            estimate={estimate}
-            isExample={selectedExample}
-            disabled={busy || cooldown > 0}
-            onRefresh={runEstimate}
-          />
-        ) : null}
-        {stepNav(t('toSend'), busy || !estimate)}
+        <div>
+          {estimate && status !== 'estimating' ? (
+            <EstimateResult
+              estimate={estimate}
+              isExample={selectedExample}
+              disabled={busy || cooldown > 0}
+              onRefresh={runEstimate}
+            />
+          ) : null}
+          {stepNav(t('toSend'), busy || !estimate)}
+        </div>
       </>
     );
   }
