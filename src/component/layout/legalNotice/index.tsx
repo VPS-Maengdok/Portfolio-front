@@ -5,7 +5,12 @@ import LegalSection, {
   LegalParagraph,
 } from '@/component/ui/legalSection';
 import TextLink from '@/component/ui/textLink';
-import { LEGAL_VALUES, mailtoHref, telHref } from '@/lib/legalValues';
+import {
+  formatLegalDate,
+  LEGAL_VALUES,
+  mailtoHref,
+  telHref,
+} from '@/lib/legalValues';
 import { getTranslations } from 'next-intl/server';
 
 export default async function LegalNotice({ locale }: { locale: string }) {
@@ -29,11 +34,32 @@ export default async function LegalNotice({ locale }: { locale: string }) {
           <LegalFact label={t('publisher.tradeNameLabel')}>
             {LEGAL_VALUES.tradeName}
           </LegalFact>
+          <LegalFact label={t('publisher.statusLabel')}>
+            {t('publisher.status')}
+          </LegalFact>
+          <LegalFact label={t('publisher.activityLabel')}>
+            <span className="block">{t('publisher.profession')}</span>
+            <span className="block">
+              {`${t('publisher.apeLabel')} : ${LEGAL_VALUES.ape}, ${t('publisher.apeActivity')}`}
+            </span>
+          </LegalFact>
           <LegalFact label={t('publisher.siretLabel')}>
             {LEGAL_VALUES.siret}
           </LegalFact>
-          <LegalFact label={t('publisher.apeLabel')}>
-            {`${LEGAL_VALUES.ape} (${t('publisher.apeActivity')})`}
+          <LegalFact label={t('publisher.sirenLabel')}>
+            {LEGAL_VALUES.siren}
+          </LegalFact>
+          <LegalFact label={t('publisher.registryLabel')}>
+            {t('publisher.registry')}
+          </LegalFact>
+          <LegalFact label={t('publisher.creationDateLabel')}>
+            {formatLegalDate(LEGAL_VALUES.creationDate, locale)}
+          </LegalFact>
+          <LegalFact label={t('publisher.registrationDateLabel')}>
+            {formatLegalDate(LEGAL_VALUES.registrationDate, locale)}
+          </LegalFact>
+          <LegalFact label={t('publisher.vatLabel')}>
+            {t('publisher.vat')}
           </LegalFact>
           <LegalFact label={t('publisher.addressLabel')}>
             {LEGAL_VALUES.address}
@@ -49,10 +75,6 @@ export default async function LegalNotice({ locale }: { locale: string }) {
             </TextLink>
           </LegalFact>
         </LegalFacts>
-        <LegalParagraph>{t('publisher.status')}</LegalParagraph>
-        <LegalParagraph>{t('publisher.profession')}</LegalParagraph>
-        <LegalParagraph>{t('publisher.registry')}</LegalParagraph>
-        <LegalParagraph>{t('publisher.vat')}</LegalParagraph>
       </LegalSection>
       <LegalSection name="legal-notice-director" title={t('director.title')}>
         <LegalParagraph>{t('director.text')}</LegalParagraph>
@@ -61,10 +83,13 @@ export default async function LegalNotice({ locale }: { locale: string }) {
         <LegalParagraph>{t('dpo.text')}</LegalParagraph>
       </LegalSection>
       <LegalSection name="legal-notice-host" title={t('host.title')}>
-        <LegalParagraph>{LEGAL_VALUES.hostName}</LegalParagraph>
         <LegalFacts>
+          <LegalFact label={t('host.nameLabel')}>{LEGAL_VALUES.hostName}</LegalFact>
           <LegalFact label={t('host.capitalLabel')}>
             {LEGAL_VALUES.hostCapital}
+          </LegalFact>
+          <LegalFact label={t('host.registryLabel')}>
+            {LEGAL_VALUES.hostRcs}
           </LegalFact>
           <LegalFact label={t('host.addressLabel')}>
             {LEGAL_VALUES.hostAddress}
@@ -75,7 +100,6 @@ export default async function LegalNotice({ locale }: { locale: string }) {
             </TextLink>
           </LegalFact>
         </LegalFacts>
-        <LegalParagraph>{LEGAL_VALUES.hostRcs}</LegalParagraph>
       </LegalSection>
       <LegalSection name="legal-notice-data" title={t('data.title')}>
         <LegalParagraph>{t('data.text')}</LegalParagraph>

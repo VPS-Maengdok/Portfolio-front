@@ -592,7 +592,14 @@
       "vat": "부가가치세 미적용, 프랑스 조세일반법(CGI) 제293 B조.",
       "addressLabel": "우편 주소",
       "emailLabel": "이메일",
-      "phoneLabel": "전화"
+      "phoneLabel": "전화",
+      "statusLabel": "사업자 형태",
+      "activityLabel": "업종",
+      "sirenLabel": "SIREN(기업 식별번호)",
+      "registryLabel": "등록(RNE)",
+      "creationDateLabel": "사업 개시일",
+      "registrationDateLabel": "RNE 등록일",
+      "vatLabel": "부가가치세"
     },
     "director": {
       "title": "편집 책임자",
@@ -606,7 +613,9 @@
       "title": "호스팅 업체",
       "capitalLabel": "자본금",
       "addressLabel": "본점",
-      "phoneLabel": "전화"
+      "phoneLabel": "전화",
+      "nameLabel": "업체명",
+      "registryLabel": "등록(RCS)"
     },
     "data": {
       "title": "개인정보 및 쿠키",

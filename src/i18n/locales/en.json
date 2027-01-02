@@ -592,7 +592,14 @@
       "vat": "VAT not applicable, art. 293 B of the French General Tax Code (CGI).",
       "addressLabel": "Postal address",
       "emailLabel": "Email",
-      "phoneLabel": "Phone"
+      "phoneLabel": "Phone",
+      "statusLabel": "Status",
+      "activityLabel": "Activity",
+      "sirenLabel": "SIREN",
+      "registryLabel": "Registration (RNE)",
+      "creationDateLabel": "Business start date",
+      "registrationDateLabel": "RNE registration date",
+      "vatLabel": "VAT"
     },
     "director": {
       "title": "Director of publication",
@@ -606,7 +613,9 @@
       "title": "Hosting provider",
       "capitalLabel": "Share capital",
       "addressLabel": "Registered office",
-      "phoneLabel": "Phone"
+      "phoneLabel": "Phone",
+      "nameLabel": "Name",
+      "registryLabel": "Registration (RCS)"
     },
     "data": {
       "title": "Personal data and cookies",

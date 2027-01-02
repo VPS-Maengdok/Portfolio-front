@@ -5,10 +5,13 @@ export const LEGAL_VALUES = {
   pseudonym: 'Maengdok',
   tradeName: 'Maengdok',
   siret: '992 131 078 00022',
+  siren: '992 131 078',
   ape: '62.01Z',
   address: '5 rue des Doucettes, 95140 Garges-les-Gonesse',
-  email: 'maengdok@outlook.com',
+  email: 'contact@maengdok.fr',
   phone: '+33 6 19 02 49 93',
+  creationDate: '2025-10-01',
+  registrationDate: '2026-06-04',
   hostName: 'OVH SAS',
   hostCapital: '50 000 000 euros',
   hostRcs: 'RCS Lille Métropole 424 761 419 00045',
@@ -20,3 +23,19 @@ export const LEGAL_VALUES = {
 export const telHref = (phone: string) => `tel:${phone.replace(/[^+\d]/g, '')}`;
 
 export const mailtoHref = (email: string) => `mailto:${email}`;
+
+export function formatLegalDate(iso: string, locale: string) {
+  return new Intl.DateTimeFormat(locale, {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
+    .formatToParts(new Date(iso))
+    .map((part) =>
+      locale === 'fr' && part.type === 'day' && part.value === '1'
+        ? '1er'
+        : part.value,
+    )
+    .join('');
+}

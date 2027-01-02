@@ -592,7 +592,14 @@
       "vat": "TVA non applicable, art. 293 B du CGI.",
       "addressLabel": "Adresse postale",
       "emailLabel": "E-mail",
-      "phoneLabel": "Téléphone"
+      "phoneLabel": "Téléphone",
+      "statusLabel": "Statut",
+      "activityLabel": "Activité",
+      "sirenLabel": "SIREN",
+      "registryLabel": "Immatriculation (RNE)",
+      "creationDateLabel": "Création de l'entreprise",
+      "registrationDateLabel": "Date d'immatriculation (RNE)",
+      "vatLabel": "TVA"
     },
     "director": {
       "title": "Directeur de la publication",
@@ -606,7 +613,9 @@
       "title": "Hébergeur",
       "capitalLabel": "Capital social",
       "addressLabel": "Siège social",
-      "phoneLabel": "Téléphone"
+      "phoneLabel": "Téléphone",
+      "nameLabel": "Nom",
+      "registryLabel": "Immatriculation (RCS)"
     },
     "data": {
       "title": "Données personnelles et cookies",
