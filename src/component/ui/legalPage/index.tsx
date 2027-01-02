@@ -1,4 +1,6 @@
 import Container from '@/component/ui/container';
+import LegalSection, { LegalParagraph } from '@/component/ui/legalSection';
+import { LEGAL_VALUES } from '@/lib/legalValues';
 import SectionHeading from '@/component/ui/sectionHeading';
 import { SECTION_TITLE_CLASS } from '@/component/ui/sectionHeading/titleClass';
 import Watermark from '@/component/ui/watermark';
@@ -11,6 +13,7 @@ type LegalPageProps = {
   glyph: string;
   title: ReactNode;
   lead: ReactNode;
+  updatedLabel: string;
   children: ReactNode;
 };
 
@@ -20,6 +23,7 @@ export default async function LegalPage({
   glyph,
   title,
   lead,
+  updatedLabel,
   children,
 }: LegalPageProps) {
   const notice = await getTranslations({ locale, namespace: 'notice' });
@@ -41,6 +45,12 @@ export default async function LegalPage({
         </SectionHeading>
         <p className="m-0 mt-5 max-w-[58ch] border-s-2 border-highlight ps-3 text-control text-fg">{notice('draft')}</p>
         {children}
+        <LegalSection name="legal-version" title={notice('version.title')}>
+          <LegalParagraph>{notice('version.text')}</LegalParagraph>
+          <LegalParagraph>
+            {`${updatedLabel} : ${LEGAL_VALUES.updatedAt}`}
+          </LegalParagraph>
+        </LegalSection>
       </Container>
     </section>
   );

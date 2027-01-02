@@ -64,6 +64,7 @@ export default async function Privacy({ locale }: { locale: string }) {
       glyph={t('watermark')}
       title={t('title')}
       lead={t('intro')}
+      updatedLabel={t('updatedLabel')}
     >
       <LegalSection name="privacy-controller" title={t('controller.title')}>
         <LegalParagraph>{t('controller.text')}</LegalParagraph>
@@ -100,9 +101,6 @@ export default async function Privacy({ locale }: { locale: string }) {
           ))}
         </LegalList>
       </LegalSection>
-      <p className="m-0 mt-8 text-caption text-fg-muted">
-        {`${t('updatedLabel')} : ${LEGAL_VALUES.updatedAt}`}
-      </p>
     </LegalPage>
   );
 }

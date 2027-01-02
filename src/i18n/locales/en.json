@@ -633,8 +633,8 @@
     "title": "Privacy",
     "intro": "This page explains what data is processed on this site, why, and for how long.",
     "controller": {
-      "title": "Publisher and data processing",
-      "text": "The site publisher decides on the processing described here. The publisher is also the data protection officer. The site is hosted by OVH SAS, in Roubaix.",
+      "title": "Data controller",
+      "text": "The site publisher is the data controller for the data described on this page. The publisher is also the data protection officer. The site is hosted by OVH SAS, in Roubaix.",
       "emailLabel": "Contact",
       "addressLabel": "Postal address"
     },
@@ -715,6 +715,10 @@
     "watermark": "정보"
   },
   "notice": {
-    "draft": "Draft text, to be validated. This is not legal advice."
+    "draft": "Draft text, to be validated. This is not legal advice.",
+    "version": {
+      "title": "Version of the text",
+      "text": "This text may change. The date of the last update appears on the line below."
+    }
   }
 }

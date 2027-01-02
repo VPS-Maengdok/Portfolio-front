@@ -633,8 +633,8 @@
     "title": "Confidentialité",
     "intro": "Cette page explique quelles données sont traitées sur ce site, pourquoi et pendant combien de temps.",
     "controller": {
-      "title": "Éditeur et traitement des données",
-      "text": "L'éditeur du site décide des traitements décrits ici. Il est aussi délégué à la protection des données. Le site est hébergé par OVH SAS, à Roubaix.",
+      "title": "Responsable du traitement",
+      "text": "L'éditeur du site est le responsable du traitement des données décrites sur cette page. Il est aussi délégué à la protection des données. Le site est hébergé par OVH SAS, à Roubaix.",
       "emailLabel": "Contact",
       "addressLabel": "Adresse postale"
     },
@@ -715,6 +715,10 @@
     "watermark": "정보"
   },
   "notice": {
-    "draft": "Texte provisoire, à valider. Ce n'est pas un avis juridique."
+    "draft": "Texte provisoire, à valider. Ce n'est pas un avis juridique.",
+    "version": {
+      "title": "Version du texte",
+      "text": "Ce texte peut évoluer. La date de dernière mise à jour figure sur la ligne qui suit."
+    }
   }
 }

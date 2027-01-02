@@ -23,6 +23,7 @@ export default async function LegalNotice({ locale }: { locale: string }) {
       glyph={t('watermark')}
       title={t('title')}
       lead={t('intro')}
+      updatedLabel={t('updatedLabel')}
     >
       <LegalSection name="legal-notice-publisher" title={t('publisher.title')}>
         <LegalFacts>
@@ -114,9 +115,6 @@ export default async function LegalNotice({ locale }: { locale: string }) {
           <TextLink href="/privacy">{t('data.link')}</TextLink>
         </LegalParagraph>
       </LegalSection>
-      <p className="m-0 mt-8 text-caption text-fg-muted">
-        {`${t('updatedLabel')} : ${LEGAL_VALUES.updatedAt}`}
-      </p>
     </LegalPage>
   );
 }
