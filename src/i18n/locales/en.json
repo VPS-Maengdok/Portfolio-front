@@ -495,6 +495,8 @@
     "email": "Email",
     "consent": "I agree that my data is used to answer my request.",
     "retention": "Kept for 24 months from the last exchange.",
+    "privacyLink": "Privacy page",
+    "newTab": "(opens in a new tab)",
     "back": "Back",
     "next": "Continue",
     "getEstimate": "Get the estimate",
@@ -572,5 +574,151 @@
       "fieldsUnknown": "The form contains an unexpected field. Reload the page."
     },
     "confirmingPrice": "Confirming the new price"
+  },
+  "legalNotice": {
+    "title": "Legal notice",
+    "intro": "Legal information about this website.",
+    "publisher": {
+      "title": "Site publisher",
+      "nameLabel": "Name",
+      "pseudonymLabel": "Pseudonym",
+      "tradeNameLabel": "Trade name",
+      "status": "Sole proprietor (French micro-entrepreneur regime).",
+      "profession": "Unregulated liberal profession.",
+      "siretLabel": "SIRET",
+      "apeLabel": "APE code",
+      "apeActivity": "Computer programming",
+      "registry": "Registered in the French National Business Register (RNE). Not registered in the Trade and Companies Register (RCS) or the trades directory.",
+      "vat": "VAT not applicable, art. 293 B of the French General Tax Code (CGI).",
+      "addressLabel": "Postal address",
+      "emailLabel": "Email",
+      "phoneLabel": "Phone",
+      "statusLabel": "Status",
+      "activityLabel": "Activity",
+      "sirenLabel": "SIREN",
+      "registryLabel": "Registration (RNE)",
+      "creationDateLabel": "Business start date",
+      "registrationDateLabel": "RNE registration date",
+      "vatLabel": "VAT"
+    },
+    "director": {
+      "title": "Director of publication",
+      "text": "Axel Baldocchi."
+    },
+    "dpo": {
+      "title": "Data protection officer",
+      "text": "Axel Baldocchi, the site publisher."
+    },
+    "host": {
+      "title": "Hosting provider",
+      "capitalLabel": "Share capital",
+      "addressLabel": "Registered office",
+      "phoneLabel": "Phone",
+      "nameLabel": "Name",
+      "registryLabel": "Registration (RCS)"
+    },
+    "data": {
+      "title": "Personal data and cookies",
+      "text": "This site uses no advertising trackers and no third-party resources. There is no tracking cookie. A single cookie stores your theme preference. Emails sent through the site arrive in the OVH Zimbra mailbox, are forwarded to a mailbox of the publisher for quick access, and remain stored by OVH.",
+      "link": "Privacy page"
+    },
+    "updatedLabel": "Last updated",
+    "watermark": "法",
+    "intellectualProperty": {
+      "title": "Intellectual property",
+      "text": "The texts, images, illustrations, design and source code specific to this site belong to the publisher or are used with their authors' permission. Any reproduction or reuse without the publisher's prior agreement is prohibited, except where the law allows it. The open-source software libraries and fonts used remain subject to their own licenses. Screenshots and client project names belong to their respective owners."
+    }
+  },
+  "privacy": {
+    "title": "Privacy",
+    "intro": "This page explains what data is processed on this site, why, and for how long.",
+    "controller": {
+      "title": "Data controller",
+      "text": "The site publisher is the data controller for the data described on this page. The publisher is also the data protection officer. The site is hosted by OVH SAS, in Roubaix.",
+      "emailLabel": "Contact",
+      "addressLabel": "Postal address"
+    },
+    "quote": {
+      "title": "Quote or question request",
+      "data": "The form collects your name, email, message, chosen service and options, and the estimate shown.",
+      "consent": "A consent checkbox is required before sending.",
+      "purpose": "Purpose: to answer your request and prepare a quote.",
+      "storage": "The quote is saved in the database before the notification email is sent. No IP address is stored with a quote.",
+      "retention": "Retention: 24 months from the last exchange, then automatic purge. Accepted quotes are purged the same way. The invoice is kept in the publisher's invoicing tool.",
+      "notification": "The publisher receives a notification by email. It contains your name, email and message in plain text. The site's emails arrive in the OVH Zimbra mailbox, are forwarded to a mailbox of the publisher for quick access, and remain stored by OVH. The notification may therefore remain after a database deletion, until it is deleted manually in both places.",
+      "backups": "Backups keep the data for 30 days."
+    },
+    "abuse": {
+      "title": "Abuse protection",
+      "text": "A rate limit uses a key derived (HMAC) from your IP address. It is kept for at most one hour in a cache and is never linked to a quote."
+    },
+    "queue": {
+      "title": "Message queue",
+      "text": "It contains only the quote reference. Processed messages are deleted immediately. Failed messages are deleted after 30 days."
+    },
+    "logs": {
+      "title": "Technical logs",
+      "text": "Retention: 30 days, without IP address. Fields: date, method, path without parameters, response code, duration, user agent. Request headers and bodies are not recorded."
+    },
+    "cookies": {
+      "title": "Cookies and storage",
+      "text": "A single cookie, \"theme\" (theme preference: dark, light or system), is set only when you click a theme button. Duration: 6 months. It contains no personal data.",
+      "none": "There is no tracking cookie, no third-party resource and no local storage (localStorage, sessionStorage). Fonts are self-hosted. The language is not saved in a cookie."
+    },
+    "audience": {
+      "title": "Audience measurement",
+      "tool": "The site uses Umami, a tool hosted by the publisher on one of its own subdomains.",
+      "privacy": "It works without cookies, without cross-site tracking and without sharing data with third parties. The country is inferred from the IP address, which is not stored. The visit identifier is hashed. Telemetry to the tool's authors is disabled.",
+      "dnt": "The Do Not Track signal is respected. Nothing is measured if your browser sends it.",
+      "events": "Five events of the quote journey are measured, with no personal data.",
+      "purpose": "Purpose: to understand how often the site is visited.",
+      "retention": "Events are kept for about 13 months, with no extension."
+    },
+    "legalBasis": {
+      "title": "Legal basis for each processing",
+      "quote": "Quote form: your consent (required checkbox) and pre-contractual steps taken at your request.",
+      "technical": "Technical logs, abuse protection and audience measurement: the publisher's legitimate interest (site security, knowing how often the site is visited)."
+    },
+    "recipients": {
+      "title": "Recipients",
+      "text": "The data is accessible to the publisher, to the host OVH SAS (including its Zimbra mailbox) and to the publisher's mailbox to which emails are forwarded, provided by its email provider. No data is sold or passed to other third parties. No advertising tool is used."
+    },
+    "transfers": {
+      "title": "Transfers outside the European Union",
+      "text": "Hosting the site involves no transfer outside the European Union. For the mailbox to which emails are forwarded, this depends on the publisher's email provider."
+    },
+    "mandatory": {
+      "title": "Required fields",
+      "text": "The name, email, message and consent checkbox are required. Without them, the request cannot be processed."
+    },
+    "rights": {
+      "title": "Your rights",
+      "text": "There is no visitor account. To exercise your rights of access, export, rectification, erasure, objection or restriction, write to the publisher. The publisher will export or delete the data concerned.",
+      "delay": "The publisher replies within one month.",
+      "authority": "You can also contact the CNIL, the supervisory authority."
+    },
+    "retention": {
+      "title": "Retention periods",
+      "intro": "This list summarizes how long each kind of data is kept.",
+      "quote": "Quotes and exchanges: 24 months after the last exchange",
+      "invoice": "Invoice: publisher's invoicing tool, period set by accounting obligations",
+      "notification": "Notification email: until manual deletion (OVH mailbox and the publisher's mailbox to which it is forwarded)",
+      "backups": "Backups: 30 days",
+      "rateLimit": "Anti-abuse key: 1 hour at most",
+      "queue": "Message queue: processed messages deleted immediately, failures 30 days",
+      "deletionLog": "Deletion log (request reference only): 12 months",
+      "logs": "Technical logs: 30 days",
+      "cookie": "\"theme\" cookie: 6 months",
+      "audience": "Audience events: about 13 months, no extension"
+    },
+    "updatedLabel": "Last updated",
+    "watermark": "정보"
+  },
+  "notice": {
+    "draft": "Draft text, to be validated. This is not legal advice.",
+    "version": {
+      "title": "Version of the text",
+      "text": "This text may change. The date of the last update appears on the line below."
+    }
   }
 }

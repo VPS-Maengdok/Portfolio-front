@@ -495,6 +495,8 @@
     "email": "E-mail",
     "consent": "J'accepte que mes données servent à répondre à ma demande.",
     "retention": "Conservation 24 mois à compter du dernier échange.",
+    "privacyLink": "Page Confidentialité",
+    "newTab": "(s'ouvre dans un nouvel onglet)",
     "back": "Retour",
     "next": "Continuer",
     "getEstimate": "Obtenir l'estimation",
@@ -572,5 +574,151 @@
       "fieldsUnknown": "Le formulaire contient un champ inattendu. Rechargez la page."
     },
     "confirmingPrice": "Confirmation du nouveau prix en cours"
+  },
+  "legalNotice": {
+    "title": "Mentions légales",
+    "intro": "Informations légales relatives à ce site.",
+    "publisher": {
+      "title": "Éditeur du site",
+      "nameLabel": "Nom",
+      "pseudonymLabel": "Pseudonyme",
+      "tradeNameLabel": "Nom commercial",
+      "status": "Entrepreneur individuel (régime micro-entrepreneur).",
+      "profession": "Profession libérale non réglementée.",
+      "siretLabel": "SIRET",
+      "apeLabel": "Code APE",
+      "apeActivity": "Programmation informatique",
+      "registry": "Immatriculé au Registre National des Entreprises (RNE). Aucune inscription au RCS ni au répertoire des métiers.",
+      "vat": "TVA non applicable, art. 293 B du CGI.",
+      "addressLabel": "Adresse postale",
+      "emailLabel": "E-mail",
+      "phoneLabel": "Téléphone",
+      "statusLabel": "Statut",
+      "activityLabel": "Activité",
+      "sirenLabel": "SIREN",
+      "registryLabel": "Immatriculation (RNE)",
+      "creationDateLabel": "Création de l'entreprise",
+      "registrationDateLabel": "Date d'immatriculation (RNE)",
+      "vatLabel": "TVA"
+    },
+    "director": {
+      "title": "Directeur de la publication",
+      "text": "Axel Baldocchi."
+    },
+    "dpo": {
+      "title": "Délégué à la protection des données",
+      "text": "Axel Baldocchi, éditeur du site."
+    },
+    "host": {
+      "title": "Hébergeur",
+      "capitalLabel": "Capital social",
+      "addressLabel": "Siège social",
+      "phoneLabel": "Téléphone",
+      "nameLabel": "Nom",
+      "registryLabel": "Immatriculation (RCS)"
+    },
+    "data": {
+      "title": "Données personnelles et cookies",
+      "text": "Ce site n'utilise aucun traceur publicitaire ni ressource tierce. Il n'y a pas de cookie de suivi. Un seul cookie enregistre votre préférence de thème. Les e-mails envoyés via le site arrivent sur la messagerie Zimbra d'OVH, sont redirigés vers une boîte de l'éditeur pour un accès rapide, et restent conservés chez OVH.",
+      "link": "Page Confidentialité"
+    },
+    "updatedLabel": "Dernière mise à jour",
+    "watermark": "法",
+    "intellectualProperty": {
+      "title": "Propriété intellectuelle",
+      "text": "Les textes, images, illustrations, le design et le code source propres à ce site appartiennent à l'éditeur ou sont utilisés avec l'autorisation de leurs auteurs. Toute reproduction ou réutilisation sans l'accord préalable de l'éditeur est interdite, sauf exceptions prévues par la loi. Les bibliothèques logicielles et polices libres utilisées restent soumises à leurs propres licences. Les captures d'écran et noms de projets clients appartiennent à leurs titulaires respectifs."
+    }
+  },
+  "privacy": {
+    "title": "Confidentialité",
+    "intro": "Cette page explique quelles données sont traitées sur ce site, pourquoi et pendant combien de temps.",
+    "controller": {
+      "title": "Responsable du traitement",
+      "text": "L'éditeur du site est le responsable du traitement des données décrites sur cette page. Il est aussi délégué à la protection des données. Le site est hébergé par OVH SAS, à Roubaix.",
+      "emailLabel": "Contact",
+      "addressLabel": "Adresse postale"
+    },
+    "quote": {
+      "title": "Demande de devis ou de question",
+      "data": "Le formulaire recueille votre nom, votre e-mail, votre message, votre choix de prestation et d'options, ainsi que l'estimation affichée.",
+      "consent": "Une case de consentement est obligatoire avant l'envoi.",
+      "purpose": "Finalité : répondre à votre demande et établir un devis.",
+      "storage": "Le devis est enregistré en base avant l'envoi de l'e-mail de notification. Aucune adresse IP n'est stockée avec un devis.",
+      "retention": "Conservation : 24 mois à compter du dernier échange, puis purge automatique. Les devis acceptés sont purgés de la même façon. La facture est conservée dans l'outil de facturation de l'éditeur.",
+      "notification": "L'éditeur reçoit une notification par e-mail. Elle contient votre nom, votre e-mail et votre message en clair. Les e-mails du site arrivent sur la messagerie Zimbra d'OVH, sont redirigés vers une boîte de l'éditeur pour un accès rapide, et restent conservés chez OVH. La notification peut donc subsister après une suppression en base, jusqu'à sa suppression manuelle aux deux endroits.",
+      "backups": "Les sauvegardes conservent les données 30 jours."
+    },
+    "abuse": {
+      "title": "Protection contre les abus",
+      "text": "Une limite de débit utilise une clé dérivée (HMAC) de votre adresse IP. Elle est conservée au plus une heure dans un cache et n'est jamais rattachée à un devis."
+    },
+    "queue": {
+      "title": "File de messages",
+      "text": "Elle ne contient que la référence du devis. Les messages traités sont supprimés immédiatement. Les messages en échec sont supprimés après 30 jours."
+    },
+    "logs": {
+      "title": "Journaux techniques",
+      "text": "Conservation : 30 jours, sans adresse IP. Champs : date, méthode, chemin sans paramètres, code de réponse, durée, agent utilisateur. Ni les en-têtes ni le corps des requêtes ne sont enregistrés."
+    },
+    "cookies": {
+      "title": "Cookies et stockage",
+      "text": "Un seul cookie, « theme » (préférence de thème : dark, light ou system), est posé uniquement quand vous cliquez sur un bouton de thème. Durée : 6 mois. Il ne contient aucune donnée personnelle.",
+      "none": "Il n'y a aucun cookie de suivi, aucune ressource tierce et aucun stockage local (localStorage, sessionStorage). Les polices sont auto-hébergées. La langue n'est pas mémorisée dans un cookie."
+    },
+    "audience": {
+      "title": "Mesure d'audience",
+      "tool": "Le site utilise Umami, un outil hébergé par l'éditeur sur l'un de ses sous-domaines.",
+      "privacy": "Il fonctionne sans cookie, sans recoupement entre sites et sans transmission à des tiers. Le pays est déduit de l'adresse IP, qui n'est pas conservée. L'identifiant de visite est haché. La télémétrie vers les auteurs de l'outil est désactivée.",
+      "dnt": "Le signal Do Not Track est respecté : rien n'est mesuré si votre navigateur l'envoie.",
+      "events": "Cinq événements du parcours de devis sont mesurés, sans donnée personnelle.",
+      "purpose": "Finalité : connaître la fréquentation du site pour le compte de l'éditeur.",
+      "retention": "Les événements sont conservés environ 13 mois, sans prolongation."
+    },
+    "legalBasis": {
+      "title": "Base de chaque traitement",
+      "quote": "Formulaire de devis : votre consentement (case obligatoire) et les démarches précontractuelles faites à votre demande.",
+      "technical": "Journaux techniques, protection contre les abus et mesure d'audience : intérêt légitime de l'éditeur (sécurité du site, connaissance de sa fréquentation)."
+    },
+    "recipients": {
+      "title": "Destinataires",
+      "text": "Les données sont accessibles à l'éditeur, à l'hébergeur OVH SAS (dont sa messagerie Zimbra) et à la boîte de l'éditeur vers laquelle les e-mails sont redirigés, fournie par son fournisseur de messagerie. Aucune donnée n'est vendue ni transmise à d'autres tiers. Aucun outil publicitaire n'est utilisé."
+    },
+    "transfers": {
+      "title": "Transferts hors de l'Union européenne",
+      "text": "L'hébergement du site n'implique aucun transfert hors de l'Union européenne. Pour la boîte vers laquelle les e-mails sont redirigés, cela dépend du fournisseur de messagerie de l'éditeur."
+    },
+    "mandatory": {
+      "title": "Champs obligatoires",
+      "text": "Le nom, l'e-mail, le message et la case de consentement sont obligatoires. Sans eux, la demande ne peut pas être traitée."
+    },
+    "rights": {
+      "title": "Vos droits",
+      "text": "Il n'y a pas de compte visiteur. Pour exercer vos droits d'accès, d'export, de rectification, d'effacement, d'opposition ou de limitation, écrivez à l'éditeur. Il exportera ou supprimera les données concernées.",
+      "delay": "L'éditeur répond dans un délai d'un mois.",
+      "authority": "Vous pouvez aussi vous adresser à la CNIL, autorité de contrôle."
+    },
+    "retention": {
+      "title": "Durées de conservation",
+      "intro": "Cette liste résume la durée de conservation de chaque donnée.",
+      "quote": "Devis et échanges : 24 mois après le dernier échange",
+      "invoice": "Facture : outil de facturation de l'éditeur, durée fixée par les obligations comptables",
+      "notification": "E-mail de notification : jusqu'à suppression manuelle (messagerie OVH et boîte de l'éditeur vers laquelle il est redirigé)",
+      "backups": "Sauvegardes : 30 jours",
+      "rateLimit": "Clé anti-abus : 1 heure au plus",
+      "queue": "File de messages : messages traités supprimés immédiatement, échecs 30 jours",
+      "deletionLog": "Journal des suppressions (référence de la demande seulement) : 12 mois",
+      "logs": "Journaux techniques : 30 jours",
+      "cookie": "Cookie « theme » : 6 mois",
+      "audience": "Événements d'audience : environ 13 mois, sans prolongation"
+    },
+    "updatedLabel": "Dernière mise à jour",
+    "watermark": "정보"
+  },
+  "notice": {
+    "draft": "Texte provisoire, à valider. Ce n'est pas un avis juridique.",
+    "version": {
+      "title": "Version du texte",
+      "text": "Ce texte peut évoluer. La date de dernière mise à jour figure sur la ligne qui suit."
+    }
   }
 }
