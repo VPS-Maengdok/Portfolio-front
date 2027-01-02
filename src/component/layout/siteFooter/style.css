@@ -1,6 +1,5 @@
 .site-footer {
   border-top: 1px solid var(--border);
-  background-color: var(--surface);
   color: var(--fg-muted);
   font-size: 0.9rem;
 }
@@ -39,6 +38,10 @@
   align-items: center;
   gap: 0.5rem;
   color: var(--fg);
+}
+
+.site-footer-underlined {
+  text-decoration-line: underline;
   text-decoration-color: var(--highlight);
   text-underline-offset: 4px;
 }

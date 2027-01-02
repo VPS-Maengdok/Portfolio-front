@@ -54,7 +54,7 @@ export default function SiteFooter({
         <div className="site-footer-groups">
           <ul className="site-footer-list">
             <li>
-              <LocalizedLink href="/quote?type=question" className="site-footer-link">
+              <LocalizedLink href="/quote?type=question" className="site-footer-link site-footer-underlined">
                 {t('footer.question')}
               </LocalizedLink>
             </li>
@@ -63,7 +63,7 @@ export default function SiteFooter({
             <ul className="site-footer-list">
               {LEGAL_LINKS.map((item) => (
                 <li key={item.key}>
-                  <LocalizedLink href={item.href} className="site-footer-link">
+                  <LocalizedLink href={item.href} className="site-footer-link site-footer-underlined">
                     {t(`footer.${item.key}`)}
                   </LocalizedLink>
                 </li>
