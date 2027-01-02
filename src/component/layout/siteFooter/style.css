@@ -26,7 +26,13 @@
   background-color: currentColor;
 }
 
-.site-footer-social {
+.site-footer-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2.5rem;
+}
+
+.site-footer-list {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.5rem;
@@ -35,7 +41,8 @@
   padding: 0;
 }
 
-.site-footer-social a {
+.site-footer-link,
+.site-footer-list a {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;

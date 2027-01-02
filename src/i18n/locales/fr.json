@@ -274,6 +274,11 @@
       "label": "CDI en télétravail, ouvert au freelance"
     },
     "footer": {
+      "legalLabel": "Informations légales",
+      "legal": "Mentions légales",
+      "privacy": "Confidentialité",
+      "audience": "Mesure d'audience",
+      "question": "Une question ?",
       "socialLabel": "Réseaux",
       "copyright": "© {year} Axel Baldocchi"
     }
