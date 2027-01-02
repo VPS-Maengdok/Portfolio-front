@@ -695,7 +695,7 @@
     },
     "retention": {
       "title": "Durées de conservation",
-      "intro": "Ce tableau résume la durée de conservation de chaque donnée.",
+      "intro": "Cette liste résume la durée de conservation de chaque donnée.",
       "quote": "Devis et échanges : 24 mois après le dernier échange",
       "invoice": "Facture : outil de facturation de l'éditeur, durée fixée par les obligations comptables",
       "notification": "E-mail de notification : jusqu'à suppression manuelle (messagerie OVH et boîte de l'éditeur vers laquelle il est redirigé)",

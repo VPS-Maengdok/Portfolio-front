@@ -695,7 +695,7 @@
     },
     "retention": {
       "title": "Retention periods",
-      "intro": "This table summarizes how long each kind of data is kept.",
+      "intro": "This list summarizes how long each kind of data is kept.",
       "quote": "Quotes and exchanges: 24 months after the last exchange",
       "invoice": "Invoice: publisher's invoicing tool, period set by accounting obligations",
       "notification": "Notification email: until manual deletion (OVH mailbox and the publisher's mailbox to which it is forwarded)",
