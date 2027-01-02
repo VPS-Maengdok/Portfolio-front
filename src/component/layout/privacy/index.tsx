@@ -95,7 +95,7 @@ export default async function Privacy({ locale }: { locale: string }) {
       ))}
       <LegalSection name="privacy-retention" title={t('retention.title')}>
         <LegalParagraph>{t('retention.intro')}</LegalParagraph>
-        <LegalList>
+        <LegalList labelledBy="privacy-retention-title">
           {RETENTION_KEYS.map((key) => (
             <li key={key}>{t(`retention.${key}`)}</li>
           ))}

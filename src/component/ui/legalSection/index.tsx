@@ -36,9 +36,17 @@ export function LegalParagraph({ children }: { children: ReactNode }) {
   return <p className="m-0 max-w-[58ch] text-body text-fg-muted">{children}</p>;
 }
 
-export function LegalList({ children }: { children: ReactNode }) {
+export function LegalList({
+  labelledBy,
+  children,
+}: {
+  labelledBy?: string;
+  children: ReactNode;
+}) {
   return (
-    <ul className="m-0 max-w-[58ch] list-disc ps-[1.1rem] text-body text-fg-muted marker:text-highlight [&>li+li]:mt-2">
+    <ul
+      aria-labelledby={labelledBy}
+      className="m-0 max-w-[58ch] list-disc ps-[1.1rem] text-body text-fg-muted marker:text-highlight [&>li+li]:mt-2">
       {children}
     </ul>
   );
