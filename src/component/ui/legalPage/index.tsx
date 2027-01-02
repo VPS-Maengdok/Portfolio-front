@@ -1,0 +1,41 @@
+import Container from '@/component/ui/container';
+import SectionHeading from '@/component/ui/sectionHeading';
+import { SECTION_TITLE_CLASS } from '@/component/ui/sectionHeading/titleClass';
+import Watermark from '@/component/ui/watermark';
+import type { ReactNode } from 'react';
+
+type LegalPageProps = {
+  id: string;
+  glyph: string;
+  title: ReactNode;
+  lead: ReactNode;
+  children: ReactNode;
+};
+
+export default function LegalPage({
+  id,
+  glyph,
+  title,
+  lead,
+  children,
+}: LegalPageProps) {
+  return (
+    <section
+      aria-labelledby={id}
+      className="relative overflow-hidden pt-[clamp(3rem,7vw,5rem)] pb-16 md:pb-24"
+    >
+      <Watermark glyph={glyph} />
+      <Container className="relative flex flex-col">
+        <SectionHeading
+          id={id}
+          titleClassName={SECTION_TITLE_CLASS}
+          level={1}
+          lead={<span className="block max-w-[58ch]">{lead}</span>}
+        >
+          {title}
+        </SectionHeading>
+        {children}
+      </Container>
+    </section>
+  );
+}

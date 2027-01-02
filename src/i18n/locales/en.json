@@ -613,7 +613,8 @@
       "text": "This site uses no advertising trackers and no third-party resources. There is no tracking cookie. A single cookie stores your theme preference. Emails sent through the site arrive in the OVH Zimbra mailbox, are forwarded to a mailbox of the publisher for quick access, and remain stored by OVH.",
       "link": "Privacy page"
     },
-    "updatedLabel": "Last updated"
+    "updatedLabel": "Last updated",
+    "watermark": "法"
   },
   "privacy": {
     "title": "Privacy",
@@ -697,6 +698,7 @@
       "cookie": "\"theme\" cookie: 6 months",
       "audience": "Audience events: about 13 months, no extension"
     },
-    "updatedLabel": "Last updated"
+    "updatedLabel": "Last updated",
+    "watermark": "정보"
   }
 }

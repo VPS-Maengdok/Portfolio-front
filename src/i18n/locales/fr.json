@@ -613,7 +613,8 @@
       "text": "Ce site n'utilise aucun traceur publicitaire ni ressource tierce. Il n'y a pas de cookie de suivi. Un seul cookie enregistre votre préférence de thème. Les e-mails envoyés via le site arrivent sur la messagerie Zimbra d'OVH, sont redirigés vers une boîte de l'éditeur pour un accès rapide, et restent conservés chez OVH.",
       "link": "Page Confidentialité"
     },
-    "updatedLabel": "Dernière mise à jour"
+    "updatedLabel": "Dernière mise à jour",
+    "watermark": "法"
   },
   "privacy": {
     "title": "Confidentialité",
@@ -697,6 +698,7 @@
       "cookie": "Cookie « theme » : 6 mois",
       "audience": "Événements d'audience : environ 13 mois, sans prolongation"
     },
-    "updatedLabel": "Dernière mise à jour"
+    "updatedLabel": "Dernière mise à jour",
+    "watermark": "정보"
   }
 }

@@ -19,9 +19,12 @@ export default function LegalSection({
     <section
       id={anchor}
       aria-labelledby={titleId}
-      className="flex flex-col gap-4"
+      className="mt-8 flex flex-col gap-4 border-t border-border py-8 first-of-type:mt-10"
     >
-      <h2 id={titleId} className="font-display text-heading-2">
+      <h2
+        id={titleId}
+        className="font-display text-[1.9rem] font-medium leading-[1.1] [&:lang(ko)]:leading-[1.3]"
+      >
         {title}
       </h2>
       {children}
@@ -30,15 +33,19 @@ export default function LegalSection({
 }
 
 export function LegalParagraph({ children }: { children: ReactNode }) {
-  return <p className="m-0 max-w-prose text-body text-fg">{children}</p>;
+  return <p className="m-0 max-w-[58ch] text-body text-fg-muted">{children}</p>;
+}
+
+export function LegalList({ children }: { children: ReactNode }) {
+  return (
+    <ul className="m-0 max-w-[58ch] list-disc ps-[1.1rem] text-body text-fg-muted marker:text-highlight [&>li+li]:mt-2">
+      {children}
+    </ul>
+  );
 }
 
 export function LegalFacts({ children }: { children: ReactNode }) {
-  return (
-    <dl className="m-0 grid max-w-prose grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-[max-content_1fr]">
-      {children}
-    </dl>
-  );
+  return <dl className="m-0 grid gap-2">{children}</dl>;
 }
 
 export function LegalFact({
@@ -49,9 +56,11 @@ export function LegalFact({
   children: ReactNode;
 }) {
   return (
-    <>
-      <dt className="text-body font-semibold text-fg-muted">{label}</dt>
+    <div className="grid gap-1 min-[600px]:grid-cols-[12rem_1fr] min-[600px]:gap-4">
+      <dt className="pt-1 text-[0.75rem] font-medium uppercase tracking-[0.18em] text-support [&:lang(ko)]:font-semibold [&:lang(ko)]:tracking-[0.08em]">
+        {label}
+      </dt>
       <dd className="m-0 text-body text-fg">{children}</dd>
-    </>
+    </div>
   );
 }

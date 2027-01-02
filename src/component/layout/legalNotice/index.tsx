@@ -1,11 +1,9 @@
-import Container from '@/component/ui/container';
+import LegalPage from '@/component/ui/legalPage';
 import LegalSection, {
   LegalFact,
   LegalFacts,
   LegalParagraph,
 } from '@/component/ui/legalSection';
-import SectionHeading from '@/component/ui/sectionHeading';
-import { SECTION_TITLE_CLASS } from '@/component/ui/sectionHeading/titleClass';
 import TextLink from '@/component/ui/textLink';
 import { LEGAL_VALUES, mailtoHref, telHref } from '@/lib/legalValues';
 import { getTranslations } from 'next-intl/server';
@@ -14,18 +12,12 @@ export default async function LegalNotice({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: 'legalNotice' });
 
   return (
-    <Container
-      size="document"
-      className="flex flex-col gap-12 py-16 md:py-24"
+    <LegalPage
+      id="legal-notice-title"
+      glyph={t('watermark')}
+      title={t('title')}
+      lead={t('intro')}
     >
-      <SectionHeading
-        id="legal-notice-title"
-        titleClassName={SECTION_TITLE_CLASS}
-        level={1}
-        lead={t('intro')}
-      >
-        {t('title')}
-      </SectionHeading>
       <LegalSection name="legal-notice-publisher" title={t('publisher.title')}>
         <LegalFacts>
           <LegalFact label={t('publisher.nameLabel')}>
@@ -91,9 +83,9 @@ export default async function LegalNotice({ locale }: { locale: string }) {
           <TextLink href="/privacy">{t('data.link')}</TextLink>
         </LegalParagraph>
       </LegalSection>
-      <p className="m-0 text-caption text-fg-muted">
+      <p className="m-0 mt-8 text-caption text-fg-muted">
         {`${t('updatedLabel')} : ${LEGAL_VALUES.updatedAt}`}
       </p>
-    </Container>
+    </LegalPage>
   );
 }

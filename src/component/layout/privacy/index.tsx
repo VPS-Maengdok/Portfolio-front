@@ -1,11 +1,10 @@
-import Container from '@/component/ui/container';
+import LegalPage from '@/component/ui/legalPage';
 import LegalSection, {
   LegalFact,
   LegalFacts,
+  LegalList,
   LegalParagraph,
 } from '@/component/ui/legalSection';
-import SectionHeading from '@/component/ui/sectionHeading';
-import { SECTION_TITLE_CLASS } from '@/component/ui/sectionHeading/titleClass';
 import TextLink from '@/component/ui/textLink';
 import { LEGAL_VALUES, mailtoHref } from '@/lib/legalValues';
 import { getTranslations } from 'next-intl/server';
@@ -59,18 +58,12 @@ export default async function Privacy({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: 'privacy' });
 
   return (
-    <Container
-      size="document"
-      className="flex flex-col gap-12 py-16 md:py-24"
+    <LegalPage
+      id="privacy-title"
+      glyph={t('watermark')}
+      title={t('title')}
+      lead={t('intro')}
     >
-      <SectionHeading
-        id="privacy-title"
-        titleClassName={SECTION_TITLE_CLASS}
-        level={1}
-        lead={t('intro')}
-      >
-        {t('title')}
-      </SectionHeading>
       <LegalSection name="privacy-controller" title={t('controller.title')}>
         <LegalParagraph>{t('controller.text')}</LegalParagraph>
         <LegalFacts>
@@ -100,18 +93,15 @@ export default async function Privacy({ locale }: { locale: string }) {
       ))}
       <LegalSection name="privacy-retention" title={t('retention.title')}>
         <LegalParagraph>{t('retention.intro')}</LegalParagraph>
-        <ul
-          aria-labelledby="privacy-retention-title"
-          className="m-0 flex max-w-prose list-disc flex-col gap-2 ps-6 text-body text-fg"
-        >
+        <LegalList>
           {RETENTION_KEYS.map((key) => (
             <li key={key}>{t(`retention.${key}`)}</li>
           ))}
-        </ul>
+        </LegalList>
       </LegalSection>
-      <p className="m-0 text-caption text-fg-muted">
+      <p className="m-0 mt-8 text-caption text-fg-muted">
         {`${t('updatedLabel')} : ${LEGAL_VALUES.updatedAt}`}
       </p>
-    </Container>
+    </LegalPage>
   );
 }
