@@ -274,6 +274,11 @@
       "label": "원격 근무 정규직, 프리랜서 의뢰 가능"
     },
     "footer": {
+      "legalLabel": "법적 고지",
+      "legal": "법적 고지",
+      "privacy": "개인정보 처리방침",
+      "audience": "방문 통계 안내",
+      "question": "문의하기",
       "socialLabel": "소셜 링크",
       "copyright": "© {year} Axel Baldocchi"
     }

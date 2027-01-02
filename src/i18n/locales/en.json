@@ -274,6 +274,11 @@
       "label": "Permanent remote contract, open to freelance"
     },
     "footer": {
+      "legalLabel": "Legal information",
+      "legal": "Legal notice",
+      "privacy": "Privacy",
+      "audience": "Audience measurement",
+      "question": "A question?",
       "socialLabel": "Social links",
       "copyright": "© {year} Axel Baldocchi"
     }
