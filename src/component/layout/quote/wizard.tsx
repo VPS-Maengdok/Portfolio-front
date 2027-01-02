@@ -2,6 +2,7 @@
 
 import Button from '@/component/ui/button';
 import { Checkbox, Field, TextArea, TextInput } from '@/component/ui/field';
+import TextLink from '@/component/ui/textLink';
 import WizardSteps from '@/component/ui/wizardSteps';
 import {
   requestQuoteEstimate,
@@ -498,7 +499,11 @@ export default function QuoteWizard({ mode, catalog }: QuoteWizardProps) {
           name="consent"
           label={
             <>
-              {t('consent')} {t('retention')}
+              {t('consent')} {t('retention')}{' '}
+              <TextLink href="/privacy" target="_blank" rel="noopener noreferrer">
+                {t('privacyLink')}
+                <span className="sr-only"> {t('newTab')}</span>
+              </TextLink>
             </>
           }
           error={problemOf('consent')}
