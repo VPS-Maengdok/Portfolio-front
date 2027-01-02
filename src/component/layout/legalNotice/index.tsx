@@ -102,6 +102,12 @@ export default async function LegalNotice({ locale }: { locale: string }) {
           </LegalFact>
         </LegalFacts>
       </LegalSection>
+      <LegalSection
+        name="legal-notice-intellectual-property"
+        title={t('intellectualProperty.title')}
+      >
+        <LegalParagraph>{t('intellectualProperty.text')}</LegalParagraph>
+      </LegalSection>
       <LegalSection name="legal-notice-data" title={t('data.title')}>
         <LegalParagraph>{t('data.text')}</LegalParagraph>
         <LegalParagraph>

@@ -623,7 +623,11 @@
       "link": "Page Confidentialité"
     },
     "updatedLabel": "Dernière mise à jour",
-    "watermark": "法"
+    "watermark": "法",
+    "intellectualProperty": {
+      "title": "Propriété intellectuelle",
+      "text": "Les textes, images, illustrations, le design et le code source propres à ce site appartiennent à l'éditeur ou sont utilisés avec l'autorisation de leurs auteurs. Toute reproduction ou réutilisation sans l'accord préalable de l'éditeur est interdite, sauf exceptions prévues par la loi. Les bibliothèques logicielles et polices libres utilisées restent soumises à leurs propres licences. Les captures d'écran et noms de projets clients appartiennent à leurs titulaires respectifs."
+    }
   },
   "privacy": {
     "title": "Confidentialité",

@@ -623,7 +623,11 @@
       "link": "Privacy page"
     },
     "updatedLabel": "Last updated",
-    "watermark": "法"
+    "watermark": "法",
+    "intellectualProperty": {
+      "title": "Intellectual property",
+      "text": "The texts, images, illustrations, design and source code specific to this site belong to the publisher or are used with their authors' permission. Any reproduction or reuse without the publisher's prior agreement is prohibited, except where the law allows it. The open-source software libraries and fonts used remain subject to their own licenses. Screenshots and client project names belong to their respective owners."
+    }
   },
   "privacy": {
     "title": "Privacy",
