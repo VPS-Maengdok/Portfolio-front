@@ -59,6 +59,7 @@ export default async function Privacy({ locale }: { locale: string }) {
 
   return (
     <LegalPage
+      locale={locale}
       id="privacy-title"
       glyph={t('watermark')}
       title={t('title')}

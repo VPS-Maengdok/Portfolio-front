@@ -2,9 +2,11 @@ import Container from '@/component/ui/container';
 import SectionHeading from '@/component/ui/sectionHeading';
 import { SECTION_TITLE_CLASS } from '@/component/ui/sectionHeading/titleClass';
 import Watermark from '@/component/ui/watermark';
+import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 
 type LegalPageProps = {
+  locale: string;
   id: string;
   glyph: string;
   title: ReactNode;
@@ -12,13 +14,16 @@ type LegalPageProps = {
   children: ReactNode;
 };
 
-export default function LegalPage({
+export default async function LegalPage({
+  locale,
   id,
   glyph,
   title,
   lead,
   children,
 }: LegalPageProps) {
+  const notice = await getTranslations({ locale, namespace: 'notice' });
+
   return (
     <section
       aria-labelledby={id}
@@ -34,6 +39,7 @@ export default function LegalPage({
         >
           {title}
         </SectionHeading>
+        <p className="m-0 mt-5 max-w-[58ch] border-s-2 border-highlight ps-3 text-control text-fg">{notice('draft')}</p>
         {children}
       </Container>
     </section>

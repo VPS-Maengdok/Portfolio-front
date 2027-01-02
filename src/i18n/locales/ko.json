@@ -709,5 +709,8 @@
     },
     "updatedLabel": "최종 수정일",
     "watermark": "정보"
+  },
+  "notice": {
+    "draft": "검토 전 임시 문서입니다. 법률 자문이 아닙니다."
   }
 }

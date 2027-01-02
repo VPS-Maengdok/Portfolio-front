@@ -709,5 +709,8 @@
     },
     "updatedLabel": "Last updated",
     "watermark": "정보"
+  },
+  "notice": {
+    "draft": "Draft text, to be validated. This is not legal advice."
   }
 }

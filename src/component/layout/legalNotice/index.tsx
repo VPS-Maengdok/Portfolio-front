@@ -18,6 +18,7 @@ export default async function LegalNotice({ locale }: { locale: string }) {
 
   return (
     <LegalPage
+      locale={locale}
       id="legal-notice-title"
       glyph={t('watermark')}
       title={t('title')}
