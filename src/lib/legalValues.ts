@@ -7,7 +7,7 @@ export const LEGAL_VALUES = {
   siret: '992 131 078 00022',
   siren: '992 131 078',
   ape: '62.01Z',
-  address: '5 rue des Doucettes, 95140 Garges-les-Gonesse',
+  address: '5 rue des Doucettes, 95140 Garges-lès-Gonesse',
   email: 'contact@maengdok.fr',
   phone: '+33 6 19 02 49 93',
   creationDate: '2025-10-01',
