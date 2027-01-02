@@ -22,6 +22,7 @@ All public pages live under `src/app/[locale]/`:
 - `/[locale]/projects`: project list
 - `/[locale]/projects/[slug]`: project details
 - `/[locale]/resume`: resume
+- `/[locale]/legal-notice` and `/[locale]/privacy`: legal pages (`#audience` anchors the audience measurement section); shared values and the release date constant `LEGAL_UPDATED_AT` live in `src/lib/legalValues.ts`
 - `/[locale]/[...rest]`: calls `notFound()`
 - `/[locale]/styleguide`: living styleguide of the base components (noindex, 404 unless `STYLEGUIDE_ENABLED=true`)
 - `/robots.txt` and `/sitemap.xml`
